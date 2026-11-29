@@ -1,0 +1,15 @@
+{
+  "name": "olamilekan-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "lint": "python3 scripts/validate.py && node --check dist/site.js",
+    "test": "playwright test",
+    "preview": "python3 -m http.server 4177 --bind 0.0.0.0 --directory dist"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@axe-core/playwright": "4.11.1"
+  }
+}
