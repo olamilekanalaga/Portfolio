@@ -1,6 +1,11 @@
 .vercel/
 .env
 .env.*
+!.env.example
+.local/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
 node_modules/
 artifacts/
 *.log
