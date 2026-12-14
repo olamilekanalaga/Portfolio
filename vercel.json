@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "node scripts/build-connect.cjs",
-  "installCommand": "npm ci",
+  "installCommand": "npm ci --include=dev",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,

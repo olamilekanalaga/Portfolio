@@ -52,6 +52,8 @@ test('signed owner sessions reject tampering, expiry and password rotation', () 
   const req = { headers: { cookie: `connect_owner=${session}` } };
   assert.equal(model.authenticated(req), true);
   assert.equal(model.authenticated({ headers: { cookie: `connect_owner=${session}tampered` } }), false);
+  const originalNow = Date.now;
+  try { const later = originalNow() + 9 * 3600000; Date.now = () => later; assert.equal(model.authenticated(req), false); } finally { Date.now = originalNow; }
   process.env.CONNECT_ADMIN_PASSWORD_HASH = model.hashPassword('a-different-test-only-password');
   assert.equal(model.authenticated(req), false);
 });

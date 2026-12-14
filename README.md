@@ -28,7 +28,7 @@ Preview runs on port 4177. Playwright expects Chromium at `/usr/bin/chromium` (a
 
 ## Deployment
 
-Vercel Framework: Other; output: `dist`; install: `npm ci`; build: `node scripts/build-connect.cjs`. Edit portfolio `src` and run `npm run build` before committing. The six portfolio pages remain unchanged by the card addition; `/connect` and `/connect/admin` are independent routes. `vercel.json` enables clean URLs and deploys `api/connect.js`.
+Vercel Framework: Other; output: `dist`; install: `npm ci --include=dev` (the QR builder is a development dependency); build: `node scripts/build-connect.cjs`. Edit portfolio `src` and run `npm run build` before committing. The six portfolio pages remain unchanged by the card addition; `/connect` and `/connect/admin` are independent routes. `vercel.json` enables clean URLs and deploys `api/connect.js`.
 
 The NFC card, printable QR, owner controls and privacy-friendly analytics are documented in [Connect setup and handoff](docs/CONNECT_HANDOFF.md). The card uses the CV and Calendly link supplied by the owner on 14 December 2026. Hosted editing and analytics need database and owner-auth environment variables; the public card works with its approved defaults before that setup.
 
