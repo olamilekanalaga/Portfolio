@@ -20,7 +20,8 @@ function validateProfile(input) {
     if ((['photo', 'cv'].includes(key) && value === defaults[key]) || (['photo', 'cv'].includes(key) && /^\/api\/connect\?action=media&id=[a-f0-9-]{36}$/.test(value))) continue;
     let url;
     try { url = new URL(value); } catch { fail(`Use a complete HTTPS URL for ${key}.`); }
-    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hostname === 'localhost' || !url.hostname.includes('.')) fail(`Use a public HTTPS URL for ${key}.`);
+    if (url.username || url.password) fail('Links must not contain sign-in details.');
+    if (url.protocol !== 'https:' || url.port || url.hostname === 'localhost' || !url.hostname.includes('.')) fail(`Use a public HTTPS URL for ${key}.`);
     // Serve photos from this app; prevents visitors being tracked by third-party images.
     if (key === 'photo') fail('Upload a photograph using the photo field.');
   }
