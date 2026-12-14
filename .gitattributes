@@ -1,2 +1,8 @@
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+asset-archive/** -text
 # vCard 3.0 uses CRLF for phone contact import, including the static fallback.
 *.vcf -text
