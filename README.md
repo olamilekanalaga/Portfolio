@@ -29,7 +29,7 @@ Then open [http://localhost:4177](http://localhost:4177).
 
 ## Verification
 
-This repository has no package-manager build, lint or test scripts. Verification uses:
+The existing portfolio remains static. The added digital business card has Node build, lint and automated test scripts. Verification uses:
 
 - Browser checks at 1440px, 768px, 390px and 320px
 - Campaign metric-grid checks at desktop and mobile widths
@@ -39,7 +39,7 @@ This repository has no package-manager build, lint or test scripts. Verification
 
 ## Vercel
 
-Framework: Other. Output directory: `dist`. No dependency installation or build is required. The included `vercel.json` preserves these settings. Only `dist` is publicly served.
+Framework: Other. Output directory: `dist`. Vercel installs with `npm ci --include=dev` and runs `npm run build` for the new contact card. The build does not regenerate or change the existing homepage or its assets. A Node API supports optional card editing and analytics; persistent hosted storage requires separate configuration.
 
 The linked local project metadata identifies the existing Vercel project as `portfolio`. The custom production domain is `olamilekanalaga.co.uk`; domain and deployment status must be verified after a production push.
 
@@ -52,3 +52,9 @@ The Aladdin terminal and alert bot remain separate. Bot milestones are observed 
 The current owner-supplied CV is served as a PDF at `dist/assets/downloads/Olamilekan_Alaga_CV.pdf`.
 
 See `docs/CAMPAIGN_CONTENT_NOTES.md` for campaign sources, qualifications and known discrepancies. `docs/card-links.json` records the approved public destinations.
+
+## Digital business card
+
+The independently styled `/connect` page uses the portrait and social links already present in this portfolio, plus the CV and Calendly link supplied on 14 December 2026. The card-only release excludes the separate portfolio redesign.
+
+Use Node 24: `npm ci`, `npm run build`, `npm run lint`, `npm test`, then `npm run preview`. See [Connect setup and handoff](docs/CONNECT_HANDOFF.md) for NFC/QR addresses, owner login, hosting configuration and verification limits. The public card works without a database; hosted editing and analytics require the documented database and authentication settings.

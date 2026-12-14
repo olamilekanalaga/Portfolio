@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage your card | Olamilekan Alaga</title><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#080909">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/connect/card.css"><script src="/connect/admin.js" defer></script></head>
+<body class="admin-body"><main class="admin-shell">
+  <header class="admin-header"><a href="/connect">← View my card</a><button id="logout" class="quiet-button" hidden>Sign out</button></header>
+  <p class="eyebrow">YOUR DIGITAL BUSINESS CARD</p><h1>Make a good connection.</h1><p class="muted">Your details can change. The URL on your card stays the same.</p>
+  <p id="admin-status" role="status" aria-live="polite"></p>
+  <section id="login-section" class="admin-panel"><h2>Owner sign-in</h2><p>Only you can edit the card and view its analytics.</p>
+    <form id="login-form"><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required maxlength="256"><button class="primary-button" type="submit">Sign in</button></form>
+    <p class="fine-print">First setup: your hosting environment needs persistent storage, an owner password hash and a session secret. See the Connect setup guide in the repository. Visitors never need to sign in.</p>
+  </section>
+  <div id="owner-content" hidden>
+    <section class="admin-panel" aria-labelledby="analytics-title"><div class="section-heading"><h2 id="analytics-title">Connections, at a glance</h2><button id="refresh-stats" class="quiet-button">Refresh counts</button></div>
+      <p class="muted">Visit counts, not unique people. All periods use UTC.</p><div id="visit-stats" class="stats-grid"></div>
+      <div class="analytics-columns"><div><h3>Button clicks · all time</h3><dl id="click-stats" class="count-list"></dl></div><div><h3>Visit sources · all time</h3><dl id="source-stats" class="count-list"></dl></div></div>
+      <details><summary>Daily visits · latest 90 recorded days</summary><div class="table-scroll"><table><caption class="sr-only">Daily page visits, UTC</caption><thead><tr><th scope="col">Date (UTC)</th><th scope="col">Visits</th></tr></thead><tbody id="daily-stats"></tbody></table></div></details>
+      <p class="fine-print">Clicks measure intent. “Save Contact” does not confirm a saved address-book entry, and a CV click does not confirm a completed download. Reloads count as visits. Automated requests can affect counts; privacy settings and blocked requests can reduce them.</p>
+    </section>
+    <section class="admin-panel"><h2>Your profile & links</h2><p class="muted">Changes are public when you save. Uploaded files are published only after saving the card.</p>
+      <form id="profile-form">
+        <div class="form-grid">
+          <div><label for="name">Name</label><input id="name" name="name" required maxlength="120" autocomplete="name"></div>
+          <div><label for="title">Professional title</label><input id="title" name="title" required maxlength="120" autocomplete="organization-title"></div>
+          <div><label for="qualification">Qualification</label><input id="qualification" name="qualification" required maxlength="120"></div>
+          <div><label for="email">Contact email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="phone">Phone for saved contact (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <label for="bio">Short bio</label><textarea id="bio" name="bio" rows="4" maxlength="500" required></textarea>
+        <div class="form-grid"><div><label for="photo-upload">Replace photograph</label><input id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp"><p class="fine-print">JPG, PNG or WebP · up to 2 MB. Square works best.</p><img id="photo-preview" class="portrait" alt="Current card photograph" width="80" height="80"><input type="hidden" name="photo" id="photo"></div>
+          <div><label for="cv-upload">Replace CV</label><input id="cv-upload" type="file" accept="application/pdf"><p class="fine-print">PDF · up to 2 MB. Uploading and saving publishes this version.</p><label for="cv">CV link (or leave empty to hide)</label><input id="cv" name="cv" type="text"><p class="fine-print">Upload a PDF above or paste a complete HTTPS link.</p></div></div>
+        <div class="form-grid">
+          <div><label for="portfolio">Portfolio URL</label><input id="portfolio" name="portfolio" type="url" required></div>
+          <div><label for="linkedin">LinkedIn URL</label><input id="linkedin" name="linkedin" type="url"></div>
+          <div><label for="x">X / Twitter URL</label><input id="x" name="x" type="url"></div>
+          <div><label for="telegram">Telegram URL</label><input id="telegram" name="telegram" type="url"></div>
+          <div><label for="meeting">Meeting booking URL</label><input id="meeting" name="meeting" type="url"><p class="fine-print">Leave empty to use an email meeting request.</p></div>
+        </div>
+        <button class="primary-button" id="save-profile" type="submit">Save card changes</button>
+      </form>
+    </section>
+    <section class="admin-panel"><h2>Your physical card</h2><p>Write this address to your NFC chip as a website / URL record:</p><code class="url-block">https://olamilekanalaga.co.uk/connect?source=nfc</code>
+      <p>The QR code uses <code>?source=qr</code>. Both open the same page.</p><a class="primary-button" href="/assets/connect/olamilekan-connect-qr.png" download="Olamilekan_Alaga_QR.png">Download printable QR · PNG</a><p class="fine-print">Print black on white with the surrounding white border intact. Test a proof on both phones before printing the full batch.</p>
+    </section>
+  </div>
+</main></body></html>
