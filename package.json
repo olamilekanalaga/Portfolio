@@ -1,0 +1,24 @@
+{
+  "name": "olamilekan-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "python3 scripts/build.py && node scripts/build-connect.cjs",
+    "lint": "python3 scripts/validate.py && node --check dist/site.js && node --check dist/connect/card.js && node --check dist/connect/admin.js && node --check api/connect.js",
+    "test": "node --test tests/connect-model.test.cjs tests/connect-api.test.cjs && playwright test",
+    "test:browser": "playwright test",
+    "preview": "node --env-file-if-exists=.env.local scripts/connect-dev.cjs",
+    "connect:password": "node scripts/connect-password.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.1",
+    "@playwright/test": "1.58.2",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
+  },
+  "engines": { "node": "24.x" },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

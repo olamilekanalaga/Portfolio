@@ -1,54 +1,37 @@
-# Olamilekan Alaga — Personal Portfolio
+# Olamilekan Alaga — personal brand
 
-A static personal portfolio presenting two distinct areas of Web3 experience:
+**Understanding business through data.** Data Scientist | Business & Economic Intelligence.
 
-- Campaign execution, KOL engagements and creator networks
-- Data research, on-chain analysis and analytical product development
-
-The campaign overview uses compact, factual reports. Programme-level figures are qualified close to the relevant metrics and remain separate from personal attribution.
+DBB — Desire → Behaviour → Business — is the philosophy behind two service markets: Web3 & Ecosystem Intelligence, and Business & Operational Intelligence.
 
 ## Structure
 
-1. Introduction and portrait
-2. Campaign Execution
-3. Other KOL Engagements
-4. Data, Research & Products
-5. About Me and Contact
+- `src/`: editable page content for the six routes.
+- `scripts/build.py`: standard-library static page generator; shared header/footer and SEO.
+- `dist/`: committed, deployable static HTML, CSS, JavaScript and preserved assets.
+- `docs/`: evidence notes, original-content archive, link audit and review handoff.
+- `tests/`: responsive, accessibility and interaction tests.
 
-IFAGRITHM appears as a supporting current-build prototype inside Data, Research & Products. It is not presented as the owner of the historical Breshna, SEND or PRINT3R work.
+## Develop and validate
 
-## Local preview
+Requires Python 3, Node.js 24 and npm. The portfolio pages stay static; the new contact-card API uses a Node function and persistent Postgres when hosted.
 
-Run:
-
-```powershell
-python -m http.server 4177 --directory dist
+```sh
+npm ci
+npm run build
+npm run lint
+npm test
+npm run preview
 ```
 
-Then open [http://localhost:4177](http://localhost:4177).
+Preview runs on port 4177. Playwright expects Chromium at `/usr/bin/chromium` (adjust the config for another installation). Original image assets are preserved; optimised WebP derivatives are committed.
 
-## Verification
+## Deployment
 
-This repository has no package-manager build, lint or test scripts. Verification uses:
+Vercel Framework: Other; output: `dist`; install: `npm ci --include=dev` (the QR builder is a development dependency); build: `node scripts/build-connect.cjs`. Edit portfolio `src` and run `npm run build` before committing. The six portfolio pages remain unchanged by the card addition; `/connect` and `/connect/admin` are independent routes. `vercel.json` enables clean URLs and deploys `api/connect.js`.
 
-- Browser checks at 1440px, 768px, 390px and 320px
-- Campaign metric-grid checks at desktop and mobile widths
-- Local asset, route, download and link validation
-- Console-error and horizontal-overflow checks
-- Desktop and mobile screenshot inspection
+The NFC card, printable QR, owner controls and privacy-friendly analytics are documented in [Connect setup and handoff](docs/CONNECT_HANDOFF.md). The card uses the CV and Calendly link supplied by the owner on 14 December 2026. Hosted editing and analytics need database and owner-auth environment variables; the public card works with its approved defaults before that setup.
 
-## Vercel
+**Review branch only. Do not merge to main or deploy to production until preview approval.**
 
-Framework: Other. Output directory: `dist`. No dependency installation or build is required. The included `vercel.json` preserves these settings. Only `dist` is publicly served.
-
-The linked local project metadata identifies the existing Vercel project as `portfolio`. The custom production domain is `olamilekanalaga.co.uk`; domain and deployment status must be verified after a production push.
-
-## Content boundaries
-
-Campaign figures are programme-level records unless explicitly described otherwise. They are not combined into a total spend, payout, participant or audience claim. Historical campaign records are not IFAGRITHM client engagements.
-
-The Aladdin terminal and alert bot remain separate. Bot milestones are observed export outcomes, not realised returns. Superteam and Aladdin screenshots remain supplied snapshots rather than live metrics.
-
-The current owner-supplied CV is served as a PDF at `dist/assets/downloads/Olamilekan_Alaga_CV.pdf`.
-
-See `docs/CAMPAIGN_CONTENT_NOTES.md` for campaign sources, qualifications and known discrepancies. `docs/card-links.json` records the approved public destinations.
+See [redesign handoff](docs/REDESIGN_HANDOFF.md) for evidence boundaries, missing project information, implementation decisions and CV approval requirements. The unapproved CV is retained locally outside this repository and the public `dist` directory.
