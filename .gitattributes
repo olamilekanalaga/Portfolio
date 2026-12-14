@@ -4,3 +4,5 @@
 *.jpg binary
 *.jpeg binary
 asset-archive/** -text
+# Preserve CRLF in the phone contact download.
+*.vcf -text whitespace=cr-at-eol

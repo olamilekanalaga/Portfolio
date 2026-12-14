@@ -1,1 +1,23 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","framework":null,"buildCommand":"","installCommand":"","outputDirectory":"dist"}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build-connect.cjs",
+  "installCommand": "npm ci --include=dev",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/connect", "destination": "/connect/index.html" },
+    { "source": "/connect/admin", "destination": "/connect/admin/index.html" }
+  ],
+  "functions": { "api/connect.js": { "includeFiles": "db/**", "maxDuration": 15 } },
+  "headers": [
+    { "source": "/connect/:path*", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" },
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+    ] },
+    { "source": "/assets/connect/Olamilekan_Alaga_CV.pdf", "headers": [
+      { "key": "Content-Disposition", "value": "attachment; filename=Olamilekan_Alaga_CV.pdf" }
+    ] }
+  ]
+}

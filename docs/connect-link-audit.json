@@ -1,0 +1,30 @@
+{
+  "checked_on": "2026-12-14",
+  "links": [
+    {
+      "url": "https://olamilekanalaga.co.uk",
+      "result": "unverified",
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "url": "https://www.linkedin.com/in/olamilekanalaga",
+      "result": "unverified",
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "url": "https://x.com/Ola_Crrypt",
+      "result": "unverified",
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "url": "https://t.me/ola_crrypt",
+      "result": "unverified",
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "url": "https://calendly.com/ola_crrypt",
+      "result": "unverified",
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    }
+  ]
+}
