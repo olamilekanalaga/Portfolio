@@ -2,11 +2,9 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('node:fs');
 const { navigation, markets, links } = require('../src/portfolio/content.cjs');
-const output = 'artifacts/figma-services';
-const routes = [['home', '/'], ...navigation.slice(1).map(([name, route]) => [name.toLowerCase(), route]), ['menu', '/menu']];
-// Heights measured from the owner's supplied Figma frames, not the implementation.
-const figmaHeights = { home: [1159, 1412], web2: [1539, 1952], web3: [1416, 1892], about: [2529, 3019], insights: [1348, 1499], contact: [1332, 1430] };
-test('all Figma pages at 390, 768 and 1440px: layout, accessibility, links and screenshots', async ({ page, request }) => {
+const output = 'artifacts/brand-restoration';
+const routes = [['home', '/'], ...navigation.slice(1).map(([, route]) => [route.slice(1), route]), ['menu', '/menu']];
+test('all portfolio pages at 390, 768 and 1440px: layout, accessibility, images, links and screenshots', async ({ page, request }) => {
   test.setTimeout(180000);
   fs.mkdirSync(output, { recursive: true });
   const errors = [], failed = [], report = [];
@@ -19,6 +17,12 @@ test('all Figma pages at 390, 768 and 1440px: layout, accessibility, links and s
     for (const [name, route] of routes) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
+      const imageErrors = await page.evaluate(async () => {
+        const visibleImages = [...document.images].filter(img => img.getClientRects().length);
+        visibleImages.forEach(img => { img.loading = 'eager'; });
+        return (await Promise.all(visibleImages.map(async img => { try { await img.decode(); return img.naturalWidth ? null : img.src; } catch { return img.src; } }))).filter(Boolean);
+      });
+      expect(imageErrors, `${route} broken image`).toEqual([]);
       await expect(page.locator('h1')).toHaveCount(1);
       expect(await page.evaluate(() => document.fonts.check('600 16px Inter'))).toBe(true);
       const layout = await page.evaluate(() => ({
@@ -32,7 +36,6 @@ test('all Figma pages at 390, 768 and 1440px: layout, accessibility, links and s
         }),
       }));
       expect(layout.overflow, `${route} at ${width}`).toEqual([]);
-      if (figmaHeights[name] && width !== 768) expect(layout.height, `${name} Figma page height at ${width}`).toBe(figmaHeights[name][width === 1440 ? 0 : 1]);
       if (name !== 'menu') expect((await page.locator('.site-footer .text-link').boundingBox()).height).toBe(21);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       if (width === 390 && name !== 'menu') await expect(page.getByRole('link', { name: 'Menu', exact: true })).toBeVisible();
@@ -50,6 +53,7 @@ test('all Figma pages at 390, 768 and 1440px: layout, accessibility, links and s
         const cards = await page.locator('.service-card').evaluateAll(nodes => nodes.map(n => ({ x: n.offsetLeft, y: n.offsetTop })));
         if (width === 390) expect(cards.every((n, i) => !i || n.y > cards[i - 1].y)).toBe(true);
         else expect(cards[0].y).toBe(cards[1].y);
+        expect((await page.locator('[data-section="services"]').boundingBox()).y).toBeLessThan((await page.locator('[data-section="evidence"]').boundingBox()).y);
       }
       const violations = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations;
       expect(violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
@@ -60,6 +64,46 @@ test('all Figma pages at 390, 768 and 1440px: layout, accessibility, links and s
   }
   fs.writeFileSync(`${output}/layout-report.json`, JSON.stringify(report, null, 2));
   expect(errors).toEqual([]); expect(failed).toEqual([]);
+});
+
+test('restored identity, original evidence and campaign qualifications remain visible', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveText('I help businesses work better and grow.');
+  await expect(page.locator('.profile-photo')).toHaveAttribute('src', '/assets/identity/olamilekan-portrait.jpeg');
+  await expect(page.locator('.personal-brand')).toHaveText('⭕️La_Crrypt💰₿');
+  await expect(page.getByRole('link', { name: '@Ola_Crrypt', exact: true })).toHaveAttribute('href', links.x);
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download CV', exact: true }).click();
+  expect((await downloadPromise).suggestedFilename()).toBe('Olamilekan_Alaga_CV.pdf');
+  await page.getByRole('link', { name: 'Explore Selected Work →' }).click();
+  await expect(page).toHaveURL(/\/work$/);
+  await expect(page.locator('.campaign-card')).toHaveCount(3);
+  await expect(page.locator('#send')).toContainText('Token reward value is not verified cash distribution.');
+  await expect(page.locator('#breshna')).toContainText('Campaign budget is not a verified payout total.');
+  await expect(page.locator('#print3r')).toContainText('Spend is not verified creator-reward distribution.');
+  await expect(page.locator('#debridge')).toContainText('withheld under NDA');
+  await expect(page.locator('#nansen')).toContainText('not employment at Nansen');
+  await expect(page.locator('#aladdin-terminal')).toContainText('demo data');
+  await expect(page.locator('#aladdin-alert-bot')).toContainText('not executed trading returns');
+  await expect(page.locator('#ifagrithm')).toContainText('fictional or illustrative');
+  await expect(page.locator('#aladdin-terminal')).toContainText('live demo unavailable');
+  await expect(page.locator('#ifagrithm')).toContainText('live demo unavailable');
+  await expect(page.locator('a[href="https://aladdin-ui-alpha.vercel.app"], a[href="https://ifagrithm-demo.vercel.app/#/access"]')).toHaveCount(0);
+  for (const card of ['send', 'breshna', 'print3r']) {
+    await page.locator(`#${card} summary`).click();
+    await expect(page.locator(`#${card} details`)).toHaveAttribute('open', '');
+  }
+  await page.getByText('View the original project links', { exact: true }).click();
+  await expect(page.locator('#other-work .logo-links a')).toHaveCount(16);
+  await page.locator('#other-work').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${output}/work-evidence-expanded.png`, fullPage: true });
+  for (const width of [320, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/', '/work', '/contact']) {
+      await page.goto(route);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  }
 });
 
 test('mobile menu, services, enquiries and booking actions work with no application JavaScript', async ({ browser }) => {

@@ -12,6 +12,6 @@ test('project evidence retains its production bytes and the former homepage is a
 });
 
 test('approved services pages and the business alias exist without removing the digital card', () => {
-  for (const route of ['web2', 'web3', 'business', 'about', 'insights', 'contact', 'menu', 'connect']) assert.equal(fs.existsSync(`dist/${route}/index.html`), true);
+  for (const route of ['web2', 'web3', 'work', 'business', 'about', 'insights', 'contact', 'menu', 'connect']) assert.equal(fs.existsSync(`dist/${route}/index.html`), true);
   assert.match(fs.readFileSync('dist/business/index.html', 'utf8'), /rel="canonical" href="https:\/\/olamilekanalaga.co.uk\/web2"/);
 });
