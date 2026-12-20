@@ -28,5 +28,5 @@ for (const [name, render] of Object.entries(pages)) {
   if (name === 'web2') write(path.join(dist, 'business/index.html'), html);
 }
 write(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /connect/admin\nSitemap: ${origin}/sitemap.xml\n`);
-write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', '/web2', '/web3', '/about', '/insights', '/contact', '/connect'].map(route => `<url><loc>${origin}${route || '/'}</loc></url>`).join('')}</urlset>\n`);
-console.log('Built six portfolio pages, navigation menu, /business alias, local fonts and SEO files.');
+write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', '/web2', '/web3', '/work', '/about', '/insights', '/contact', '/connect'].map(route => `<url><loc>${origin}${route || '/'}</loc></url>`).join('')}</urlset>\n`);
+console.log('Built seven portfolio pages, navigation menu, /business alias, local fonts and SEO files.');

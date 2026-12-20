@@ -4,7 +4,7 @@ test('the service homepage preserves access to existing evidence and the digital
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('link[href="/connect/card.css"]')).toHaveCount(0);
-  await expect(page).toHaveTitle('Better business through data. — Olamilekan Alaga');
+  await expect(page).toHaveTitle('I help businesses work better and grow. — Olamilekan Alaga');
   await expect(page.locator('link[href="/portfolio.css"]')).toHaveCount(1);
   for (const file of ['/assets/reports/Aladdin_Bot_Results_Report.pdf', '/assets/downloads/Olamilekan_Alaga_CV.pdf']) {
     const response = await request.get(file);
