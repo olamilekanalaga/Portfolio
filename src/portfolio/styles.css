@@ -141,6 +141,8 @@ hr { margin: 0; width: 100%; border: 0; height: 1px; background: var(--border); 
   .content-panel h2, .evidence h2, .background-panel h3 { font-size: 19px; line-height: 24px; letter-spacing: -.25px; }
   .content-panel > p:not(.eyebrow), .evidence > p:not(.eyebrow) { font-size: 15px; line-height: 23px; }
   .content-panel > p.evidence-note { font-size: 13px; line-height: 20px; }
+  /* Keep the separator break opportunities within Figma's 298px text measure. */
+  [data-section="capabilities"] > p:not(.eyebrow) { letter-spacing: -.01px; }
   .cta { padding: 24px; gap: 16px; }
   .cta h2 { font-size: 24px; line-height: 30px; letter-spacing: -.25px; }
   .cta > p { font-size: 15px; line-height: 23px; }
