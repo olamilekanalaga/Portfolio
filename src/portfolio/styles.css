@@ -1,0 +1,172 @@
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/inter-latin-600-normal.woff2') format('woff2'); }
+/* The Latin web subset omits the arrow used by the Figma text links. */
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/inter-arrow-600.woff2') format('woff2'); unicode-range: U+2192; }
+* { box-sizing: border-box; }
+html { background: var(--background); color: var(--ink); scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: Inter, Arial, sans-serif; font-size: 16px; line-height: 24px; }
+h1, h2, h3, p { margin: 0; overflow-wrap: break-word; }
+h1, h2, h3 { font-weight: 600; }
+h2 { font-size: 34px; line-height: 42px; letter-spacing: -.8px; }
+a { color: inherit; text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+.page { max-width: 1440px; margin: 0 auto; padding: 32px var(--page-gutter) 40px; display: flex; flex-direction: column; gap: var(--page-gap); }
+.page-content { display: flex; flex-direction: column; gap: var(--page-gap); min-width: 0; }
+.panel { border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); }
+/* Figma's explicit text widths include the inset stroke width. Keep that
+   two-pixel allowance without fixing the containers at any breakpoint. */
+.panel:not(.site-footer) > :is(p, h1, h2, h3, hr) { width: calc(100% + 2px); }
+.white { background: var(--white); }
+.sage { background: var(--sage); }
+.peach { background: var(--peach); }
+.lavender { background: var(--lavender); }
+.blue { background: var(--blue); }
+.site-header { padding: 22px; display: flex; align-items: center; justify-content: space-between; min-height: 70px; }
+.brand { font-size: 16px; font-weight: 600; line-height: 24px; width: 330px; text-decoration: none; }
+.desktop-navigation { display: flex; gap: 22px; width: 610px; flex-shrink: 0; font-size: 14px; font-weight: 600; line-height: 21px; }
+.desktop-navigation a { width: 68px; }
+.desktop-navigation a:nth-child(2) { width: 78px; }
+.menu-toggle { display: none; }
+.eyebrow { font-size: 12px; font-weight: 500; line-height: 18px; letter-spacing: 1.2px; color: var(--muted); }
+.hero { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 44px; }
+.hero > :not(.button) { width: calc(100% + 2px); }
+.page-title { font-size: 52px; line-height: 64px; letter-spacing: -.8px; }
+.hero--home, .hero--market { padding: 40px; gap: 18px; }
+.hero--home .page-title { font-size: 54px; line-height: 67px; }
+.hero--market .page-title { font-size: 50px; line-height: 62px; }
+.hero--home .hero-description, .hero--market .hero-description { font-size: 18px; line-height: 27px; color: var(--muted); }
+.button { width: 270px; max-width: 100%; min-height: 52px; flex-shrink: 0; display: flex; justify-content: center; align-items: center; padding: 15px 20px; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 14px; font-weight: 500; line-height: 21px; text-align: center; text-decoration: none; }
+.button:hover { background: #303650; }
+.text-link { font-size: 14px; line-height: 21px; font-weight: 600; width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+.market-section, .services-section { display: flex; flex-direction: column; gap: 16px; }
+.market-section h2 { font-size: 30px; line-height: 38px; }
+.market-grid, .enquiry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.market-card { min-height: 247px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.market-card h3 { font-size: 30px; line-height: 38px; letter-spacing: -.25px; }
+.market-card > p:not(.eyebrow) { color: var(--muted); font-size: 17px; line-height: 26px; }
+.market-card .text-link, .enquiry-card .text-link { font-size: 15px; line-height: 23px; }
+.service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.services-section > h2 { line-height: 43px; }
+.service-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; min-height: 189px; }
+.route-web3 .service-card { min-height: 165px; }
+.service-card h3 { font-size: 23px; line-height: 29px; letter-spacing: -.25px; }
+.service-card > p { color: var(--muted); }
+.service-card .deliverable { font-weight: 500; font-size: 14px; line-height: 21px; color: var(--ink); }
+.content-panel { display: flex; flex-direction: column; align-items: flex-start; gap: var(--content-gap); padding: 32px; }
+.content-panel > p:not(.eyebrow) { color: var(--muted); }
+.evidence h2 { font-size: 24px; line-height: 30px; }
+.evidence > p:not(.eyebrow) { font-size: 17px; line-height: 26px; }
+.route-web3 .evidence > p:not(.eyebrow) { color: var(--ink); letter-spacing: -.25px; }
+.cta { padding: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.about-intro { display: grid; grid-template-columns: minmax(0, 832fr) minmax(0, 424fr); gap: 24px; }
+.about-intro .hero, .identity-card { min-height: 420px; justify-content: center; }
+.identity-card { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 36px; }
+.identity-name { font-size: 34px; font-weight: 600; line-height: 42px; letter-spacing: -.8px; }
+.identity-title { font-size: 16px; font-weight: 600; line-height: 24px; }
+.identity-card > p:last-child { font-size: 15px; line-height: 23px; color: var(--muted); }
+.dbb-section { display: flex; flex-direction: column; gap: 20px; }
+.dbb-section > p:not(.eyebrow) { color: var(--muted); }
+.dbb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.dbb-card { min-height: 208px; padding: 32px 26px 26px; display: flex; flex-direction: column; gap: 12px; }
+.dbb-heading { display: flex; align-items: center; gap: 12px; }
+.dbb-heading > span { width: 62px; flex-shrink: 0; color: var(--accent); font-size: 34px; line-height: 42px; letter-spacing: -.8px; font-weight: 600; }
+.dbb-heading h3 { font-size: 16px; line-height: 24px; }
+.background-panel h3 { font-size: 22px; line-height: 27px; letter-spacing: -.25px; }
+.report-panel h2 { font-size: 28px; line-height: 35px; letter-spacing: -.25px; }
+hr { margin: 0; width: 100%; border: 0; height: 1px; background: var(--border); }
+.content-panel > p.evidence-note { font-size: 13px; line-height: 20px; }
+.enquiry-section { display: flex; flex-direction: column; gap: 20px; }
+.enquiry-card { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 30px; }
+.enquiry-card h3 { font-size: 28px; line-height: 35px; letter-spacing: -.25px; }
+.enquiry-card > p:not(.eyebrow) { color: var(--muted); }
+.site-footer { display: flex; align-items: center; justify-content: space-between; padding: 20px; }
+.footer-name { width: 300px; font-size: 17px; font-weight: 600; line-height: 26px; }
+.footer-philosophy { width: 420px; font-size: 15px; line-height: 23px; color: var(--muted); }
+.site-footer .text-link { width: 150px; }
+.navigation-menu { background: var(--lavender); border-radius: 8px; padding: 80px; display: flex; flex-direction: column; gap: 12px; max-width: 1440px; margin: 0 auto; }
+.navigation-menu h1 { font-size: 22px; line-height: 27px; letter-spacing: -.25px; }
+.navigation-menu nav { display: flex; flex-direction: column; gap: 12px; }
+.navigation-menu a { font-size: 16px; line-height: 24px; font-weight: 600; width: fit-content; }
+.skip-link { position: absolute; top: -100px; left: 24px; padding: 12px 18px; background: var(--ink); color: white; z-index: 10; }
+.skip-link:focus { top: 4px; }
+@media (min-width: 701px) and (max-width: 1199px) {
+  :root { --page-gutter: 32px; }
+  .desktop-navigation { width: auto; gap: 18px; }
+  .desktop-navigation a, .desktop-navigation a:nth-child(2) { width: auto; }
+  .brand { width: auto; }
+  .page-title { font-size: 42px; line-height: 52px; }
+  .hero--home .page-title { font-size: 44px; line-height: 54px; }
+  .hero--market .page-title { font-size: 42px; line-height: 52px; }
+  .about-intro { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .about-intro .hero, .identity-card { padding: 28px; }
+  .market-card { min-height: 290px; }
+  .market-card h3, .enquiry-card h3 { font-size: 25px; line-height: 32px; }
+  .dbb-card { padding: 24px 20px; }
+  .dbb-heading { gap: 8px; }
+  .dbb-heading > span { width: 32px; }
+  .site-footer { gap: 20px; }
+  .footer-name, .footer-philosophy, .site-footer .text-link { width: auto; }
+}
+@media (max-width: 1000px) {
+  .desktop-navigation { display: none; }
+  .menu-toggle { display: block; font-size: 14px; line-height: 21px; font-weight: 600; width: 55px; flex-shrink: 0; }
+}
+@media (max-width: 700px) {
+  :root { --page-gutter: 24px; --page-gap: 22px; --content-gap: 14px; }
+  .page { padding-top: 20px; padding-bottom: 28px; }
+  .site-header { padding: 12px; min-height: 49px; gap: 8px; }
+  .brand { font-size: 15px; line-height: 23px; width: auto; }
+  .hero { padding: 24px; gap: 16px; }
+  .page-title { font-size: 30px; line-height: 37px; letter-spacing: -.25px; }
+  .hero-description { font-size: 15px; line-height: 23px; }
+  .hero--home { gap: 15px; }
+  .hero--market { gap: 14px; }
+  .hero--home .page-title { font-size: 34px; line-height: 43px; }
+  .hero--market .page-title { font-size: 32px; line-height: 40px; }
+  .hero--home .hero-description, .hero--market .hero-description { font-size: 16px; line-height: 24px; }
+  .market-section, .services-section { gap: 12px; }
+  .market-section h2 { font-size: 24px; line-height: 30px; letter-spacing: -.25px; }
+  .market-grid, .service-grid, .enquiry-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .market-card { padding: 22px; min-height: 0; justify-content: flex-start; gap: 12px; }
+  .market-card h3 { font-size: 24px; line-height: 30px; }
+  .market-card > p:not(.eyebrow) { font-size: 15px; line-height: 23px; }
+  .services-section > h2 { font-size: 25px; line-height: 31px; letter-spacing: -.25px; }
+  .service-card, .route-web3 .service-card { padding: 20px; min-height: 0; }
+  .service-card h3 { font-size: 19px; line-height: 24px; }
+  .service-card > p { font-size: 15px; line-height: 23px; }
+  .service-card .deliverable { font-size: 13px; line-height: 20px; }
+  .content-panel { padding: 22px; }
+  .content-panel h2, .evidence h2, .background-panel h3 { font-size: 19px; line-height: 24px; letter-spacing: -.25px; }
+  .content-panel > p:not(.eyebrow), .evidence > p:not(.eyebrow) { font-size: 15px; line-height: 23px; }
+  .content-panel > p.evidence-note { font-size: 13px; line-height: 20px; }
+  /* Keep the separator break opportunities within Figma's 298px text measure. */
+  [data-section="capabilities"] > p:not(.eyebrow) { letter-spacing: -.01px; }
+  .cta { padding: 24px; gap: 16px; }
+  .cta h2 { font-size: 24px; line-height: 30px; letter-spacing: -.25px; }
+  .cta > p { font-size: 15px; line-height: 23px; }
+  .about-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .about-intro .hero, .identity-card { min-height: 0; }
+  .identity-card { padding: 24px; gap: 12px; }
+  .identity-name { font-size: 24px; line-height: 30px; letter-spacing: -.25px; }
+  .identity-title { font-size: 17px; line-height: 26px; }
+  .dbb-section { gap: 16px; }
+  .dbb-section h2, .enquiry-section h2 { font-size: 24px; line-height: 30px; letter-spacing: -.25px; }
+  .dbb-section > p:not(.eyebrow) { font-size: 15px; line-height: 23px; }
+  .dbb-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .dbb-card { min-height: 0; padding: 22px; }
+  .dbb-heading > span { width: 50px; font-size: 30px; line-height: 37px; letter-spacing: -.25px; }
+  .dbb-heading h3, .dbb-card p { font-size: 15px; line-height: 23px; }
+  .enquiry-section { gap: 16px; }
+  .enquiry-grid { gap: 16px; }
+  .enquiry-card { gap: 14px; padding: 22px; }
+  .enquiry-card h3 { font-size: 19px; line-height: 24px; }
+  .enquiry-card > p:not(.eyebrow) { font-size: 15px; line-height: 23px; }
+  .site-footer { padding: 18px; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-name, .footer-philosophy, .site-footer .text-link { width: 100%; }
+  .navigation-menu { padding: 24px; }
+  .navigation-menu h1 { font-size: 19px; line-height: 24px; }
+  .navigation-menu a { font-size: 17px; line-height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }

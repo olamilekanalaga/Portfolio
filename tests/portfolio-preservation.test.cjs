@@ -4,12 +4,14 @@ const fs = require('node:fs');
 const { createHash } = require('node:crypto');
 const baseline = require('../docs/connect-preserved-files.json');
 
-test('every pre-existing public portfolio file retains its production bytes', () => {
+test('project evidence retains its production bytes and the former homepage is archived', () => {
   for (const [file, expected] of Object.entries(baseline.files)) {
-    assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'), expected, `${file} changed from production baseline ${baseline.commit}`);
+    const preserved = file === 'dist/index.html' ? 'archive/production-432660a/index.html' : file;
+    assert.equal(createHash('sha256').update(fs.readFileSync(preserved)).digest('hex'), expected, `${file} changed from production baseline ${baseline.commit}`);
   }
 });
 
-test('unapproved redesigned routes are absent from the card-only release', () => {
-  for (const route of ['web3', 'business', 'about', 'insights', 'contact']) assert.equal(fs.existsSync(`dist/${route}/index.html`), false, `${route} must remain on the redesign branch`);
+test('approved services pages and the business alias exist without removing the digital card', () => {
+  for (const route of ['web2', 'web3', 'business', 'about', 'insights', 'contact', 'menu', 'connect']) assert.equal(fs.existsSync(`dist/${route}/index.html`), true);
+  assert.match(fs.readFileSync('dist/business/index.html', 'utf8'), /rel="canonical" href="https:\/\/olamilekanalaga.co.uk\/web2"/);
 });

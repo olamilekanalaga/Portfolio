@@ -1,10 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/build-connect.cjs",
+  "buildCommand": "npm run build",
   "installCommand": "npm ci --include=dev",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/web2", "destination": "/web2/index.html" },
+    { "source": "/business", "destination": "/business/index.html" },
+    { "source": "/web3", "destination": "/web3/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/insights", "destination": "/insights/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/menu", "destination": "/menu/index.html" },
     { "source": "/connect", "destination": "/connect/index.html" },
     { "source": "/connect/admin", "destination": "/connect/admin/index.html" }
   ],
