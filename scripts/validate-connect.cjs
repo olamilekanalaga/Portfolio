@@ -11,4 +11,4 @@ for (const relative of ['connect/index.html', 'connect/admin/index.html']) {
     if (!fs.existsSync(file)) throw new Error(`Missing local card target: ${value}`);
   }
 }
-console.log('Validated both card pages and their static links; existing portfolio left untouched.');
+console.log('Validated both card pages and their static links.');

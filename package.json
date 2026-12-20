@@ -3,8 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "node scripts/build-connect.cjs",
-    "lint": "node scripts/validate-connect.cjs && node --check dist/connect/card.js && node --check dist/connect/admin.js && node --check api/connect.js",
+    "build": "node scripts/build.cjs",
+    "lint": "node scripts/validate-portfolio.cjs && node scripts/validate-connect.cjs && node --check dist/connect/card.js && node --check dist/connect/admin.js && node --check api/connect.js",
     "test": "node --test tests/connect-model.test.cjs tests/connect-api.test.cjs tests/portfolio-preservation.test.cjs && playwright test",
     "test:browser": "playwright test",
     "preview": "node --env-file-if-exists=.env.local scripts/connect-dev.cjs",
@@ -12,12 +12,15 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.11.1",
+    "@fontsource/inter": "^5.2.8",
     "@playwright/test": "1.58.2",
     "jsqr": "^1.4.0",
     "pngjs": "^7.0.0",
     "qrcode": "^1.5.4"
   },
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
     "pg": "^8.16.3"
   }

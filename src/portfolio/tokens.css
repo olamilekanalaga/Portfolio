@@ -1,0 +1,17 @@
+/* Latest Figma palette, shared by all six pages. */
+:root {
+  --background: #F5F6FC;
+  --ink: #20243A;
+  --muted: #59647C;
+  --border: #E4E5F0;
+  --sage: #E4F1E7;
+  --peach: #FBEBD9;
+  --lavender: #EEE8FF;
+  --blue: #E9EDFF;
+  --white: #FFFFFF;
+  --accent: #7040CF;
+  --radius: 12px;
+  --page-gap: 30px;
+  --page-gutter: 80px;
+  --content-gap: 18px;
+}

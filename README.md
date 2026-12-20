@@ -1,60 +1,58 @@
-# Olamilekan Alaga — Personal Portfolio
+# Olamilekan Alaga — Services Portfolio
 
-A static personal portfolio presenting two distinct areas of Web3 experience:
+[olamilekanalaga.co.uk](https://olamilekanalaga.co.uk) presents one research-led professional identity, serving Web2 businesses and Web3 teams. DBB—Desire, Behaviour, Business—is the philosophy behind the work.
 
-- Campaign execution, KOL engagements and creator networks
-- Data research, on-chain analysis and analytical product development
+The existing static HTML/CSS architecture and Vercel deployment are retained. A small Node build generates reusable, accessible pages from the owner's latest Figma design. No client-side framework or application JavaScript is needed to navigate the portfolio.
 
-The campaign overview uses compact, factual reports. Programme-level figures are qualified close to the relevant metrics and remain separate from personal attribution.
+## Pages
 
-## Structure
+| Route | Purpose |
+| --- | --- |
+| `/` | Identity and two service markets |
+| `/web2` | Systems, ERP, analytics, automation and operational research |
+| `/web3` | Research, growth, campaigns and ecosystem partnerships |
+| `/about` | DBB, professional background and supporting capabilities |
+| `/insights` | Existing research report and research approach |
+| `/contact` | Web2/Web3 enquiries, booking, social links and business card |
+| `/menu` | Accessible mobile navigation; ordinary links work without JavaScript |
+| `/business` | Compatibility alias, canonical to `/web2` |
+| `/connect` | Existing independently styled NFC/QR business card |
 
-1. Introduction and portrait
-2. Campaign Execution
-3. Other KOL Engagements
-4. Data, Research & Products
-5. About Me and Contact
+## Development
 
-IFAGRITHM appears as a supporting current-build prototype inside Data, Research & Products. It is not presented as the owner of the historical Breshna, SEND or PRINT3R work.
+Use Node 24:
 
-## Local preview
-
-Run:
-
-```powershell
-python -m http.server 4177 --directory dist
+```sh
+npm ci
+npm run build
+npm run lint
+npm test
+npm run preview
 ```
 
-Then open [http://localhost:4177](http://localhost:4177).
+Preview locally at `http://localhost:4177`. Playwright uses `/usr/bin/chromium`; install Chromium or adjust its executable path for your machine. The test server uses an isolated temporary SQLite database, never production data.
 
-## Verification
+## Editing
 
-The existing portfolio remains static. The added digital business card has Node build, lint and automated test scripts. Verification uses:
+- `src/portfolio/content.cjs`: services, professional background, metadata and existing profile links.
+- `src/portfolio/pages.cjs`, `components.cjs`: semantic page layouts and shared components.
+- `src/portfolio/tokens.css`, `styles.css`: central design tokens and responsive styles.
+- `scripts/build-portfolio.cjs`: generates portfolio HTML, CSS, self-hosted Inter fonts, robots and sitemap.
+- `scripts/build-connect.cjs`: builds the existing card, vCard and printable QR.
+- `dist`: Vercel output. Edit source files, then build; do not edit generated page HTML directly.
 
-- Browser checks at 1440px, 768px, 390px and 320px
-- Campaign metric-grid checks at desktop and mobile widths
-- Local asset, route, download and link validation
-- Console-error and horizontal-overflow checks
-- Desktop and mobile screenshot inspection
+## Evidence and preservation
 
-## Vercel
+The original production homepage is preserved verbatim in `archive/production-432660a/index.html`, outside the public output. All pre-existing reports, photographs, campaign images, styles, downloads and card files remain available. Hash checks protect the archived homepage and the original public assets. Campaign figures retain their original attribution and limitations in [Campaign content notes](docs/CAMPAIGN_CONTENT_NOTES.md).
 
-Framework: Other. Output directory: `dist`. Vercel installs with `npm ci --include=dev` and runs `npm run build` for the new contact card. The build does not regenerate or change the existing homepage or its assets. A Node API supports optional card editing and analytics; persistent hosted storage requires separate configuration.
+The new service pages use concise supporting evidence. The construction delivery-recording application is distinguished from ERP workflows still in design. The Aladdin report is explicitly a supplied historical export, not live performance or realised returns. No prices, testimonials or new results are invented.
 
-The linked local project metadata identifies the existing Vercel project as `portfolio`. The custom production domain is `olamilekanalaga.co.uk`; domain and deployment status must be verified after a production push.
+## Verification and deployment
 
-## Content boundaries
+`npm run lint` validates generated routes, metadata, links, fonts and syntax. `npm test` runs 14 Node test results and 11 browser tests, including responsive screenshots and accessibility checks at 390, 768 and 1440px, navigation and enquiry actions, and the existing card/API regression suite. Portfolio screenshots and layout reports are written to `artifacts/figma-services/` (ignored by Git).
 
-Campaign figures are programme-level records unless explicitly described otherwise. They are not combined into a total spend, payout, participant or audience claim. Historical campaign records are not IFAGRITHM client engagements.
-
-The Aladdin terminal and alert bot remain separate. Bot milestones are observed export outcomes, not realised returns. Superteam and Aladdin screenshots remain supplied snapshots rather than live metrics.
-
-The current owner-supplied CV is served as a PDF at `dist/assets/downloads/Olamilekan_Alaga_CV.pdf`.
-
-See `docs/CAMPAIGN_CONTENT_NOTES.md` for campaign sources, qualifications and known discrepancies. `docs/card-links.json` records the approved public destinations.
+The existing Vercel project is `portfolio`: framework Other, output `dist`, install `npm ci --include=dev`, build `npm run build`. Its Git integration deploys `main` to the existing domain. See [Figma implementation handoff](docs/FIGMA_IMPLEMENTATION.md) for source frames, visual decisions and verification limits.
 
 ## Digital business card
 
-The independently styled `/connect` page uses the portrait and social links already present in this portfolio, plus the CV and Calendly link supplied on 14 December 2026. The card-only release excludes the separate portfolio redesign.
-
-Use Node 24: `npm ci`, `npm run build`, `npm run lint`, `npm test`, then `npm run preview`. See [Connect setup and handoff](docs/CONNECT_HANDOFF.md) for NFC/QR addresses, owner login, hosting configuration and verification limits. The public card works without a database; hosted editing and analytics require the documented database and authentication settings.
+The dark `/connect` page, CV, vCard, QR, Calendly link, API and owner dashboard are preserved. Static card access does not require a database. Hosted editing and analytics require the existing Postgres and authentication configuration described in [Connect setup](docs/CONNECT_HANDOFF.md); this redesign does not configure or replace those services.

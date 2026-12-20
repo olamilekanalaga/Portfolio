@@ -1,0 +1,26 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+for (const file of ['components.cjs', 'content.cjs', 'pages.cjs']) execFileSync(process.execPath, ['--check', `src/portfolio/${file}`]);
+for (const file of ['build.cjs', 'build-portfolio.cjs']) execFileSync(process.execPath, ['--check', `scripts/${file}`]);
+const routes = ['', 'web2', 'web3', 'about', 'insights', 'contact', 'menu', 'business'];
+for (const route of routes) {
+  const file = path.join('dist', route, 'index.html');
+  const html = fs.readFileSync(file, 'utf8');
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, `${route}: one h1`);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length, `${route}: duplicate id`);
+  assert.match(html, /<meta name="description" content="[^"]+">/);
+  assert.match(html, /rel="canonical"/);
+  assert.match(html, /property="og:image"/);
+  assert.doesNotMatch(html, /https:\/\/www.figma.com\/api\/mcp\/asset|localhost|upload pending|\{\{\w+\}\}/);
+  for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    assert.ok(value.trim(), 'Empty destination');
+    if (value.startsWith('#')) assert.ok(ids.includes(value.slice(1)), `Missing fragment ${value}`);
+    if (value.startsWith('/')) assert.ok(fs.existsSync(path.join('dist', value.split(/[?#]/)[0])), `${file}: missing ${value}`);
+  }
+}
+for (const weight of [400, 500, 600]) assert.ok(fs.statSync(`dist/assets/fonts/inter-latin-${weight}-normal.woff2`).size > 1000);
+assert.equal(fs.readFileSync('dist/web2/index.html', 'utf8'), fs.readFileSync('dist/business/index.html', 'utf8'));
+console.log('Validated portfolio markup, canonical routes, local fonts, metadata, fragments and static links.');

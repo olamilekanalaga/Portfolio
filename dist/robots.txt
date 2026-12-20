@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /connect/admin
+Sitemap: https://olamilekanalaga.co.uk/sitemap.xml
