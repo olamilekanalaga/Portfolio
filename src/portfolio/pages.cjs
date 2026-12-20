@@ -23,7 +23,7 @@ function about() {
     philosophy.map(([letter, title, copy, colour]) => `<article class="panel dbb-card ${colour}"><div class="dbb-heading"><span aria-hidden="true">${letter}</span>${h(title, 3)}</div>${p(copy)}</article>`).join('') +
     `</div>${p('Data science helps me observe behaviour. Economics helps me understand it. Software helps me capture it. Business turns that understanding into value.')}</section>` +
     panel({ label: 'PROFESSIONAL BACKGROUND', title: 'Learning, research and practice.', attrs: 'data-section="background"', className: 'background-panel', body: background.map(([title, copy]) => h(title, 3) + p(copy)).join('') }) +
-    panel({ label: 'CAPABILITIES SUPPORTING THE SERVICES', title: 'The tools behind the thinking.', colour: 'sage', attrs: 'data-section="capabilities"', body: p('Business Systems Analysis · Data Science · Software Development · Web3 Growth · Economic Research · Predictive Analytics · Data Engineering · Strategic Partnerships') }) +
+    panel({ label: 'CAPABILITIES SUPPORTING THE SERVICES', title: 'The tools behind the thinking.', colour: 'sage', attrs: 'data-section="capabilities"', body: p('Business Systems Analysis · Data Science · Software Development · Web3 Growth · Economic Research · Predictive Analytics · Data Engineering · Strategic Partnerships'.replaceAll(' · ', ' \u200b· ')) }) +
     cta('Let’s work on a question that matters.', 'Open to Business Systems Analysis, Business Operations, Data Analytics, ERP and workflow projects, and research-led Web3 growth and partnerships.', 'Start a conversation', 'lavender');
 }
 function insights() {
