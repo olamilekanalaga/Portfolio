@@ -9,6 +9,8 @@
     { "source": "/business", "destination": "/business/index.html" },
     { "source": "/web3", "destination": "/web3/index.html" },
     { "source": "/work", "destination": "/work/index.html" },
+    { "source": "/testimonials/edenfi", "destination": "/testimonials/edenfi/index.html" },
+    { "source": "/testimonials/breshna", "destination": "/testimonials/breshna/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
     { "source": "/insights", "destination": "/insights/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },

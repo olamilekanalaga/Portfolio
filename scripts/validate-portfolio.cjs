@@ -2,9 +2,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-for (const file of ['components.cjs', 'content.cjs', 'pages.cjs', 'work.cjs']) execFileSync(process.execPath, ['--check', `src/portfolio/${file}`]);
+for (const file of ['components.cjs', 'content.cjs', 'pages.cjs', 'work.cjs', 'testimonials.cjs', 'testimonials.js']) execFileSync(process.execPath, ['--check', `src/portfolio/${file}`]);
 for (const file of ['build.cjs', 'build-portfolio.cjs']) execFileSync(process.execPath, ['--check', `scripts/${file}`]);
-const routes = ['', 'web2', 'web3', 'work', 'about', 'insights', 'contact', 'menu', 'business'];
+const routes = ['', 'web2', 'web3', 'work', 'about', 'insights', 'contact', 'menu', 'business', 'testimonials/edenfi', 'testimonials/breshna'];
 for (const route of routes) {
   const file = path.join('dist', route, 'index.html');
   const html = fs.readFileSync(file, 'utf8');
