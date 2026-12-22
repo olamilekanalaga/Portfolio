@@ -36,33 +36,30 @@ const routeFor = t => '/testimonials/' + t.id;
 function testimonialCard(t, { detail = false } = {}) {
   const label = e(t.name + ' founder testimonial');
   const heading = detail ? 2 : 4;
-  return `<article class="panel testimonial-card ${t.colour}" id="testimonial-${t.id}" aria-labelledby="testimonial-title-${t.id}">
-    <header class="testimonial-heading"><img class="project-logo" src="${t.logo}" alt="${e(t.name)} logo" width="52" height="52"><div><h${heading} id="testimonial-title-${t.id}">${e(t.name)}</h${heading}>${p(t.role, 'testimonial-role')}</div></header>
-    ${p(t.description, 'testimonial-description')}
-    ${t.quote ? `<blockquote class="testimonial-quote"><p>“${e(t.quote)}”</p><cite>${e(t.name)} founder</cite></blockquote>` : ''}
-    ${t.audio ? `<div class="testimonial-player" data-audio-player data-project="${e(t.name)}">
-      <p class="testimonial-recording-label">Founder recording · <span data-duration>${t.duration} seconds</span></p>
-      <audio controls preload="none" aria-label="${label}" src="${t.audio}">Your browser does not support audio playback.</audio>
-      <div class="testimonial-controls" hidden>
-        <button class="testimonial-play" type="button" aria-label="Play ${label}" data-play><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path data-play-icon fill="currentColor" d="M4 2 13 8 4 14Z"/></svg><span data-play-label>Play</span></button>
-        <div class="testimonial-progress"><label class="audio-sr-only" for="seek-${t.id}">Seek ${label}</label><input id="seek-${t.id}" data-seek type="range" min="0" max="${t.duration}" value="0" step="0.1" aria-valuetext="0:00 of 0:51" disabled><div class="testimonial-time" aria-hidden="true"><span data-elapsed>0:00</span><span data-total>0:51</span></div></div>
-      </div>
+  return `<article class="panel testimonial-card${detail ? ' testimonial-card--detail' : ''}" id="testimonial-${t.id}" aria-labelledby="testimonial-title-${t.id}">
+    ${t.video ? `<div class="testimonial-video" data-video-player data-project="${e(t.name)}">
+      <video controls playsinline preload="none" width="1080" height="1350" poster="/assets/testimonials/${t.id}-poster.jpg" aria-label="${label}" aria-describedby="recording-note-${t.id}" src="${t.video}" tabindex="0"><track kind="captions" label="English" srclang="en" src="/assets/testimonials/${t.id}.vtt">Your browser does not support video playback.</video>
+      <div class="testimonial-video-toolbar"><button class="testimonial-play" type="button" aria-label="Play ${label}" data-play hidden><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path data-play-icon fill="currentColor" d="M4 2 13 8 4 14Z"/></svg><span data-play-label>Play recording</span></button><span class="testimonial-duration">0:51 · Captioned video</span></div>
       <p class="testimonial-playback-status" role="status" aria-live="polite" data-status></p>
-      <a class="text-link recording-file" href="${t.audio}">Open audio file →</a>
-    </div>` : p('Founder recording to follow.', 'evidence-note')}
-    ${t.captions ? `<details class="testimonial-captions"><summary>Read recording captions</summary><div>${p('Text from the supplied recording. Statements and figures are the founder’s account at the time of recording.', 'evidence-note')}${t.captions.map(text => p(text)).join('')}</div></details>` : ''}
-    <div class="testimonial-actions">${detail ? `<button type="button" class="text-link testimonial-share" data-share="${routeFor(t)}" hidden>Share testimonial →</button><p class="testimonial-share-status" role="status"></p>` : link('Open & share testimonial →', routeFor(t))}${t.video ? link('Watch the captioned recording →', t.video) : ''}</div>
-    ${detail ? p('Founder feedback about my contribution. Any campaign figures mentioned in the recording are the speaker’s account, not independently verified results or results attributable to me alone.', 'evidence-note') + (t.id === 'breshna' ? link('See campaign figures and evidence notes →', '/work#breshna') : '') : ''}
+    </div>` : ''}
+    <div class="testimonial-copy ${t.colour}">
+      <header class="testimonial-heading"><div><h${heading} id="testimonial-title-${t.id}">${e(t.name)}</h${heading}>${p(t.role, 'testimonial-role')}</div></header>
+      ${p(t.description, 'testimonial-description')}
+      <p class="evidence-note" id="recording-note-${t.id}">Original founder recording with on-screen captions.</p>
+      <div class="testimonial-actions">${detail ? `<button type="button" class="text-link testimonial-share" data-share="${routeFor(t)}" hidden>Share testimonial →</button><p class="testimonial-share-status" role="status"></p>` : link('Open & share testimonial →', routeFor(t))}${t.video ? link('Open original video →', t.video) : ''}</div>
+      ${t.captions ? `<details class="testimonial-captions"><summary>Read recording captions</summary><div>${p('Text from the supplied recording. Statements and figures are the founder’s account at the time of recording.', 'evidence-note')}${t.captions.map(text => p(text)).join('')}</div></details>` : ''}
+      ${detail ? p('Founder feedback about my contribution. Any campaign figures mentioned in the recording are the speaker’s account, not independently verified results or results attributable to me alone.', 'evidence-note') + (t.id === 'breshna' ? link('See campaign figures and evidence notes →', '/work#breshna') : '') : ''}
+    </div>
   </article>`.replace(/^[ \t]+$/gm, '');
 }
 
 function founderTestimonials() {
-  return `<section class="founder-testimonials" id="founder-testimonials" aria-labelledby="founder-testimonials-title">${eyebrow('COMMUNITY GROWTH')}<h3 id="founder-testimonials-title">Founder Testimonials</h3>${p('Hear founders describe the work in their own words.')}<div class="testimonial-grid">${testimonials.map(t => testimonialCard(t)).join('')}</div></section>`;
+  return `<section class="founder-testimonials" id="founder-testimonials" aria-labelledby="founder-testimonials-title">${eyebrow('COMMUNITY GROWTH')}<h3 id="founder-testimonials-title">Founder Testimonials</h3>${p('Watch founders describe the work in their own words.')}<div class="testimonial-grid">${testimonials.map(t => testimonialCard(t)).join('')}</div></section>`;
 }
 
 function testimonialPage(t) {
   const other = testimonials.find(item => item.id !== t.id);
-  return `<section class="testimonial-detail" aria-labelledby="page-title">${eyebrow('COMMUNITY GROWTH · OLAMILEKAN ALAGA')}<h1 id="page-title">${e(t.name)} founder testimonial</h1>${testimonialCard(t, { detail: true })}<nav class="testimonial-navigation" aria-label="Testimonial navigation">${link('← All founder testimonials', '/work#founder-testimonials')}${link('Listen to ' + other.name + ' →', routeFor(other))}</nav></section>` + cta('Let’s help your product reach people.', 'Discuss community growth, creator campaigns or distribution for your product.', 'Start a conversation', t.colour);
+  return `<section class="testimonial-detail" aria-labelledby="page-title">${eyebrow('COMMUNITY GROWTH · OLAMILEKAN ALAGA')}<h1 id="page-title">${e(t.name)} founder testimonial</h1>${testimonialCard(t, { detail: true })}<nav class="testimonial-navigation" aria-label="Testimonial navigation">${link('← All founder testimonials', '/work#founder-testimonials')}${link('Watch ' + other.name + ' →', routeFor(other))}</nav></section>` + cta('Let’s help your product reach people.', 'Discuss community growth, creator campaigns or distribution for your product.', 'Start a conversation', t.colour);
 }
 const testimonialPages = Object.fromEntries(testimonials.map(t => ['testimonials/' + t.id, () => testimonialPage(t)]));
 module.exports = { testimonials, routeFor, testimonialCard, founderTestimonials, testimonialPages };

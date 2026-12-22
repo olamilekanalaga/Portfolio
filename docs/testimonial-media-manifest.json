@@ -3,24 +3,40 @@
     "bytes": 3270161,
     "sha256": "259dd25e86d871468fc6cd0f0b76b45dcaf6aff760f0764dca2c456f1d9274e8"
   },
+  "breshna-poster.jpg": {
+    "bytes": 122786,
+    "sha256": "45b6c54c89c8738f96415ae108a492257ba1ddf20e9568be472dd7023edb5e7d"
+  },
   "breshna-share.png": {
-    "bytes": 41021,
-    "sha256": "4feabd07f2d79e5451a6a0bcb85f8c6ac34fb47deca8094c1583c020a1d97d91"
+    "bytes": 41242,
+    "sha256": "6c2afc46bb72a070f1e16817ea6cb3ea213280a41cec8b90323193c8b48d3161"
   },
   "breshna.mp3": {
     "bytes": 821750,
     "sha256": "ec6bbb034bb1744fd2098ab3d52da55f2aa3fe5dae45b75fecf19776723d53bf"
   },
+  "breshna.vtt": {
+    "bytes": 1234,
+    "sha256": "4bef55e5bc6fced4db260a6d615733df6bc9dbafb0a633484a958b12d1893116"
+  },
   "edenfi-original.mp4": {
     "bytes": 3368758,
     "sha256": "cef54b5650b74a3fdabbaec264d0010b9c9ccdfbe62a361772e07675afa6a841"
   },
+  "edenfi-poster.jpg": {
+    "bytes": 135920,
+    "sha256": "93233c29aa1dc9af19564a817c9b4c39a0520c1cb5444d560adc251855421d87"
+  },
   "edenfi-share.png": {
-    "bytes": 34460,
-    "sha256": "d1152c73f9cf88462ad2334fcfdb9f21ec18eaa1bda460b9d56b6bc5805f101b"
+    "bytes": 34685,
+    "sha256": "749ad02bafe203f9d6b4b4cda472988ea0da726ed60df9123b2c9d52e280b172"
   },
   "edenfi.mp3": {
     "bytes": 819243,
     "sha256": "6f65a29df99dd609def0fd476a5a8ec95ff1930635bb09f43ba175ccd401fcfa"
+  },
+  "edenfi.vtt": {
+    "bytes": 1331,
+    "sha256": "897581187f940fffda947ff2b0c7329a6034da9cf53240dd07871e16c741b677"
   }
 }

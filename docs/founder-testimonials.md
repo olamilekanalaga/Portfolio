@@ -11,7 +11,7 @@ brand assets, contact details, booking integration and `/connect` are preserved.
 - Breshna: https://olamilekanalaga.co.uk/testimonials/breshna
 
 Each direct page is public and immediately displays the project, contribution and
-audio player. Unique canonical, Open Graph and Twitter metadata use a 1200 × 630
+original captioned video player. Unique canonical, Open Graph and Twitter metadata use a 1200 × 630
 PNG made with the existing project logo and portfolio colours. Share buttons use
 the device share sheet when supported, then clipboard or a visible copyable URL.
 Social platforms decide how and when their cached preview is displayed.
@@ -30,7 +30,7 @@ are preserved byte-for-byte as the captioned originals:
 MP3s contain the complete audio tracks, encoded at 128 kbps without trimming,
 voice generation, speed changes or audio overlays. Measured encoded durations
 are approximately 51.17 seconds (EdenFi) and 51.33 seconds (Breshna), displayed as
-51 seconds. Each MP3 is about 0.8 MB and loads only after interaction.
+51 seconds. The MP3 URLs remain available for compatibility, but the visible cards now embed the original MP4s.
 
 The EdenFi headline quote and both role descriptions came from the user's brief.
 Breshna's quote is taken from the supplied recording's captions at approximately
@@ -40,12 +40,29 @@ statement remains in that attributed account, not a new personal performance
 metric. Existing campaign budget/reward/contribution qualifications are retained.
 Neither role is described as Discord management.
 
+## Captioned-video design update
+
+At the owner's request, the supplied recordings themselves are now the visual
+centrepieces. Their original FoundersLab artwork, waveform animation and on-screen
+captions are shown at the original 4:5 ratio with no cropping or replacement
+artwork. First-frame JPEG posters show the real recording before playback. Each
+player uses native video controls, inline mobile playback, fullscreen support and
+an accessible play/pause button. The poster is shown without a controls overlay
+until playback starts; clicking the poster or Play starts the original video. No video autoplays or loads in full on page entry.
+
+On desktop, each direct page places the recording beside its contribution
+summary; on mobile, the recording comes first and the summary sits below.
+Community cards show the recording above its description. Separate quote panels,
+custom audio progress bars and duplicate project logos have been removed. The
+originals' burned-in captions remain visible, with optional English WebVTT tracks
+and expandable text for accessibility. No other portfolio sections were redesigned.
+
 ## Implementation and maintenance
 
 - `src/portfolio/testimonials.cjs`: records, quotes, supplied captions, shared
   cards, community section and direct pages. Keep future recordings absent until
-  an authorised file is available; a missing source does not create an audio player.
-- `src/portfolio/testimonials.js`: progressive audio controls, seek/progress,
+  an authorised file is available; a missing source does not create an original captioned video player.
+- `src/portfolio/testimonials.js`: native video enhancement, play/pause,
   single-recording playback, error/retry handling and sharing. No autoplay,
   third-party player, cookies or added analytics.
 - `src/portfolio/pages.cjs`: community insertion and a Web3 evidence link.
@@ -57,7 +74,7 @@ Neither role is described as Discord management.
 - `scripts/generate-testimonial-shares.cjs`: regenerate the social PNGs offline
   using the installed Chromium after changing logos or titles.
 
-Rebuild with `npm run build`. Native audio controls and direct audio/video links
+Rebuild with `npm run build`. Native video controls and direct original-video links
 remain available when JavaScript is disabled. Enhanced controls and the
 single-recording rule require JavaScript. Only the small player script is loaded
 on `/work` and the two testimonial pages.
@@ -66,14 +83,15 @@ on `/work` and the two testimonial pages.
 
 Commands: `npm run build`, `npm run lint`, `npm test`, `git diff --check`.
 
-`tests/testimonials.spec.cjs` checks real MP3 decoding/playback and duration,
+`tests/testimonials.spec.cjs` checks real MP4 decoding/playback, video dimensions and duration,
 pause, seeking with pointer/keyboard, completion/replay, one recording at a time,
 byte-range responses, load-error recovery, no autoplay, public routes, sharing,
 native no-JavaScript fallback, metadata, accessible controls and captions.
 Screenshots are generated at 390, 768 and 1440 px under
-`artifacts/founder-testimonials/`. Existing portfolio, card, preservation and
+`artifacts/captioned-testimonials/`. Existing portfolio, card, preservation and
 API tests run as well. Browser tests use Chromium, including mobile-sized
 viewports; they do not represent tests on physical iPhones or Android phones.
 
 Deployment uses the existing GitHub main → Vercel workflow. The pre-change
-production revision is preserved on `backup/pre-founder-testimonials`.
+production revision is preserved on `backup/pre-founder-testimonials`; the audio-card revision is preserved on
+`backup/pre-captioned-video-design`.
