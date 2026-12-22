@@ -38,16 +38,13 @@ function testimonialCard(t, { detail = false } = {}) {
   const heading = detail ? 2 : 4;
   return `<article class="panel testimonial-card${detail ? ' testimonial-card--detail' : ''}" id="testimonial-${t.id}" aria-labelledby="testimonial-title-${t.id}">
     ${t.video ? `<div class="testimonial-video" data-video-player data-project="${e(t.name)}">
-      <video controls playsinline preload="none" width="1080" height="1350" poster="/assets/testimonials/${t.id}-poster.jpg" aria-label="${label}" aria-describedby="recording-note-${t.id}" src="${t.video}" tabindex="0"><track kind="captions" label="English" srclang="en" src="/assets/testimonials/${t.id}.vtt">Your browser does not support video playback.</video>
+      <video controls playsinline preload="none" width="1080" height="1350" poster="/assets/testimonials/${t.id}-poster.jpg" aria-label="${label}" src="${t.video}" tabindex="0"><track kind="captions" label="English" srclang="en" src="/assets/testimonials/${t.id}.vtt">Your browser does not support video playback.</video>
       <div class="testimonial-video-toolbar"><button class="testimonial-play" type="button" aria-label="Play ${label}" data-play hidden><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path data-play-icon fill="currentColor" d="M4 2 13 8 4 14Z"/></svg><span data-play-label>Play recording</span></button><span class="testimonial-duration">0:51 · Captioned video</span></div>
       <p class="testimonial-playback-status" role="status" aria-live="polite" data-status></p>
     </div>` : ''}
     <div class="testimonial-copy ${t.colour}">
-      <header class="testimonial-heading"><div><h${heading} id="testimonial-title-${t.id}">${e(t.name)}</h${heading}>${p(t.role, 'testimonial-role')}</div></header>
+      <header class="testimonial-heading"><div><h${heading} id="testimonial-title-${t.id}">${detail ? e(t.name) : `<a href="${routeFor(t)}">${e(t.name)}</a>`}</h${heading}>${p(t.role, 'testimonial-role')}</div></header>
       ${p(t.description, 'testimonial-description')}
-      <p class="evidence-note" id="recording-note-${t.id}">Original founder recording with on-screen captions.</p>
-      <div class="testimonial-actions">${detail ? `<button type="button" class="text-link testimonial-share" data-share="${routeFor(t)}" hidden>Share testimonial →</button><p class="testimonial-share-status" role="status"></p>` : link('Open & share testimonial →', routeFor(t))}${t.video ? link('Open original video →', t.video) : ''}</div>
-      ${t.captions ? `<details class="testimonial-captions"><summary>Read recording captions</summary><div>${p('Text from the supplied recording. Statements and figures are the founder’s account at the time of recording.', 'evidence-note')}${t.captions.map(text => p(text)).join('')}</div></details>` : ''}
       ${detail ? p('Founder feedback about my contribution. Any campaign figures mentioned in the recording are the speaker’s account, not independently verified results or results attributable to me alone.', 'evidence-note') + (t.id === 'breshna' ? link('See campaign figures and evidence notes →', '/work#breshna') : '') : ''}
     </div>
   </article>`.replace(/^[ \t]+$/gm, '');

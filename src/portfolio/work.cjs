@@ -14,7 +14,7 @@ const campaigns = [
     id: 'breshna', name: 'Breshna', title: 'Helping creators introduce a game-making product', colour: 'peach', logo: '/assets/logos/breshna.jpeg', url: urls.breshna,
     question: 'What could encourage a referred user to create their first game?',
     role: 'Campaign coordination. Role context: Lead Ambassador / Web3 Gaming Community Growth, January–April 2023. These role dates are not asserted as exact campaign dates.',
-    metrics: [['Campaign duration', '4 months'], ['Reported participants', '1,000'], ['Referred game-creating users', '100,000'], ['Campaign budget', '$100,000'], ['Reward per qualifying referral', '$1']],
+    metrics: [['Campaign duration', '6 months'], ['Reported participants', '1,000'], ['Referred game-creating users', '100,000'], ['Campaign budget', '$100,000'], ['Reward per qualifying referral', '$1']],
     note: 'Campaign budget is not a verified payout total.',
     details: ['The 100,000 figure is an aggregate across participating creators, not a result attributed to one person.', 'The $1 reward applied to a referred user’s qualifying first-game creation. Registration alone did not qualify.', 'Campaign-specific payout records were not supplied. Wider company growth posts do not independently verify these campaign results.', 'The current owner-supplied record reports 1,000 participants; an older evidence note says the creator count was not supplied.'],
   },
