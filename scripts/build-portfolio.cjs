@@ -3,12 +3,14 @@ const path = require('node:path');
 const { escape, header, footer } = require('../src/portfolio/components.cjs');
 const { metadata, links } = require('../src/portfolio/content.cjs');
 const pages = require('../src/portfolio/pages.cjs');
+const { testimonials } = require('../src/portfolio/testimonials.cjs');
 const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
 const origin = 'https://olamilekanalaga.co.uk';
 const write = (file, data) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, data); };
 const css = ['tokens.css', 'styles.css'].map(f => fs.readFileSync(path.join(root, 'src/portfolio', f), 'utf8')).join('\n');
 write(path.join(dist, 'portfolio.css'), css);
+write(path.join(dist, 'testimonials.js'), fs.readFileSync(path.join(root, 'src/portfolio/testimonials.js')));
 for (const weight of [400, 500, 600]) {
   const name = `inter-latin-${weight}-normal.woff2`;
   write(path.join(dist, 'assets/fonts', name), fs.readFileSync(path.join(root, 'node_modules/@fontsource/inter/files', name)));
@@ -19,14 +21,19 @@ write(path.join(dist, 'assets/fonts/OFL-arrow.txt'), fs.readFileSync(path.join(r
 const identity = { '@context': 'https://schema.org', '@type': 'Person', name: links.name, url: origin, jobTitle: 'Business Systems Analysis · Data Science · Software Development · Web3 Growth', email: links.email, image: origin + links.photo, sameAs: [links.linkedin, links.x, links.telegram, links.github] };
 for (const [name, render] of Object.entries(pages)) {
   const route = name === 'home' ? '/' : '/' + name;
-  const [title, description] = metadata[name];
+  const testimonial = testimonials.find(t => name === 'testimonials/' + t.id);
+  const [title, description] = testimonial ? [`${testimonial.name} founder testimonial`, `${testimonial.role}. ${testimonial.description} Listen to the 51-second founder recording.`] : metadata[name];
+  const shareImage = testimonial ? `/assets/testimonials/${testimonial.id}-share.png` : links.photo;
+  const shareAlt = testimonial ? `${testimonial.name} founder testimonial — ${testimonial.role} — Olamilekan Alaga` : 'Olamilekan Alaga';
+  const testimonialMeta = testimonial ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${origin + shareImage}"><meta name="twitter:image:alt" content="${escape(shareAlt)}">` : '';
+  const audioScript = testimonial || name === 'work' ? '<script src="/testimonials.js" defer></script>' : '';
   const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)} — Olamilekan Alaga</title><meta name="description" content="${escape(description)}"><meta name="theme-color" content="#F5F6FC"><link rel="canonical" href="${origin + route}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/portfolio.css"><meta property="og:type" content="website"><meta property="og:site_name" content="Olamilekan Alaga"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${origin + route}"><meta property="og:image" content="${origin + links.photo}"><meta property="og:image:alt" content="Olamilekan Alaga"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@Ola_Crrypt">${name === 'menu' ? '<meta name="robots" content="noindex,follow">' : ''}<script type="application/ld+json">${JSON.stringify(identity).replace(/</g, '\\u003c')}</script></head>
-<body class="route-${name}"><a class="skip-link" href="#main">Skip to content</a>${name === 'menu' ? render() : `<div class="page">${header(route)}<main class="page-content" id="main">${render()}</main>${footer()}</div>`}</body></html>\n`;
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)} — Olamilekan Alaga</title><meta name="description" content="${escape(description)}"><meta name="theme-color" content="#F5F6FC"><link rel="canonical" href="${origin + route}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/portfolio.css"><meta property="og:type" content="website"><meta property="og:site_name" content="Olamilekan Alaga"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${origin + route}"><meta property="og:image" content="${origin + shareImage}"><meta property="og:image:alt" content="${escape(shareAlt)}"><meta name="twitter:card" content="${testimonial ? 'summary_large_image' : 'summary'}"><meta name="twitter:site" content="@Ola_Crrypt">${testimonialMeta}${audioScript}${name === 'menu' ? '<meta name="robots" content="noindex,follow">' : ''}<script type="application/ld+json">${JSON.stringify(identity).replace(/</g, '\\u003c')}</script></head>
+<body class="route-${name.replaceAll('/', '-')}"><a class="skip-link" href="#main">Skip to content</a>${name === 'menu' ? render() : `<div class="page">${header(route)}<main class="page-content" id="main">${render()}</main>${footer()}</div>`}</body></html>\n`;
   write(path.join(dist, name === 'home' ? 'index.html' : `${name}/index.html`), html);
   // Preserve the previously planned /business route with canonical Web2 content.
   if (name === 'web2') write(path.join(dist, 'business/index.html'), html);
 }
 write(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /connect/admin\nSitemap: ${origin}/sitemap.xml\n`);
-write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', '/web2', '/web3', '/work', '/about', '/insights', '/contact', '/connect'].map(route => `<url><loc>${origin}${route || '/'}</loc></url>`).join('')}</urlset>\n`);
-console.log('Built seven portfolio pages, navigation menu, /business alias, local fonts and SEO files.');
+write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', '/web2', '/web3', '/work', '/about', '/insights', '/contact', '/connect', ...testimonials.map(t => '/testimonials/' + t.id)].map(route => `<url><loc>${origin}${route || '/'}</loc></url>`).join('')}</urlset>\n`);
+console.log('Built portfolio pages, founder testimonials, navigation menu, /business alias, local fonts and SEO files.');
