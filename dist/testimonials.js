@@ -1,59 +1,45 @@
 (() => {
   'use strict';
-  const time = value => `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, '0')}`;
-  // Capture native media events too, so the rule holds with native controls.
+  // Native controls remain available; starting either recording pauses the other.
   document.addEventListener('play', event => {
     if (!(event.target instanceof HTMLMediaElement)) return;
     document.querySelectorAll('audio, video').forEach(media => {
       if (media !== event.target) media.pause();
     });
   }, true);
-  document.querySelectorAll('[data-audio-player]').forEach(player => {
-    const audio = player.querySelector('audio');
-    const controls = player.querySelector('.testimonial-controls');
+  document.querySelectorAll('[data-video-player]').forEach(player => {
+    const video = player.querySelector('video');
     const play = player.querySelector('[data-play]');
-    const seek = player.querySelector('[data-seek]');
     const status = player.querySelector('[data-status]');
-    const initialDuration = Number(seek.max);
     const update = () => {
-      const duration = Number.isFinite(audio.duration) ? audio.duration : initialDuration;
-      seek.max = duration;
-      seek.value = audio.currentTime;
-      seek.disabled = !Number.isFinite(audio.duration);
-      seek.setAttribute('aria-valuetext', `${time(audio.currentTime)} of ${time(duration)}`);
-      player.querySelector('[data-elapsed]').textContent = time(audio.currentTime);
-      player.querySelector('[data-total]').textContent = time(duration);
-      player.querySelector('[data-duration]').textContent = `${Math.round(duration)} seconds`;
-      const playing = !audio.paused && !audio.ended;
+      const playing = !video.paused && !video.ended;
       play.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${player.dataset.project} founder testimonial`);
-      player.querySelector('[data-play-label]').textContent = playing ? 'Pause' : 'Play';
+      player.querySelector('[data-play-label]').textContent = playing ? 'Pause recording' : 'Play recording';
       player.querySelector('[data-play-icon]').setAttribute('d', playing ? 'M3 2H6V14H3ZM10 2H13V14H10Z' : 'M4 2 13 8 4 14Z');
     };
     play.addEventListener('click', async () => {
-      if (!audio.paused) { audio.pause(); return; }
+      if (!video.paused) { video.pause(); return; }
       status.textContent = 'Loading recording…';
       try {
-        if (audio.error) audio.load();
-        await audio.play();
+        if (video.error) video.load();
+        await video.play();
         status.textContent = '';
       } catch (error) {
-        if (error.name !== 'AbortError') status.textContent = 'Playback could not start. Try again or open the audio file below.';
+        if (error.name !== 'AbortError') status.textContent = 'Playback could not start. Try again or open the original video below.';
       }
       update();
     });
-    seek.addEventListener('input', () => {
-      if (Number.isFinite(audio.duration)) audio.currentTime = Number(seek.value);
-      update();
-    });
-    ['loadedmetadata', 'durationchange', 'timeupdate', 'play', 'pause', 'ended'].forEach(event => audio.addEventListener(event, update));
-    audio.addEventListener('waiting', () => { status.textContent = 'Loading recording…'; });
-    audio.addEventListener('playing', () => { status.textContent = ''; });
-    audio.addEventListener('pause', () => { if (!audio.error) status.textContent = ''; });
-    audio.addEventListener('error', () => { status.textContent = 'This recording could not load. Try again or open the audio file below.'; });
-    // Only replace the native controls after the enhancement is ready.
-    audio.controls = false;
-    audio.hidden = true;
-    controls.hidden = false;
+    ['play', 'pause', 'ended'].forEach(event => video.addEventListener(event, update));
+    video.addEventListener('play', () => { video.controls = true; });
+    video.addEventListener('click', () => { if (!video.controls) play.click(); });
+    video.addEventListener('waiting', () => { status.textContent = 'Loading recording…'; });
+    video.addEventListener('playing', () => { status.textContent = ''; });
+    video.addEventListener('pause', () => { if (!video.error) status.textContent = ''; });
+    video.addEventListener('error', () => { status.textContent = 'This recording could not load. Try again or open the original video below.'; });
+    play.hidden = false;
+    // Show the original poster without a native-control overlay until playback.
+    // With JavaScript disabled, the HTML's native controls remain available.
+    video.controls = false;
     update();
   });
   document.querySelectorAll('[data-share]').forEach(button => {

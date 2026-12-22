@@ -16,7 +16,7 @@ const asset = (file, type) => `data:${type};base64,${fs.readFileSync(path.join(r
         *{box-sizing:border-box}body{margin:0;background:#F5F6FC;color:#20243A;font-family:Inter,Arial,sans-serif;padding:44px;width:1200px;height:630px}
         article{height:100%;padding:42px;border:1px solid #E4E5F0;border-radius:12px;background:${t.colour === 'sage' ? '#E4F1E7' : '#EEE8FF'};display:flex;flex-direction:column;justify-content:space-between}
         header,footer{display:flex;justify-content:space-between;align-items:center}header{font-size:19px;letter-spacing:2px}img{width:96px;height:96px;border-radius:12px;object-fit:contain}h1{font-size:64px;line-height:1.1;margin:20px 0 12px;letter-spacing:-2px}p{font-size:27px;margin:0}footer{font-size:22px}.listen{background:#20243A;color:#fff;padding:14px 24px;border-radius:8px;font-size:20px}
-      </style></head><body><article><header><span>FOUNDER TESTIMONIAL</span><img src="${asset(t.logo, 'image/jpeg')}" alt=""></header><div><h1>${escape(t.name)}</h1><p>${escape(t.role)}</p></div><footer><span>Olamilekan Alaga · @Ola_Crrypt</span><span class="listen">Listen · 51 seconds</span></footer></article></body></html>`);
+      </style></head><body><article><header><span>FOUNDER TESTIMONIAL</span><img src="${asset(t.logo, 'image/jpeg')}" alt=""></header><div><h1>${escape(t.name)}</h1><p>${escape(t.role)}</p></div><footer><span>Olamilekan Alaga · @Ola_Crrypt</span><span class="listen">Watch · 51 seconds</span></footer></article></body></html>`);
       await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(img => img.decode())); });
       await page.screenshot({ path: path.join(root, 'dist/assets/testimonials', `${t.id}-share.png`) });
     }
