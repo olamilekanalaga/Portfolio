@@ -12,8 +12,7 @@ brand assets, contact details, booking integration and `/connect` are preserved.
 
 Each direct page is public and immediately displays the project, contribution and
 original captioned video player. Unique canonical, Open Graph and Twitter metadata use a 1200 × 630
-PNG made with the existing project logo and portfolio colours. Share buttons use
-the device share sheet when supported, then clipboard or a visible copyable URL.
+PNG made with the existing project logo and portfolio colours. The URLs remain directly shareable; community project titles link to the individual pages.
 Social platforms decide how and when their cached preview is displayed.
 
 ## Source and evidence
@@ -34,7 +33,7 @@ are approximately 51.17 seconds (EdenFi) and 51.33 seconds (Breshna), displayed 
 
 The EdenFi headline quote and both role descriptions came from the user's brief.
 Breshna's quote is taken from the supplied recording's captions at approximately
-26–32 seconds. Expandable text reproduces the on-screen captions; it is not an
+26–32 seconds. The retained caption data reproduces the on-screen captions; it is not an
 independent verification of the founder's account. Breshna's historical 10,000-user
 statement remains in that attributed account, not a new personal performance
 metric. Existing campaign budget/reward/contribution qualifications are retained.
@@ -55,7 +54,7 @@ summary; on mobile, the recording comes first and the summary sits below.
 Community cards show the recording above its description. Separate quote panels,
 custom audio progress bars and duplicate project logos have been removed. The
 originals' burned-in captions remain visible, with optional English WebVTT tracks
-and expandable text for accessibility. No other portfolio sections were redesigned.
+for accessibility. No other portfolio sections were redesigned.
 
 ## Implementation and maintenance
 
@@ -63,7 +62,7 @@ and expandable text for accessibility. No other portfolio sections were redesign
   cards, community section and direct pages. Keep future recordings absent until
   an authorised file is available; a missing source does not create an original captioned video player.
 - `src/portfolio/testimonials.js`: native video enhancement, play/pause,
-  single-recording playback, error/retry handling and sharing. No autoplay,
+  single-recording playback, error/retry handling. No autoplay,
   third-party player, cookies or added analytics.
 - `src/portfolio/pages.cjs`: community insertion and a Web3 evidence link.
 - `src/portfolio/styles.css`: scoped styles using the existing tokens.
@@ -85,7 +84,7 @@ Commands: `npm run build`, `npm run lint`, `npm test`, `git diff --check`.
 
 `tests/testimonials.spec.cjs` checks real MP4 decoding/playback, video dimensions and duration,
 pause, seeking with pointer/keyboard, completion/replay, one recording at a time,
-byte-range responses, load-error recovery, no autoplay, public routes, sharing,
+byte-range responses, load-error recovery, no autoplay, public routes,
 native no-JavaScript fallback, metadata, accessible controls and captions.
 Screenshots are generated at 390, 768 and 1440 px under
 `artifacts/captioned-testimonials/`. Existing portfolio, card, preservation and
@@ -95,3 +94,13 @@ viewports; they do not represent tests on physical iPhones or Android phones.
 Deployment uses the existing GitHub main → Vercel workflow. The pre-change
 production revision is preserved on `backup/pre-founder-testimonials`; the audio-card revision is preserved on
 `backup/pre-captioned-video-design`.
+
+## Requested content cleanup
+
+Removed the recording-description sentence, sharing/open-video action row and
+expandable caption section from both testimonial displays. The original video
+artwork, playback controls and embedded/optional captions remain. Direct pages
+and their social metadata are preserved; community project titles open the pages.
+Breshna’s campaign duration is corrected to **6 months** following the owner’s
+explicit correction. Archived source content and separately documented role
+dates have not been rewritten as new campaign dates.

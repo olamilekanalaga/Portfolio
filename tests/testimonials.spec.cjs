@@ -80,7 +80,8 @@ test('direct testimonial links, sharing metadata and mobile/tablet/desktop layou
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://olamilekanalaga.co.uk' + route);
       await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
       expect((await request.get('/assets/testimonials/' + t.id + '-share.png')).status()).toBe(200);
-      await expect(page.getByRole('link', { name: 'Open original video →' })).toHaveAttribute('href', t.video);
+      await expect(page.locator('.testimonial-actions, .testimonial-captions, [data-share]')).toHaveCount(0);
+      await expect(page.getByText('Original founder recording with on-screen captions.', { exact: true })).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const violations = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations;
       expect(violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
@@ -89,16 +90,16 @@ test('direct testimonial links, sharing metadata and mobile/tablet/desktop layou
       await page.screenshot({ path: `${output}/${t.id}-${width}.png`, fullPage: true });
       await page.getByRole('link', { name: '← All founder testimonials' }).click();
       await expect(page).toHaveURL(/\/work#founder-testimonials$/);
-      await page.locator(`#testimonial-${t.id}`).getByRole('link', { name: 'Open & share testimonial →' }).click();
+      await page.locator(`#testimonial-${t.id}`).getByRole('link', { name: t.name, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(route + '$'));
     }
     await page.goto('/work#founder-testimonials');
     await page.locator('#founder-testimonials').screenshot({ path: `${output}/community-${width}.png` });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
-  await page.goto('/testimonials/breshna');
-  await page.getByText('Read recording captions', { exact: true }).click();
-  await expect(page.locator('.testimonial-captions')).toContainText('10,000 registered users');
+  await page.goto('/work');
+  await expect(page.locator('#breshna .metrics')).toContainText('6 months');
+  await expect(page.locator('#breshna .metrics')).not.toContainText('4 months');
   await page.goto('/web3');
   await page.getByRole('link', { name: 'Watch founder testimonials →' }).click();
   await expect(page.locator('#founder-testimonials')).toBeInViewport();
@@ -110,21 +111,14 @@ test('video load failure has a useful fallback and playback can be retried', asy
   await page.goto('/testimonials/edenfi');
   await page.getByRole('button', { name: 'Play EdenFi founder testimonial' }).click();
   await expect(page.locator('[data-status]')).toContainText(/could not/);
-  await expect(page.getByRole('link', { name: 'Open original video →' })).toBeVisible();
+  await expect(page.locator('[data-status]')).toContainText('Press Play recording to try again.');
   await page.unroute('**/assets/testimonials/edenfi-original.mp4');
   await page.getByRole('button', { name: 'Play EdenFi founder testimonial' }).click();
   await expect.poll(() => page.locator('video').evaluate(media => media.currentTime)).toBeGreaterThan(0);
 });
 
-test('share button copies the stable public URL and native playback survives without JavaScript', async ({ page, browser }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copiedURL = text; } }, configurable: true });
-  });
+test('direct navigation and native playback survive without the removed sharing controls', async ({ page, browser }) => {
   await page.goto('/testimonials/breshna');
-  await page.getByRole('button', { name: 'Share testimonial →' }).click();
-  expect(await page.evaluate(() => window.copiedURL)).toBe('https://olamilekanalaga.co.uk/testimonials/breshna');
-  await expect(page.locator('.testimonial-share-status')).toHaveText('Link copied.');
   await page.getByRole('link', { name: 'Watch EdenFi →' }).click();
   await expect(page).toHaveURL(/\/testimonials\/edenfi$/);
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
@@ -132,6 +126,6 @@ test('share button copies the stable public URL and native playback survives wit
   await noJS.goto('http://127.0.0.1:4177/testimonials/edenfi');
   await expect(noJS.locator('video[controls][playsinline]')).toBeVisible();
   await expect(noJS.locator('[data-play]')).toBeHidden();
-  await expect(noJS.getByRole('link', { name: 'Open original video →' })).toBeVisible();
+  await expect(noJS.locator('.testimonial-actions, .testimonial-captions, [data-share]')).toHaveCount(0);
   await context.close();
 });

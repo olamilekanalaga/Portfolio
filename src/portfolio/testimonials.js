@@ -25,7 +25,7 @@
         await video.play();
         status.textContent = '';
       } catch (error) {
-        if (error.name !== 'AbortError') status.textContent = 'Playback could not start. Try again or open the original video below.';
+        if (error.name !== 'AbortError') status.textContent = 'Playback could not start. Press Play recording to try again.';
       }
       update();
     });
@@ -35,25 +35,11 @@
     video.addEventListener('waiting', () => { status.textContent = 'Loading recording…'; });
     video.addEventListener('playing', () => { status.textContent = ''; });
     video.addEventListener('pause', () => { if (!video.error) status.textContent = ''; });
-    video.addEventListener('error', () => { status.textContent = 'This recording could not load. Try again or open the original video below.'; });
+    video.addEventListener('error', () => { status.textContent = 'This recording could not load. Press Play recording to try again.'; });
     play.hidden = false;
     // Show the original poster without a native-control overlay until playback.
     // With JavaScript disabled, the HTML's native controls remain available.
     video.controls = false;
     update();
-  });
-  document.querySelectorAll('[data-share]').forEach(button => {
-    const status = button.nextElementSibling;
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      const url = new URL(button.dataset.share, 'https://olamilekanalaga.co.uk').href;
-      try {
-        if (navigator.share) await navigator.share({ title: document.title, url });
-        else if (navigator.clipboard) { await navigator.clipboard.writeText(url); status.textContent = 'Link copied.'; }
-        else status.textContent = `Copy this link: ${url}`;
-      } catch (error) {
-        if (error.name !== 'AbortError') status.textContent = `Copy this link: ${url}`;
-      }
-    });
   });
 })();
