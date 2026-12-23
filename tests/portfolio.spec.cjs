@@ -68,13 +68,16 @@ test('all portfolio pages at 390, 768 and 1440px: layout, accessibility, images,
 
 test('restored identity, original evidence and campaign qualifications remain visible', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('I help businesses work better and grow.');
+  await expect(page.locator('h1')).toHaveText('I help products grow through community, data and research.');
+  await expect(page.locator('.home-portrait')).toHaveAttribute('src', '/assets/identity/olamilekan-portrait.jpeg');
+  await page.goto('/about');
   await expect(page.locator('.profile-photo')).toHaveAttribute('src', '/assets/identity/olamilekan-portrait.jpeg');
   await expect(page.locator('.personal-brand')).toHaveText('⭕️La_Crrypt💰₿');
   await expect(page.getByRole('link', { name: '@Ola_Crrypt', exact: true })).toHaveAttribute('href', links.x);
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download CV', exact: true }).click();
   expect((await downloadPromise).suggestedFilename()).toBe('Olamilekan_Alaga_CV.pdf');
+  await page.goto('/');
   await page.getByRole('link', { name: 'Explore Selected Work →' }).click();
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.locator('.campaign-card')).toHaveCount(3);
@@ -117,9 +120,9 @@ test('mobile menu, services, enquiries and booking actions work with no applicat
     expect(new URL(page.url()).pathname).toBe(route);
   }
   await page.goto('http://127.0.0.1:4177/');
-  await page.getByRole('link', { name: 'Explore my services', exact: true }).click();
-  expect(new URL(page.url()).hash).toBe('#services');
-  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await page.getByRole('link', { name: 'Listen to founder', exact: true }).click();
+  await expect(page).toHaveURL(/\/testimonials\/edenfi$/);
+  await expect(page.locator('video')).toBeVisible();
   for (const key of ['Web2', 'Web3']) {
     await page.goto('http://127.0.0.1:4177/');
     await page.getByRole('link', { name: `Explore ${key} services →` }).click();
