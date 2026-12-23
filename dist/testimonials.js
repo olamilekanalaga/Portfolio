@@ -11,6 +11,8 @@
     const audio = player.querySelector('audio');
     const play = player.querySelector('[data-audio-play]');
     const progress = player.querySelector('[data-audio-progress]');
+    const waveform = player.querySelector('[data-waveform]');
+    const waveformClip = player.querySelector('[data-waveform-clip]');
     const status = player.querySelector('[data-audio-status]');
     const update = () => {
       const playing = !audio.paused && !audio.ended;
@@ -18,6 +20,7 @@
       player.querySelector('[data-audio-label]').textContent = playing ? 'Pause' : 'Listen';
       player.querySelector('[data-audio-icon]').setAttribute('d', playing ? 'M3 2H6V14H3ZM10 2H13V14H10Z' : 'M4 2 13 8 4 14Z');
       progress.value = audio.currentTime;
+      waveformClip.setAttribute('width', String(180 * Math.min(1, audio.currentTime / Number(progress.max))));
       progress.setAttribute('aria-valuetext', `${Math.floor(audio.currentTime)} seconds of ${Math.round(Number(progress.max))} seconds`);
     };
     play.addEventListener('click', async () => {
@@ -45,7 +48,7 @@
     audio.addEventListener('error', () => { status.textContent = 'Could not load. Try Listen again or open the project recording above.'; });
     window.addEventListener('pagehide', () => audio.pause());
     progress.disabled = true;
-    progress.hidden = false;
+    waveform.hidden = false;
     play.hidden = false;
     player.querySelector('[data-audio-fallback]').hidden = true;
     update();

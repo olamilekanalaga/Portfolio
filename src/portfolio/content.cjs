@@ -2,6 +2,8 @@
 const profile = require('../../data/connect-defaults.json');
 const original = require('../../docs/card-links.json');
 const links = { ...profile, ...original.identity_links, photo: '/assets/identity/olamilekan-portrait.jpeg', cv: '/' + original.destinations['technical-cv'], report: '/' + original.destinations['aladdin-bot-report'] };
+// The owner confirmed this direct event and its 30-minute duration.
+const homepageBooking = { label: 'Book a free 30-minute session', url: 'https://calendly.com/ola_crrypt/ola' };
 const brand = { name: 'Olamilekan Alaga', alias: '⭕️La_Crrypt💰₿', handle: '@Ola_Crrypt', avatar: '/assets/identity/ola-crrypt-azuki.jpeg' };
 const navigation = [['Home', '/'], ['Web2', '/web2'], ['Web3', '/web3'], ['Selected Work', '/work'], ['About', '/about'], ['Insights', '/insights'], ['Contact', '/contact']];
 const markets = {
@@ -56,4 +58,4 @@ const metadata = {
   contact: ['Contact · Let’s work together', 'Discuss a business problem, research project, Web3 campaign or partnership. Employment, consulting and contract enquiries welcome.'],
   menu: ['Navigation', 'Explore services, selected work, research and contact options from Olamilekan Alaga.'],
 };
-module.exports = { links, brand, navigation, markets, background, philosophy, metadata };
+module.exports = { links, homepageBooking, brand, navigation, markets, background, philosophy, metadata };
