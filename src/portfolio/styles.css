@@ -304,56 +304,55 @@ summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
   .metrics, .campaign-card:first-child .metrics, .campaign-card:last-child .metrics { grid-template-columns: minmax(0,1fr); }
 }
 
-/* Homepage opening only: photo, identity, founder proof, then booking. */
-.home-header { gap: 22px; }
-.home-header .home-brand { min-width: 0; gap: 14px; }
-.home-header .home-portrait { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
-.home-brand-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.home-brand-name { font-size: 20px; line-height: 26px; font-weight: 600; }
-.home-brand-identity { max-width: 350px; color: var(--muted); font-size: 13px; line-height: 20px; font-weight: 400; }
-.home-opening { display: flex; flex-direction: column; gap: 16px; }
-.home-opening-statement { padding: 30px 32px; }
-.home-opening-statement h1 { max-width: 950px; font-size: 44px; line-height: 54px; letter-spacing: -.8px; }
-.home-opening-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.home-opening-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 26px; min-width: 0; }
-.home-opening-card h2 { font-size: 24px; line-height: 32px; letter-spacing: -.25px; }
-.home-opening-card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.home-founder blockquote { margin: 0; font-size: 22px; line-height: 32px; font-weight: 500; }
-.home-booking > p { color: var(--muted); max-width: 430px; }
-.home-opening-card .button { margin-top: auto; min-height: 46px; padding: 12px 16px; width: fit-content; }
-@media (min-width: 701px) and (max-width: 1199px) {
-  .home-header { gap: 16px; }
-  .home-header .home-portrait { width: 54px; height: 54px; }
-  .home-brand-name { font-size: 18px; line-height: 24px; }
-  .home-brand-identity { font-size: 12px; line-height: 18px; }
-  .home-opening-statement h1 { font-size: 38px; line-height: 48px; }
-  .home-opening-card { padding: 22px; }
-}
+/* Homepage opening only: compact identity, founder recordings, then booking. */
+.home-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 22px; padding: 18px 22px; margin-bottom: calc(12px - var(--page-gap)); }
+.home-header .home-brand { min-width: 0; gap: 12px; }
+.home-header .home-portrait { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
+.home-brand-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.home-brand-name { font-size: 18px; line-height: 24px; font-weight: 600; }
+.home-brand-identity { color: var(--muted); font-size: 12px; line-height: 18px; font-weight: 400; }
+.home-header h1 { grid-column: 1 / -1; font-size: 20px; line-height: 28px; letter-spacing: -.25px; }
+.home-opening { display: flex; flex-direction: column; gap: 12px; }
+.home-opening-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.home-opening-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; min-width: 0; }
+.home-opening-card h2 { font-size: 21px; line-height: 28px; letter-spacing: -.25px; }
+.home-opening-card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.home-opening-card-heading h2 a { text-decoration: none; }
+.home-opening-card-heading h2 a:hover { text-decoration: underline; }
+.home-opening-card .eyebrow { font-size: 11px; line-height: 17px; letter-spacing: .35px; }
+.home-founder-role { font-size: 13px; line-height: 20px; font-weight: 500; }
+.home-founder-description { color: var(--muted); font-size: 14px; line-height: 21px; }
+.home-opening-card .button { width: fit-content; min-height: 44px; padding: 10px 14px; font-size: 13px; line-height: 20px; }
+.home-audio-row { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.home-audio-play { gap: 7px; border: 0; font-family: inherit; cursor: pointer; }
+.home-audio-play:focus-visible, .home-audio-progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.home-audio-progress { flex: 1; min-width: 0; max-width: 180px; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.home-audio-duration { flex-shrink: 0; font-size: 12px; line-height: 18px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.home-audio-status { font-size: 12px; line-height: 18px; }
+.home-audio-status:empty, .home-founder [hidden] { display: none !important; }
+.home-booking { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.home-booking > div { min-width: 0; }
+.home-booking p { color: var(--muted); margin-top: 4px; font-size: 14px; line-height: 21px; max-width: 480px; }
 @media (max-width: 700px) {
-  .home-header { gap: 8px; align-items: center; }
-  .home-header .home-brand { gap: 10px; flex: 1; }
-  .home-header .home-portrait { width: 48px; height: 48px; }
-  .home-brand-copy { gap: 3px; }
-  .home-brand-name { font-size: 16px; line-height: 21px; }
-  .home-brand-identity { font-size: 11px; line-height: 16px; }
-  .home-header .menu-toggle { width: auto; font-size: 13px; }
-  .home-opening { gap: 12px; }
-  .home-opening-statement { padding: 20px; }
-  .home-opening-statement h1 { font-size: 28px; line-height: 35px; letter-spacing: -.5px; }
-  .home-opening-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .home-opening-card { padding: 18px; gap: 10px; }
-  .home-opening-card h2 { font-size: 20px; line-height: 26px; }
-  .home-opening-card-heading { gap: 6px 12px; }
-  .home-opening-card .eyebrow { font-size: 10px; line-height: 16px; letter-spacing: .6px; }
-  .home-founder blockquote { font-size: 18px; line-height: 25px; }
-  .home-booking > p { font-size: 14px; line-height: 21px; }
-  .home-opening-card .button { min-height: 44px; font-size: 13px; line-height: 20px; padding: 12px 14px; }
+  .home-header { gap: 8px; padding: 12px; margin-bottom: calc(10px - var(--page-gap)); }
+  .home-header .home-brand { gap: 8px; }
+  .home-header .home-portrait { width: 36px; height: 36px; }
+  .home-brand-name { font-size: 15px; line-height: 20px; }
+  .home-brand-identity { font-size: 11px; line-height: 15px; }
+  .home-header .menu-toggle { width: auto; min-height: 44px; display: flex; align-items: center; font-size: 12px; }
+  .home-header h1 { font-size: 16px; line-height: 22px; }
+  .home-opening { gap: 10px; }
+  .home-opening-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .home-opening-card { padding: 12px 14px; gap: 4px; }
+  .home-opening-card h2 { font-size: 18px; line-height: 24px; }
+  .home-opening-card .eyebrow { font-size: 10px; line-height: 16px; }
+  .home-founder-role { font-size: 12px; line-height: 18px; }
+  .home-founder-description, .home-booking p { font-size: 13px; line-height: 18px; }
+  .home-audio-row { gap: 10px; margin-top: 2px; }
+  .home-booking { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
 @media (max-width: 360px) {
-  .home-header .home-portrait { width: 40px; height: 40px; }
   .home-brand-name { font-size: 14px; line-height: 19px; }
-  .home-brand-identity { font-size: 10px; line-height: 14px; }
-  .home-opening-statement { padding: 16px; }
-  .home-opening-statement h1 { font-size: 26px; line-height: 32px; }
-  .home-opening-card { padding: 16px; }
+  .home-header .home-portrait { width: 32px; height: 32px; }
+  .home-opening-card { padding: 12px; }
 }

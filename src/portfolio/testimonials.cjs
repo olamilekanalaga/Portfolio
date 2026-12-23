@@ -33,6 +33,19 @@ const testimonials = [
 ];
 const routeFor = t => '/testimonials/' + t.id;
 
+function compactFounderTestimonials() {
+  const summaries = {
+    edenfi: 'Community-led awareness and distribution in Nigeria.',
+    breshna: 'Creator-led user acquisition and referral campaigns.',
+  };
+  return testimonials.map(t => `<article class="panel ${t.colour} home-opening-card home-founder" id="home-${t.id}" aria-labelledby="home-${t.id}-title" data-audio-player data-project="${e(t.name)}">
+    <div class="home-opening-card-heading"><h2 id="home-${t.id}-title"><a href="${routeFor(t)}">${e(t.name)}</a></h2>${eyebrow('Founder testimonial')}</div>
+    ${p(t.role, 'home-founder-role')}${p(summaries[t.id], 'home-founder-description')}
+    <div class="home-audio-row"><a class="button home-audio-fallback" href="${routeFor(t)}" data-audio-fallback>Listen to founder</a><button class="button home-audio-play" type="button" aria-label="Play ${e(t.name)} founder testimonial" data-audio-play hidden><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2 13 8 4 14Z" data-audio-icon/></svg><span data-audio-label>Listen</span></button><input class="home-audio-progress" type="range" min="0" max="${t.duration}" step="1" value="0" aria-label="Seek ${e(t.name)} recording" aria-valuetext="0 seconds of ${t.duration} seconds" data-audio-progress hidden><span class="home-audio-duration" aria-label="${t.duration} seconds">0:${t.duration}</span></div>
+    <audio preload="none" src="${t.audio}" aria-label="${e(t.name)} founder testimonial" hidden></audio><p class="home-audio-status" role="status" aria-live="polite" data-audio-status></p>
+  </article>`).join('');
+}
+
 function testimonialCard(t, { detail = false } = {}) {
   const label = e(t.name + ' founder testimonial');
   const heading = detail ? 2 : 4;
@@ -59,4 +72,4 @@ function testimonialPage(t) {
   return `<section class="testimonial-detail" aria-labelledby="page-title">${eyebrow('COMMUNITY GROWTH · OLAMILEKAN ALAGA')}<h1 id="page-title">${e(t.name)} founder testimonial</h1>${testimonialCard(t, { detail: true })}<nav class="testimonial-navigation" aria-label="Testimonial navigation">${link('← All founder testimonials', '/work#founder-testimonials')}${link('Watch ' + other.name + ' →', routeFor(other))}</nav></section>` + cta('Let’s help your product reach people.', 'Discuss community growth, creator campaigns or distribution for your product.', 'Start a conversation', t.colour);
 }
 const testimonialPages = Object.fromEntries(testimonials.map(t => ['testimonials/' + t.id, () => testimonialPage(t)]));
-module.exports = { testimonials, routeFor, testimonialCard, founderTestimonials, testimonialPages };
+module.exports = { testimonials, routeFor, testimonialCard, founderTestimonials, testimonialPages, compactFounderTestimonials };
