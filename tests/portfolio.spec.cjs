@@ -120,7 +120,7 @@ test('mobile menu, services, enquiries and booking actions work with no applicat
     expect(new URL(page.url()).pathname).toBe(route);
   }
   await page.goto('http://127.0.0.1:4177/');
-  await page.getByRole('link', { name: 'Listen to founder', exact: true }).click();
+  await page.locator('#home-edenfi').getByRole('link', { name: 'Listen to founder', exact: true }).click();
   await expect(page).toHaveURL(/\/testimonials\/edenfi$/);
   await expect(page.locator('video')).toBeVisible();
   for (const key of ['Web2', 'Web3']) {
