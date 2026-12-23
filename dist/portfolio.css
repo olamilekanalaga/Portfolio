@@ -335,7 +335,8 @@ summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .home-opening-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; min-width: 0; }
 .home-opening-card h2 { font-size: 21px; line-height: 28px; letter-spacing: -.25px; }
 .home-opening-card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.home-opening-card-heading h2 a { text-decoration: none; }
+.home-opening-card-heading h2 a { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+.home-project-logo { width: 24px; height: 24px; flex-shrink: 0; object-fit: contain; border-radius: 4px; }
 .home-opening-card-heading h2 a:hover { text-decoration: underline; }
 .home-opening-card .eyebrow { font-size: 11px; line-height: 17px; letter-spacing: .35px; }
 .home-founder-role { font-size: 13px; line-height: 20px; font-weight: 500; }
@@ -343,8 +344,12 @@ summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .home-opening-card .button { width: fit-content; min-height: 44px; padding: 10px 14px; font-size: 13px; line-height: 20px; }
 .home-audio-row { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
 .home-audio-play { gap: 7px; border: 0; font-family: inherit; cursor: pointer; }
-.home-audio-play:focus-visible, .home-audio-progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.home-audio-progress { flex: 1; min-width: 0; max-width: 180px; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.home-audio-play:focus-visible, .home-audio-waveform:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.home-audio-waveform { position: relative; flex: 1; min-width: 0; max-width: 180px; height: 44px; display: flex; align-items: center; }
+.home-audio-waveform svg { display: block; width: 100%; height: 28px; overflow: hidden; }
+.waveform-unplayed { fill: #A8B0BF; }
+.waveform-played { fill: var(--ink); }
+.home-audio-progress { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .home-audio-duration { flex-shrink: 0; font-size: 12px; line-height: 18px; font-variant-numeric: tabular-nums; color: var(--muted); }
 .home-audio-status { font-size: 12px; line-height: 18px; }
 .home-audio-status:empty, .home-founder [hidden] { display: none !important; }

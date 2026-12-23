@@ -1,4 +1,5 @@
 const { escape: e, paragraph: p, link, eyebrow, cta } = require('./components.cjs');
+const waveforms = require('./testimonial-waveforms.json');
 
 // Recordings supplied by Olamilekan for publication. Keep the audio, captions,
 // role and programme-level evidence separate; see docs/founder-testimonials.md.
@@ -33,15 +34,21 @@ const testimonials = [
 ];
 const routeFor = t => '/testimonials/' + t.id;
 
+function compactWaveform(t) {
+  const bars = waveforms[t.id].map((height, i) => `<rect x="${i * 5 + 1}" y="${(32 - height) / 2}" width="3" height="${height}" rx="1.5"/>`).join('');
+  const clip = `waveform-${t.id}-clip`;
+  return `<span class="home-audio-waveform" data-waveform hidden><svg viewBox="0 0 180 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><clipPath id="${clip}"><rect width="0" height="32" data-waveform-clip/></clipPath></defs><g class="waveform-unplayed">${bars}</g><g class="waveform-played" clip-path="url(#${clip})">${bars}</g></svg><input class="home-audio-progress" type="range" min="0" max="${t.duration}" step="1" value="0" aria-label="Seek ${e(t.name)} recording" aria-valuetext="0 seconds of ${t.duration} seconds" data-audio-progress></span>`;
+}
+
 function compactFounderTestimonials() {
   const summaries = {
     edenfi: 'Community-led awareness and distribution in Nigeria.',
     breshna: 'Creator-led user acquisition and referral campaigns.',
   };
   return testimonials.map(t => `<article class="panel ${t.colour} home-opening-card home-founder" id="home-${t.id}" aria-labelledby="home-${t.id}-title" data-audio-player data-project="${e(t.name)}">
-    <div class="home-opening-card-heading"><h2 id="home-${t.id}-title"><a href="${routeFor(t)}">${e(t.name)}</a></h2>${eyebrow('Founder testimonial')}</div>
+    <div class="home-opening-card-heading"><h2 id="home-${t.id}-title"><a href="${routeFor(t)}"><img class="home-project-logo" src="${t.logo}" alt="" width="24" height="24">${e(t.name)}</a></h2>${eyebrow('Founder testimonial')}</div>
     ${p(t.role, 'home-founder-role')}${p(summaries[t.id], 'home-founder-description')}
-    <div class="home-audio-row"><a class="button home-audio-fallback" href="${routeFor(t)}" data-audio-fallback>Listen to founder</a><button class="button home-audio-play" type="button" aria-label="Play ${e(t.name)} founder testimonial" data-audio-play hidden><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2 13 8 4 14Z" data-audio-icon/></svg><span data-audio-label>Listen</span></button><input class="home-audio-progress" type="range" min="0" max="${t.duration}" step="1" value="0" aria-label="Seek ${e(t.name)} recording" aria-valuetext="0 seconds of ${t.duration} seconds" data-audio-progress hidden><span class="home-audio-duration" aria-label="${t.duration} seconds">0:${t.duration}</span></div>
+    <div class="home-audio-row"><a class="button home-audio-fallback" href="${routeFor(t)}" data-audio-fallback>Listen to founder</a><button class="button home-audio-play" type="button" aria-label="Play ${e(t.name)} founder testimonial" data-audio-play hidden><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2 13 8 4 14Z" data-audio-icon/></svg><span data-audio-label>Listen</span></button>${compactWaveform(t)}<span class="home-audio-duration" aria-label="${t.duration} seconds">0:${t.duration}</span></div>
     <audio preload="none" src="${t.audio}" aria-label="${e(t.name)} founder testimonial" hidden></audio><p class="home-audio-status" role="status" aria-live="polite" data-audio-status></p>
   </article>`).join('');
 }
