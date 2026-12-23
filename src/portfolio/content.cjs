@@ -47,7 +47,7 @@ const philosophy = [
   ['B', 'Business', 'Opportunities to solve their problems.', 'sage'],
 ];
 const metadata = {
-  home: ['I help businesses work better and grow.', 'I use data, research and software to help businesses solve problems, understand their customers and discover new opportunities.'],
+  home: ['I help products grow through community, data and research.', 'Olamilekan Alaga · Data Scientist · Web3 Growth · On-chain Research. Hear from an EdenFi founder and book a conversation about your project.'],
   web2: ['Services for business owners', 'Organise your records, understand your costs and customers, make everyday work easier and plan your next move.'],
   web3: ['Services for Web3 founders', 'User research, growth planning, campaigns, community and partnership research from Olamilekan Alaga.'],
   work: ['Selected Work', 'Campaign records, research, dashboards and prototypes. See the work, my contribution and the limits of the evidence.'],
