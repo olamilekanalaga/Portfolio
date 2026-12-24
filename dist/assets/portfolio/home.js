@@ -1,0 +1,191 @@
+const $ = (s,root=document) => root.querySelector(s);
+const $$ = (s,root=document) => Array.from(root.querySelectorAll(s));
+const keyOf = c=>c.dataset.card||c.hash.slice(1);
+const filters = $$('[data-filter]'), allCards = $$('#work .story'), mobile = $('.mobile');
+const names = {all:'Selected work',uk:'UK Experience',blockchain:'Blockchain Experience',story:'My story',insights:'Insights'};
+const notes = {
+  uk:'My MSc at Greenwich taught me to find patterns in data. I’ve since applied that thinking to delivery records, restaurant orders and customer messages.',
+  blockchain:'I started by helping people discover Web3 products. Then I began studying what they did on-chain, from a wallet’s first purchase to its next decision.'
+};
+const projects = {
+  all:allCards.map(keyOf),
+  blockchain:allCards.filter(card=>card.dataset.on.split(' ').includes('blockchain')).map(keyOf),
+  uk:allCards.filter(card=>card.dataset.on.split(' ').includes('uk')).map(keyOf)
+};
+const projectNames = new Map(allCards.map(card=>[keyOf(card),card.getAttribute('aria-label')||$('#'+keyOf(card)).dataset.title]));
+let current='home', path='all';
+history.scrollRestoration='manual';
+function filter(value){
+  path=value;
+  const items=projects[value];
+  filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===value));
+  $('.path-note').hidden=value==='all';
+  $('.path-note').textContent=notes[value]||'';
+  const grid=$('#work .gallery'), voices=$('.voice-pair',grid);
+  grid.dataset.collection=value;
+  for(const card of allCards)card.hidden=!items.includes(keyOf(card));
+  voices.hidden=!$('.story:not([hidden])',voices);
+  $('#count').textContent=names[value]+', '+items.length+' projects shown.';
+}
+function save(){
+  history.replaceState({...history.state,y:window.scrollY},'',location.href);
+}
+function show(route,options={}){
+  mobile.open=false;
+  recordings.forEach(a=>a.pause());
+  let section=document.getElementById(route);
+  if(!section?.classList.contains('view')) section=$('#home');
+  current=section.id;
+  const onHome=current==='home';
+  const collection=Object.hasOwn(projects,route)?route:'all';
+  if(onHome)filter(collection);
+  $$('.view').forEach(v=>v.hidden=v!==section);
+  const src=history.state?.origin||section.dataset.path;
+  if(src && section.classList.contains('project')){
+    $$('.back',section).forEach(a=>{a.href='#'+(src==='all'?'work':src);$('span',a).textContent=names[src]||'Selected work'});
+    const next=$('.more-stories .txt',section);
+    if(next){
+      const order=projects[src], index=order?.indexOf(current)??-1;
+      if(!next.dataset.original){
+        next.dataset.original=next.hash;
+        next.dataset.caption=next.firstChild.textContent;
+      }
+      const id=index>=0?order[index+1]:null;
+      next.parentElement.hidden=index>=0&&!id;
+      next.href=id?'#'+id:next.dataset.original;
+      next.firstChild.textContent=id?projectNames.get(id)+' ':next.dataset.caption;
+    }
+  }
+  const title=onHome&&collection!=='all'?names[collection]:section.dataset.title;
+  document.title=title+' · Olamilekan Alaga';
+  $$('.head nav a').forEach(a=>{if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(options.stay)return;
+  $('#main').focus({preventScroll:true});
+  if(typeof options.y==='number'){
+    window.scrollTo(0,options.y);
+    if(history.state?.focus){const elem=$('a[href="#'+history.state.focus+'"]',section);elem?.focus({preventScroll:true})}
+  } else if(route==='services')$('#services').scrollIntoView();
+  else if(['work','uk','blockchain'].includes(route))$('#work').scrollIntoView();
+  else window.scrollTo(0,0);
+}
+function go(route,opts={}){
+  save();
+  let state={};
+  if(opts.next && history.state?.origin){
+    state.origin=history.state.origin;
+    state.depth=(history.state.depth||1)+1;
+  }else if(opts.fromCard || (current==='story'||current==='insights')&&document.getElementById(route)?.classList.contains('project')){
+    state.origin=current==='home'?path:current;
+    history.replaceState({...history.state,focus:route},'',location.href);
+  }
+  history.pushState(state,'','#'+route);
+  show(route,opts);
+}
+filters.forEach(b=>b.onclick=()=>{
+  const selected=b.dataset.filter;
+  if(path!==selected)go(selected==='all'?'work':selected,{stay:true});
+});
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!e.target.closest('.mobile')||a)mobile.open=false;
+  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  if(a.hash==='#main'){$('#main').focus();return}
+  if(a.classList.contains('back')&&history.state?.origin){history.go(-(history.state.depth||1));return}
+  go(a.hash.slice(1),{fromCard:!!a.closest('.gallery, .marks'),next:!!a.closest('.more-stories')});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.open){mobile.open=false;$('summary',mobile).focus()}});
+addEventListener('popstate',e=>show(location.hash.slice(1)||'home',{y:e.state?.y}));
+function control(selector,fn){
+ const buttons=$$(selector+' button');
+ buttons.forEach((button,i)=>button.onclick=()=>{
+   buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+   fn(i,button);
+ });
+}
+const sequences={
+ 'whatsapp-demo':['A customer asks for the menu. The assistant shows the available items and their prices.','The customer selects two portions of jollof rice. The assistant asks whether they want pickup or delivery.','The customer confirms pickup. Staff receive one message with the two portions and the pickup details.'],
+ journey:['The wallet buys while the token is still on the launch platform.','The token moves to a new trading pool. I compare the time of the purchase with this event.','The wallet sells at a profit in this example. I check its earlier trades to see whether the pattern repeats.'],
+ 'orders-demo':['Start with the materials and quantities on the purchase order.','Compare the delivery record with the order to spot missing materials.','Check the invoice against what was ordered and what actually arrived.']
+};
+for(const [selector,values] of Object.entries(sequences))if(selector!=='orders-demo')control('.'+selector,(i,b)=>$('.step',b.closest('.demo')).textContent=values[i]);
+function plot(mode=0){
+ $('#bars').innerHTML=[1712,978,527,222].map((n,i)=>'<div class="row"><span>'+[2,3,5,10][i]+'×</span><div><i style="width:'+n/1712*100+'%"></i></div><b>'+(mode?n.toLocaleString('en-GB'):(100*n/8403).toFixed(2)+'%')+'</b></div>').join('');
+}
+plot();control('.toggle',plot);
+for(const gallery of $$('.showcase')){
+  const tabs=$$('.screen-tabs button',gallery);
+  const panels=$$('.screen-view',gallery);
+  const descriptions=$$('.screen-note span',gallery);
+  tabs.forEach((button,i)=>button.onclick=()=>{
+    tabs.forEach((tab,j)=>{
+      tab.setAttribute('aria-pressed',String(i===j));
+      panels[j].hidden=descriptions[j].hidden=i!==j;
+    });
+  });
+}
+control('.orders-demo', (i,button)=>{
+  $('.step',button.closest('.demo')).textContent=sequences['orders-demo'][i];
+  $$('#flow .pipeline>div').forEach((node,j)=>node.classList.toggle('stage-current',i===j));
+});
+const viewer=$('dialog');
+$$('.open-picture').forEach(b=>b.onclick=()=>{
+ const image=$('img',b),target=$('img',viewer);
+ target.src=image.src;target.alt=image.alt;
+ viewer.showModal();
+});
+$('.close').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+// Respect reduced motion and allow visitors to stop or restart both rows.
+const rollControl=$('.roll-control'), logoArea=$('.community');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function setLogoMotion(on){
+  logoArea.classList.toggle('paused',!on);
+  const label=(on?'Pause':'Play')+' scrolling logos';
+  rollControl.setAttribute('aria-label',label);
+  rollControl.title=label;
+}
+setLogoMotion(!reducedMotion.matches);
+reducedMotion.addEventListener('change',e=>setLogoMotion(!e.matches));
+rollControl.onclick=()=>setLogoMotion(logoArea.classList.contains('paused'));
+const recordings=$$('audio');
+const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+for(const audio of recordings){
+ const key=audio.id.slice(5);
+ const controls=$$('[data-clip="'+key+'"]');
+ function sync(){
+   const playing=!audio.paused;
+   const elapsed=audio.currentTime||0;
+   for(const control of controls){
+     const button=$('button',control),range=$('input',control);
+     button.classList.toggle('playing',playing);
+     button.setAttribute('aria-label',(playing?'Pause ':'Play ')+audio.dataset.name+' founder testimonial');
+     const inProgress=elapsed>0&&!audio.ended;
+     control.classList.toggle('has-progress',playing||inProgress);
+     $('.stamp',button).textContent=playing||inProgress?clock(elapsed)+' / 0:51':'0:51';
+     range.hidden=!playing&&!inProgress;
+     range.max=Number.isFinite(audio.duration)?audio.duration:51;
+     range.value=elapsed;
+     range.setAttribute('aria-valuetext',clock(elapsed)+' of 0:51');
+   }
+ }
+ function error(){
+    for(const c of controls) $('.audio-error',c).hidden=false;
+ }
+ for(const c of controls){
+   $('button',c).onclick=()=>{
+     if(!audio.paused){audio.pause();return}
+     for(const other of recordings)if(other!==audio)other.pause();
+     if(audio.error)audio.load();
+     if(audio.ended)audio.currentTime=0;
+     audio.play().catch(e=>{if(e.name!=='AbortError')error()});
+   };
+   $('input',c).oninput=e=>{audio.currentTime=Number(e.target.value)};
+ }
+ for(const event of ['play','pause','timeupdate','ended','loadedmetadata'])audio.addEventListener(event,sync);
+ audio.addEventListener('playing',()=>{for(const c of controls) $('.audio-error',c).hidden=true});
+ audio.addEventListener('error',error);
+}
+
+show(location.hash.slice(1)||'home',{y:history.state?.y});

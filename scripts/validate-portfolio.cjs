@@ -8,7 +8,17 @@ const routes = ['', 'web2', 'web3', 'work', 'about', 'insights', 'contact', 'men
 for (const route of routes) {
   const file = path.join('dist', route, 'index.html');
   const html = fs.readFileSync(file, 'utf8');
-  assert.equal((html.match(/<h1\b/g) || []).length, 1, `${route}: one h1`);
+  if (route === '') {
+    // Each hash route has its own title. Exactly one view is displayed at a time.
+    const views = html.split(/(?=<(?:section|article) class="view(?: project)?")/).slice(1);
+    assert.ok(views.length > 1);
+    assert.equal(views.filter(view => !view.split('>')[0].includes(' hidden')).length, 1);
+    for (const view of views) assert.equal((view.match(/<h1\b/g) || []).length, 1, 'One heading per view');
+    assert.doesNotMatch(html, /noindex|nofollow/);
+    execFileSync(process.execPath, ['--check', 'dist/assets/portfolio/home.js']);
+  } else {
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, `${route}: one h1`);
+  }
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length, `${route}: duplicate id`);
   assert.match(html, /<meta name="description" content="[^"]+">/);

@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('node:fs');
-const { navigation, markets, links } = require('../src/portfolio/content.cjs');
+const { navigation, markets, links, homepageBooking } = require('../src/portfolio/content.cjs');
 const output = 'artifacts/brand-restoration';
 const routes = [['home', '/'], ...navigation.slice(1).map(([, route]) => [route.slice(1), route]), ['menu', '/menu']];
 test('all portfolio pages at 390, 768 and 1440px: layout, accessibility, images, links and screenshots', async ({ page, request }) => {
@@ -23,12 +23,14 @@ test('all portfolio pages at 390, 768 and 1440px: layout, accessibility, images,
         return (await Promise.all(visibleImages.map(async img => { try { await img.decode(); return img.naturalWidth ? null : img.src; } catch { return img.src; } }))).filter(Boolean);
       });
       expect(imageErrors, `${route} broken image`).toEqual([]);
-      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('h1:visible')).toHaveCount(1);
       expect(await page.evaluate(() => document.fonts.check('600 16px Inter'))).toBe(true);
       const layout = await page.evaluate(() => ({
         width: innerWidth, height: document.documentElement.scrollHeight,
         overflow: [...document.querySelectorAll('body *')].filter(n => {
           const r = n.getBoundingClientRect(), s = getComputedStyle(n);
+          // Inside the clipped illustrations and logo strips, content can extend past the frame.
+          if (n.parentElement?.closest('.art, #logo-rows')) return false;
           return s.display !== 'none' && s.position !== 'absolute' && r.width > 0 && (r.left < -1 || r.right > innerWidth + 1);
         }).map(n => n.className),
         sections: [...document.querySelectorAll('[data-section]')].filter(n => n.parentElement?.className !== 'about-intro').map(n => {
@@ -36,10 +38,16 @@ test('all portfolio pages at 390, 768 and 1440px: layout, accessibility, images,
         }),
       }));
       expect(layout.overflow, `${route} at ${width}`).toEqual([]);
-      if (name !== 'menu') expect((await page.locator('.site-footer .text-link').boundingBox()).height).toBe(21);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      if (width === 390 && name !== 'menu') await expect(page.getByRole('link', { name: 'Menu', exact: true })).toBeVisible();
-      if (width === 1440 && name !== 'menu') await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+      if (name === 'home') {
+        await expect(page.locator('.foot')).toBeVisible();
+        if (width === 390) await expect(page.locator('.mobile summary')).toBeVisible();
+        if (width === 1440) await expect(page.getByRole('navigation', { name: 'Portfolio', exact: true })).toBeVisible();
+      } else if (name !== 'menu') {
+        expect((await page.locator('.site-footer .text-link').boundingBox()).height).toBe(21);
+        if (width === 390) await expect(page.getByRole('link', { name: 'Menu', exact: true })).toBeVisible();
+        if (width === 1440) await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+      }
       for (const href of await page.locator('a').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))) {
         expect(href).toBeTruthy();
         if (!href.startsWith('/') || checked.has(href)) continue;
@@ -68,8 +76,8 @@ test('all portfolio pages at 390, 768 and 1440px: layout, accessibility, images,
 
 test('restored identity, original evidence and campaign qualifications remain visible', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('I help products grow through community, data and research.');
-  await expect(page.locator('.home-portrait')).toHaveAttribute('src', '/assets/identity/olamilekan-portrait.jpeg');
+  await expect(page.locator('h1:visible')).toHaveText(/I study how people\s*use products\./);
+  await expect(page.locator('.brand img')).toHaveAttribute('src', '/assets/identity/olamilekan-portrait.jpeg');
   await page.goto('/about');
   await expect(page.locator('.profile-photo')).toHaveAttribute('src', '/assets/identity/olamilekan-portrait.jpeg');
   await expect(page.locator('.personal-brand')).toHaveText('⭕️La_Crrypt💰₿');
@@ -78,8 +86,10 @@ test('restored identity, original evidence and campaign qualifications remain vi
   await page.getByRole('link', { name: 'Download CV', exact: true }).click();
   expect((await downloadPromise).suggestedFilename()).toBe('Olamilekan_Alaga_CV.pdf');
   await page.goto('/');
-  await page.getByRole('link', { name: 'Explore Selected Work →' }).click();
-  await expect(page).toHaveURL(/\/work$/);
+  await page.locator('#work a.story[href="#other"]').click();
+  const evidence = page.locator('#other .prose a[href="/work#campaigns"]');
+  await expect(evidence).toBeVisible();
+  await page.goto(await evidence.getAttribute('href'));
   await expect(page.locator('.campaign-card')).toHaveCount(3);
   await expect(page.locator('#send')).toContainText('Token reward value is not verified cash distribution.');
   await expect(page.locator('#breshna')).toContainText('Campaign budget is not a verified payout total.');
@@ -120,12 +130,12 @@ test('mobile menu, services, enquiries and booking actions work with no applicat
     expect(new URL(page.url()).pathname).toBe(route);
   }
   await page.goto('http://127.0.0.1:4177/');
-  await page.locator('#home-edenfi').getByRole('link', { name: 'Listen to founder', exact: true }).click();
+  await page.locator('.fallback-links a[href="/testimonials/edenfi"]').click();
   await expect(page).toHaveURL(/\/testimonials\/edenfi$/);
   await expect(page.locator('video')).toBeVisible();
   for (const key of ['Web2', 'Web3']) {
     await page.goto('http://127.0.0.1:4177/');
-    await page.getByRole('link', { name: `Explore ${key} services →` }).click();
+    await page.locator(`.fallback-links a[href="/${key.toLowerCase()}"]`).click();
     await page.locator('.hero .button').click();
     await expect(page).toHaveURL(/\/contact$/);
     const href = await page.getByRole('link', { name: `Enquire about ${key} →` }).getAttribute('href');
@@ -147,6 +157,10 @@ test('mobile menu, services, enquiries and booking actions work with no applicat
 test('all portfolio CTAs and old business route resolve correctly', async ({ page }) => {
   for (const [name, route] of routes.filter(([name]) => name !== 'menu' && name !== 'contact')) {
     await page.goto(route);
+    if (name === 'home') {
+      await expect(page.locator('#home .cta .pill')).toHaveAttribute('href', homepageBooking.url);
+      continue;
+    }
     await page.locator('.cta .button').click();
     await expect(page).toHaveURL(/\/contact$/);
   }

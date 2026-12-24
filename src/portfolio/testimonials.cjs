@@ -7,7 +7,7 @@ const testimonials = [
   {
     id: 'edenfi', name: 'EdenFi', colour: 'sage', logo: '/assets/logos/edenfi.jpg',
     role: 'Community Growth & Distribution',
-    description: 'Supported EdenFi’s market awareness in Nigeria through community engagement and network-led distribution.',
+    description: 'I introduced EdenFi to my Web3 community.',
     quote: 'That day changed the trajectory of EdenFi.',
     duration: 51, audio: '/assets/testimonials/edenfi.mp3',
     video: '/assets/testimonials/edenfi-original.mp4',
@@ -42,7 +42,7 @@ function compactWaveform(t) {
 
 function compactFounderTestimonials() {
   const summaries = {
-    edenfi: 'Community-led awareness and distribution in Nigeria.',
+    edenfi: 'Community-led awareness and distribution.',
     breshna: 'Creator-led user acquisition and referral campaigns.',
   };
   return testimonials.map(t => `<article class="panel ${t.colour} home-opening-card home-founder" id="home-${t.id}" aria-labelledby="home-${t.id}-title" data-audio-player data-project="${e(t.name)}">
