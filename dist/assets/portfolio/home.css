@@ -393,6 +393,8 @@ body:has(dialog[open]){overflow:hidden}
 .folio .campaigns{background:#ebe7ff}
 .packed{display:grid;width:100%;gap:2.9cqw}
 .packed>div{display:flex;align-items:center;justify-content:center;gap:4.25cqw}
+.folio .packed .project-x-link{display:block;flex:none;pointer-events:auto;border-radius:3.2cqw}
+.folio .story-copy{display:block}
 .packed img{display:block;object-fit:cover;width:11.8cqw;height:11.8cqw;border-radius:3.2cqw;box-shadow:0 1.1cqw 1.6cqw #24164414;transition:transform .2s ease}
 .story:hover .packed img{transform:translateY(-.6cqw)}
 .directory{padding:20px 0;border-top:1px solid var(--stroke)}

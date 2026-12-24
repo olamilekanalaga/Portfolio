@@ -193,3 +193,51 @@ test('booking opens the direct 30-minute event on mobile, tablet and desktop', a
     await checkBooking(page);
   }
 });
+
+test('every community logo opens its stored X page without hijacking project navigation', async ({ page, context }) => {
+  test.setTimeout(90000);
+  const { campaigns, otherWork } = require('../src/portfolio/work.cjs');
+  const expected = new Map([...campaigns, ...otherWork].map(item => [item.logo, item.url]));
+  await context.route('https://x.com/**', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Project X destination test</title>' }));
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/#work', '/#other']) {
+      await page.goto(route);
+      const grid = page.locator('.packed:visible');
+      await expect(grid).toHaveCount(1);
+      await expect(grid.locator('a')).toHaveCount(19);
+      await expect(page.locator('a a')).toHaveCount(0);
+      const originalURL = page.url();
+      const logos = grid.locator('a');
+      for (let i = 0; i < 19; i++) {
+        const logo = logos.nth(i);
+        const img = logo.locator('img');
+        await img.evaluate(image => image.decode());
+        const destination = expected.get(await img.getAttribute('src'));
+        expect(destination).toMatch(/^https:\/\/x\.com\//);
+        await expect(logo).toHaveAttribute('href', destination);
+        await expect(logo).toHaveAttribute('target', '_blank');
+        await expect(logo).toHaveAttribute('rel', 'noopener noreferrer');
+        await expect(logo).toHaveAccessibleName((await img.getAttribute('alt')) + ' on X');
+        if ((width === 390 && route === '/#work') || (width === 1440 && route === '/#other') || (width === 768 && (i === 0 || i === 18))) {
+          const popupPromise = page.waitForEvent('popup');
+          if (width === 768) { await logo.focus(); await page.keyboard.press('Enter'); }
+          else await logo.click();
+          const popup = await popupPromise;
+          await popup.waitForLoadState();
+          expect(popup.url()).toBe(destination);
+          await popup.close();
+          expect(page.url()).toBe(originalURL);
+        }
+      }
+      await page.mouse.move(0, 0);
+      await grid.screenshot({ path: `artifacts/arrow-cleanup/logos-${route === '/#work' ? 'home' : 'detail'}-${width}.png` });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  }
+  await page.goto('/#work');
+  await page.locator('[data-card="other"] .story-copy').click();
+  await expect(page).toHaveURL(/#other$/);
+  await page.locator('#other > .back').click();
+  await expect(page).toHaveURL(/#work$/);
+});
