@@ -65,7 +65,7 @@ function testimonialCard(t, { detail = false } = {}) {
     <div class="testimonial-copy ${t.colour}">
       <header class="testimonial-heading"><div><h${heading} id="testimonial-title-${t.id}">${detail ? e(t.name) : `<a href="${routeFor(t)}">${e(t.name)}</a>`}</h${heading}>${p(t.role, 'testimonial-role')}</div></header>
       ${p(t.description, 'testimonial-description')}
-      ${detail ? p('Founder feedback about my contribution. Any campaign figures mentioned in the recording are the speaker’s account, not independently verified results or results attributable to me alone.', 'evidence-note') + (t.id === 'breshna' ? link('See campaign figures and evidence notes →', '/work#breshna') : '') : ''}
+      ${detail ? p('Founder feedback about my contribution. Any campaign figures mentioned in the recording are the speaker’s account, not independently verified results or results attributable to me alone.', 'evidence-note') + (t.id === 'breshna' ? link('See campaign figures and evidence notes', '/work#breshna') : '') : ''}
     </div>
   </article>`.replace(/^[ \t]+$/gm, '');
 }
@@ -76,7 +76,7 @@ function founderTestimonials() {
 
 function testimonialPage(t) {
   const other = testimonials.find(item => item.id !== t.id);
-  return `<section class="testimonial-detail" aria-labelledby="page-title">${eyebrow('COMMUNITY GROWTH · OLAMILEKAN ALAGA')}<h1 id="page-title">${e(t.name)} founder testimonial</h1>${testimonialCard(t, { detail: true })}<nav class="testimonial-navigation" aria-label="Testimonial navigation">${link('← All founder testimonials', '/work#founder-testimonials')}${link('Watch ' + other.name + ' →', routeFor(other))}</nav></section>` + cta('Let’s help your product reach people.', 'Discuss community growth, creator campaigns or distribution for your product.', 'Start a conversation', t.colour);
+  return `<section class="testimonial-detail" aria-labelledby="page-title">${eyebrow('COMMUNITY GROWTH · OLAMILEKAN ALAGA')}<h1 id="page-title">${e(t.name)} founder testimonial</h1>${testimonialCard(t, { detail: true })}<nav class="testimonial-navigation" aria-label="Testimonial navigation">${link('All founder testimonials', '/work#founder-testimonials')}${link('Watch ' + other.name + '', routeFor(other))}</nav></section>` + cta('Let’s help your product reach people.', 'Discuss community growth, creator campaigns or distribution for your product.', 'Start a conversation', t.colour);
 }
 const testimonialPages = Object.fromEntries(testimonials.map(t => ['testimonials/' + t.id, () => testimonialPage(t)]));
 module.exports = { testimonials, routeFor, testimonialCard, founderTestimonials, testimonialPages, compactFounderTestimonials };

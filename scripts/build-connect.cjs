@@ -17,7 +17,7 @@ const icons = {
 const svg = (content, className) => `<svg class="${className}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${content}</svg>`;
 const labels = { portfolio: 'View Portfolio', linkedin: 'LinkedIn', x: 'X / Twitter', telegram: 'Telegram', cv: 'Download CV', contact: 'Save Contact', meeting: 'Book a Meeting' };
 const hrefs = { ...profile, contact: '/assets/connect/Olamilekan_Alaga.vcf', meeting: profile.meeting || `mailto:${profile.email}?subject=Meeting%20request` };
-const links = Object.entries(labels).map(([key, label]) => `<a class="contact-button" data-event="${key}" ${hrefs[key] ? `href="${escape(hrefs[key])}"` : 'aria-disabled="true"'} ${['cv', 'contact'].includes(key) ? 'download' : 'target="_blank" rel="noopener noreferrer"'}>${svg(icons[key], 'icon')}<span>${label}<small ${hrefs[key] ? 'hidden' : ''}>Not currently available</small></span>${svg('<path d="m9 5 7 7-7 7"/>', 'arrow')}</a>`).join('\n');
+const links = Object.entries(labels).map(([key, label]) => `<a class="contact-button" data-event="${key}" ${hrefs[key] ? `href="${escape(hrefs[key])}"` : 'aria-disabled="true"'} ${['cv', 'contact'].includes(key) ? 'download' : 'target="_blank" rel="noopener noreferrer"'}>${svg(icons[key], 'icon')}<span>${label}<small ${hrefs[key] ? 'hidden' : ''}>Not currently available</small></span></a>`).join('\n');
 let html = fs.readFileSync(path.join(root, 'src/connect.html'), 'utf8');
 html = html.replace(/\{\{(\w+)\}\}/g, (_, key) => key === 'links' ? links : escape(profile[key] || ''));
 fs.mkdirSync(path.join(root, 'dist/connect/admin'), { recursive: true });

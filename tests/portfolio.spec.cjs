@@ -86,7 +86,7 @@ test('restored identity, original evidence and campaign qualifications remain vi
   await page.getByRole('link', { name: 'Download CV', exact: true }).click();
   expect((await downloadPromise).suggestedFilename()).toBe('Olamilekan_Alaga_CV.pdf');
   await page.goto('/');
-  await page.locator('#work a.story[href="#other"]').click();
+  await page.locator('#work .story[data-card="other"] .story-copy').click();
   const evidence = page.locator('#other .prose a[href="/work#campaigns"]');
   await expect(evidence).toBeVisible();
   await page.goto(await evidence.getAttribute('href'));
@@ -138,7 +138,7 @@ test('mobile menu, services, enquiries and booking actions work with no applicat
     await page.locator(`.fallback-links a[href="/${key.toLowerCase()}"]`).click();
     await page.locator('.hero .button').click();
     await expect(page).toHaveURL(/\/contact$/);
-    const href = await page.getByRole('link', { name: `Enquire about ${key} →` }).getAttribute('href');
+    const href = await page.getByRole('link', { name: `Enquire about ${key}` }).getAttribute('href');
     expect(href).toBe(`mailto:${links.email}?subject=${encodeURIComponent(key + ' services enquiry')}`);
   }
   await page.goto('http://127.0.0.1:4177/contact');
@@ -148,7 +148,7 @@ test('mobile menu, services, enquiries and booking actions work with no applicat
   const popup = await popupPromise; await popup.waitForLoadState();
   expect(popup.url()).toBe(links.meeting);
   await popup.close();
-  await page.getByRole('link', { name: 'Digital business card →' }).click();
+  await page.getByRole('link', { name: 'Digital business card' }).click();
   await expect(page).toHaveURL(/\/connect$/);
   await expect(page.getByRole('link', { name: 'Save Contact', exact: true })).toBeVisible();
   await context.close();
@@ -167,7 +167,7 @@ test('all portfolio CTAs and old business route resolve correctly', async ({ pag
   await page.goto('/business');
   await expect(page.locator('h1')).toHaveText(markets.web2.title);
   await page.goto('/insights');
-  await page.getByRole('link', { name: 'Read about DBB →' }).click();
+  await page.getByRole('link', { name: 'Read about DBB' }).click();
   await expect(page).toHaveURL(/\/about#dbb$/);
   await expect(page.locator('#dbb')).toBeInViewport();
 });

@@ -88,7 +88,7 @@ test('direct testimonial links, sharing metadata and mobile/tablet/desktop layou
       await page.locator('video').evaluate(v => { v.currentTime = 0; });
       await expect.poll(() => page.locator('video').evaluate(v => v.seeking)).toBe(false);
       await page.screenshot({ path: `${output}/${t.id}-${width}.png`, fullPage: true });
-      await page.getByRole('link', { name: '← All founder testimonials' }).click();
+      await page.getByRole('link', { name: 'All founder testimonials' }).click();
       await expect(page).toHaveURL(/\/work#founder-testimonials$/);
       await page.locator(`#testimonial-${t.id}`).getByRole('link', { name: t.name, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(route + '$'));
@@ -101,7 +101,7 @@ test('direct testimonial links, sharing metadata and mobile/tablet/desktop layou
   await expect(page.locator('#breshna .metrics')).toContainText('6 months');
   await expect(page.locator('#breshna .metrics')).not.toContainText('4 months');
   await page.goto('/web3');
-  await page.getByRole('link', { name: 'Watch founder testimonials →' }).click();
+  await page.getByRole('link', { name: 'Watch founder testimonials' }).click();
   await expect(page.locator('#founder-testimonials')).toBeInViewport();
   expect(errors).toEqual([]);
 });
@@ -119,7 +119,7 @@ test('video load failure has a useful fallback and playback can be retried', asy
 
 test('direct navigation and native playback survive without the removed sharing controls', async ({ page, browser }) => {
   await page.goto('/testimonials/breshna');
-  await page.getByRole('link', { name: 'Watch EdenFi →' }).click();
+  await page.getByRole('link', { name: 'Watch EdenFi' }).click();
   await expect(page).toHaveURL(/\/testimonials\/edenfi$/);
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const noJS = await context.newPage();
