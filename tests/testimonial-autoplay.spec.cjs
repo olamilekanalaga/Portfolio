@@ -1,5 +1,4 @@
 const { test, expect } = require('@playwright/test');
-const AxeBuilder = require('@axe-core/playwright').default;
 const launchOptions = policy => ({
   executablePath: '/usr/bin/chromium',
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--autoplay-policy=' + policy],
@@ -24,6 +23,7 @@ test.describe('sound autoplay allowed', () => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('/');
+    await page.locator('#work .voice-pair').scrollIntoViewIfNeeded();
     await playing(page, 'breshna');
     await expect(bar(page)).toContainText('Breshna · 1 of 2');
     await expect(audio(page, 'edenfi')).toHaveJSProperty('currentTime', 0);
@@ -48,6 +48,7 @@ test.describe('sound autoplay allowed', () => {
 
   test('pause, resume and stop keep later manual replay individual', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#work .voice-pair').scrollIntoViewIfNeeded();
     await playing(page, 'breshna');
     await button(page, 'Pause').click();
     await expect(audio(page, 'breshna')).toHaveJSProperty('paused', true);
@@ -66,6 +67,7 @@ test.describe('sound autoplay allowed', () => {
 
   test('selecting EdenFi or navigating away stops the automatic sequence', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#work .voice-pair').scrollIntoViewIfNeeded();
     await playing(page, 'breshna');
     await page.locator('#work [data-clip="edenfi"] button').click();
     await playing(page, 'edenfi');
@@ -83,6 +85,7 @@ test.describe('sound autoplay allowed', () => {
 
   test('navigation during the first recording cancels the automatic second recording', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#work .voice-pair').scrollIntoViewIfNeeded();
     await playing(page, 'breshna');
     await page.getByRole('button', { name: 'UK Experience', exact: true }).click();
     await expect(bar(page)).toBeHidden();
@@ -105,6 +108,7 @@ test.describe('sound autoplay allowed', () => {
   test('a failed second recording can be retried without replaying the first', async ({ page }) => {
     await page.route('**/assets/testimonials/edenfi.mp3', route => route.fulfill({ status: 404 }));
     await page.goto('/');
+    await page.locator('#work .voice-pair').scrollIntoViewIfNeeded();
     await playing(page, 'breshna');
     await finish(page, 'breshna');
     await expect(bar(page)).toContainText('EdenFi could not load');
@@ -122,6 +126,7 @@ test.describe('sound autoplay allowed', () => {
       Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('Unavailable', 'SecurityError'); } });
     });
     await page.goto('/');
+    await page.locator('#work .voice-pair').scrollIntoViewIfNeeded();
     await playing(page, 'breshna');
     await finish(page, 'breshna');
     await playing(page, 'edenfi');

@@ -32,7 +32,7 @@ function save(){
 }
 function show(route,options={}){
   mobile.open=false;
-  if(!options.initial)finishSequence();
+  if(!options.initial&&sequenceState!=='idle')finishSequence();
   recordings.forEach(a=>a.pause());
   let section=document.getElementById(route);
   if(!section?.classList.contains('view')) section=$('#home');
@@ -153,6 +153,8 @@ rollControl.onclick=()=>setLogoMotion(logoArea.classList.contains('paused'));
 const recordings=$$('audio');
 // One automatic sequence per tab visit. Later individual replays stay manual.
 const sequence=[$('#clip-breshna'),$('#clip-edenfi')];
+const sequenceCards=sequence.map(audio=>$('#work [data-clip="'+audio.id.slice(5)+'"]'));
+const visibleRecordings=new Set();
 const playback=$('.testimonial-playback');
 const playbackToggle=$('[data-playback-toggle]',playback);
 const playbackStop=$('[data-playback-stop]',playback);
@@ -163,8 +165,11 @@ function rememberSequence(){
   try{sessionStorage.setItem(playedKey,'1')}catch{/* Playback still works without storage. */}
 }
 function sequenceActive(){return !['idle','done'].includes(sequenceState)}
+function sequenceInView(){
+  return !document.hidden&&current==='home'&&path!=='uk'&&visibleRecordings.has(sequenceIndex);
+}
 function renderPlayback(){
-  playback.hidden=!sequenceActive();
+  playback.hidden=!sequenceActive()||!sequenceInView()||sequenceState==='out-of-view';
   if(playback.hidden)return;
   const name=sequence[sequenceIndex].dataset.name;
   const blocked=sequenceState==='blocked';
@@ -181,7 +186,6 @@ function renderPlayback(){
   playbackStop.textContent=blocked&&!sequenceIndex?'Not now':'Stop';
 }
 function finishSequence(){
-  if(sequenceState!=='idle')rememberSequence();
   sequenceState='done';
   playAttempt++;
   renderPlayback();
@@ -216,6 +220,7 @@ playbackToggle.onclick=()=>{
   else playSequence(sequenceIndex);
 };
 playbackStop.onclick=()=>{
+  rememberSequence();
   finishSequence();
   recordings.forEach(audio=>audio.pause());
 };
@@ -254,7 +259,7 @@ for(const audio of recordings){
      for(const other of recordings)if(other!==audio)other.pause();
      if(audio.error)audio.load();
      if(audio.ended)audio.currentTime=0;
-     audio.play().catch(e=>{if(e.name!=='AbortError')error()});
+     audio.play().then(rememberSequence).catch(e=>{if(e.name!=='AbortError')error()});
    };
    $('input',c).oninput=e=>{audio.currentTime=Number(e.target.value)};
  }
@@ -280,19 +285,41 @@ for(const audio of recordings){
  });
  audio.addEventListener('ended',()=>{
    if(!sequenceActive()||sequence[sequenceIndex]!==audio)return;
-   if(sequenceIndex+1<sequence.length)playSequence(sequenceIndex+1);
-   else finishSequence();
+   if(sequenceIndex+1<sequence.length){
+     sequenceIndex++;
+     sequenceState='out-of-view';
+     updateSequenceVisibility();
+   }else finishSequence();
  });
 }
 
 show(location.hash.slice(1)||'home',{y:history.state?.y,initial:true});
-function startAutomaticSequence(){
-  if(document.hidden||sequenceState!=='idle')return;
-  // Do not start sound on a direct case study or the UK-only collection.
-  if(current==='home'&&path!=='uk')playSequence(0);
+// Like an in-feed video: start only when the current card is at least half
+// visible. Leaving the viewport pauses the queue, without undoing a manual pause.
+function updateSequenceVisibility(){
+  if(sequenceState==='done')return;
+  if(!sequenceInView()){
+    if(['loading','playing'].includes(sequenceState)){
+      playAttempt++;
+      sequenceState='out-of-view';
+      sequence[sequenceIndex].pause();
+    }
+    renderPlayback();
+    return;
+  }
+  if(['idle','out-of-view'].includes(sequenceState))playSequence(sequenceIndex);
+  else renderPlayback();
 }
-startAutomaticSequence();
-document.addEventListener('visibilitychange',startAutomaticSequence);
+const testimonialObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    const index=sequenceCards.indexOf(entry.target);
+    if(entry.isIntersecting&&entry.intersectionRatio>=0.5)visibleRecordings.add(index);
+    else visibleRecordings.delete(index);
+  }
+  updateSequenceVisibility();
+},{threshold:[0,0.5]});
+sequenceCards.forEach(card=>testimonialObserver.observe(card));
+document.addEventListener('visibilitychange',updateSequenceVisibility);
 // Back/forward cache restores must not resume an unfinished sequence.
 addEventListener('pagehide',()=>{
   finishSequence();
