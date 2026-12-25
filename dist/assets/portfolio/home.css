@@ -556,3 +556,10 @@ body:has(dialog[open]){overflow:hidden}
 .record:has(.audio-error:not([hidden])) .time{visibility:hidden}
 .fallback-links{display:flex;gap:1rem;flex-wrap:wrap;padding-bottom:1.5rem}
 .fallback-links a{text-decoration:underline}
+
+/* Always-reachable controls for the one-time founder audio sequence. */
+.folio .testimonial-playback{position:fixed;z-index:10;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(540px,calc(100% - 24px));display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:10px 12px;background:#efedf9;border:1px solid var(--stroke);border-radius:12px;box-shadow:0 4px 18px #19192b12}
+.folio .testimonial-playback p{font-size:13px;line-height:1.35;color:var(--ink)}
+.folio .testimonial-playback button{min-height:44px;padding:8px 12px;border:1px solid var(--ink);border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;color:var(--ink);background:transparent}
+.folio .testimonial-playback [data-playback-toggle]{background:var(--ink);color:white}
+@media(max-width:374px){.folio .testimonial-playback{gap:6px;padding:8px}.folio .testimonial-playback button{padding-inline:9px}.folio .testimonial-playback p{font-size:12px}}

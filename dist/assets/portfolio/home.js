@@ -32,6 +32,7 @@ function save(){
 }
 function show(route,options={}){
   mobile.open=false;
+  if(!options.initial)finishSequence();
   recordings.forEach(a=>a.pause());
   let section=document.getElementById(route);
   if(!section?.classList.contains('view')) section=$('#home');
@@ -150,8 +151,77 @@ setLogoMotion(!reducedMotion.matches);
 reducedMotion.addEventListener('change',e=>setLogoMotion(!e.matches));
 rollControl.onclick=()=>setLogoMotion(logoArea.classList.contains('paused'));
 const recordings=$$('audio');
+// One automatic sequence per tab visit. Later individual replays stay manual.
+const sequence=[$('#clip-breshna'),$('#clip-edenfi')];
+const playback=$('.testimonial-playback');
+const playbackToggle=$('[data-playback-toggle]',playback);
+const playbackStop=$('[data-playback-stop]',playback);
+const playedKey='portfolio-founder-sequence-played';
+let sequenceState='idle', sequenceIndex=0, playAttempt=0;
+try{if(sessionStorage.getItem(playedKey))sequenceState='done'}catch{/* Storage may be unavailable in private browsers. */}
+function rememberSequence(){
+  try{sessionStorage.setItem(playedKey,'1')}catch{/* Playback still works without storage. */}
+}
+function sequenceActive(){return !['idle','done'].includes(sequenceState)}
+function renderPlayback(){
+  playback.hidden=!sequenceActive();
+  if(playback.hidden)return;
+  const name=sequence[sequenceIndex].dataset.name;
+  const blocked=sequenceState==='blocked';
+  const text={
+    loading:'Starting '+name+'…',
+    playing:name+' · '+(sequenceIndex+1)+' of 2',
+    paused:'Paused · '+name,
+    blocked:sequenceIndex?'Continue with EdenFi':'Breshna, then EdenFi',
+    failed:name+' could not load'
+  }[sequenceState];
+  $('p',playback).textContent=text;
+  playbackToggle.textContent=['playing','loading'].includes(sequenceState)?'Pause':
+    sequenceState==='failed'?'Retry':blocked?(sequenceIndex?'Play EdenFi':'Play both'):'Resume';
+  playbackStop.textContent=blocked&&!sequenceIndex?'Not now':'Stop';
+}
+function finishSequence(){
+  if(sequenceState!=='idle')rememberSequence();
+  sequenceState='done';
+  playAttempt++;
+  renderPlayback();
+}
+function pauseSequence(){
+  playAttempt++;
+  sequenceState='paused';
+  sequence[sequenceIndex].pause();
+  renderPlayback();
+}
+function playSequence(index){
+  sequenceIndex=index;
+  sequenceState='loading';
+  const attempt=++playAttempt, audio=sequence[index];
+  for(const other of recordings)if(other!==audio)other.pause();
+  if(audio.error)audio.load();
+  if(audio.ended)audio.currentTime=0;
+  renderPlayback();
+  audio.play().then(()=>{
+    if(attempt!==playAttempt)return;
+    sequenceState='playing';
+    rememberSequence();
+    renderPlayback();
+  }).catch(error=>{
+    if(attempt!==playAttempt)return;
+    sequenceState=error.name==='NotAllowedError'?'blocked':error.name==='AbortError'?'paused':'failed';
+    renderPlayback();
+  });
+}
+playbackToggle.onclick=()=>{
+  if(['playing','loading'].includes(sequenceState))pauseSequence();
+  else playSequence(sequenceIndex);
+};
+playbackStop.onclick=()=>{
+  finishSequence();
+  recordings.forEach(audio=>audio.pause());
+};
 const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
 for(const audio of recordings){
+ audio.loop=false;
  const key=audio.id.slice(5);
  const controls=$$('[data-clip="'+key+'"]');
  function sync(){
@@ -175,6 +245,11 @@ for(const audio of recordings){
  }
  for(const c of controls){
    $('button',c).onclick=()=>{
+     if(sequenceActive()&&sequence[sequenceIndex]===audio){
+       if(!audio.paused)pauseSequence();else playSequence(sequenceIndex);
+       return;
+     }
+     finishSequence();
      if(!audio.paused){audio.pause();return}
      for(const other of recordings)if(other!==audio)other.pause();
      if(audio.error)audio.load();
@@ -185,7 +260,41 @@ for(const audio of recordings){
  }
  for(const event of ['play','pause','timeupdate','ended','loadedmetadata'])audio.addEventListener(event,sync);
  audio.addEventListener('playing',()=>{for(const c of controls) $('.audio-error',c).hidden=true});
- audio.addEventListener('error',error);
+ audio.addEventListener('error',()=>{
+   error();
+   if(sequenceActive()&&sequence[sequenceIndex]===audio){
+     sequenceState='failed';
+     renderPlayback();
+   }
+ });
+ // Enforce exclusivity even when playback is controlled by the browser.
+ audio.addEventListener('play',()=>{
+   for(const other of recordings)if(other!==audio)other.pause();
+ });
+ audio.addEventListener('pause',()=>{
+   if(sequenceActive()&&sequence[sequenceIndex]===audio&&!audio.ended&&['loading','playing'].includes(sequenceState)){
+     playAttempt++;
+     sequenceState='paused';
+     renderPlayback();
+   }
+ });
+ audio.addEventListener('ended',()=>{
+   if(!sequenceActive()||sequence[sequenceIndex]!==audio)return;
+   if(sequenceIndex+1<sequence.length)playSequence(sequenceIndex+1);
+   else finishSequence();
+ });
 }
 
-show(location.hash.slice(1)||'home',{y:history.state?.y});
+show(location.hash.slice(1)||'home',{y:history.state?.y,initial:true});
+function startAutomaticSequence(){
+  if(document.hidden||sequenceState!=='idle')return;
+  // Do not start sound on a direct case study or the UK-only collection.
+  if(current==='home'&&path!=='uk')playSequence(0);
+}
+startAutomaticSequence();
+document.addEventListener('visibilitychange',startAutomaticSequence);
+// Back/forward cache restores must not resume an unfinished sequence.
+addEventListener('pagehide',()=>{
+  finishSequence();
+  recordings.forEach(audio=>audio.pause());
+});
