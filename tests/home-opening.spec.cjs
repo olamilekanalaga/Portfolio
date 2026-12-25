@@ -4,6 +4,12 @@ const { homepageBooking } = require('../src/portfolio/content.cjs');
 const { testimonials } = require('../src/portfolio/testimonials.cjs');
 
 const cardFor = (page, id) => page.locator(`#work [data-clip="${id}"]`);
+// These checks cover manual replays/layout after the one-time sequence.
+// Fresh visits and browser autoplay policies are covered in testimonial-autoplay.spec.cjs.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('portfolio-founder-sequence-played', '1'));
+});
+
 const booking = page => page.getByRole('link', { name: 'Book 30 min on Calendly', exact: true });
 
 test('compact founder cards, original identity and visible booking across screen sizes', async ({ page }) => {
