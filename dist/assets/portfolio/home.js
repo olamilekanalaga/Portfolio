@@ -344,3 +344,12 @@ for(const [label,dest] of actions){const item=document.createElement(dest.starts
 if(item.tagName==='A'){item.href=dest;if(dest.startsWith('https:')){item.target='_blank';item.rel='noopener'}}
 else item.onclick=()=>{dest==='back'?menuO(stack.at(-1),stack.slice(0,-1)):menuO(dest,[...stack,k]);box.firstChild.focus({preventScroll:true})};box.append(item)}}
 menuO('home');
+
+;(()=>{
+const el=document.querySelector('.decision'), meals=el.querySelector('.meals'), names=['Rice and beans','Rice and meat'], money=x=>'₦'+x.toLocaleString('en-GB');
+function reset(){
+meals.innerHTML=[[60,1500,1200],[30,2500,1700]].map((a,j)=>'<section><strong>'+names[j]+'</strong>'+a.map((x,k)=>'<label>'+['Portions sold','Price (₦)','Cost per plate (₦)'][k]+'<input type="number" min="0" max="9999999" aria-label="'+names[j]+' '+['portions','price','cost'][k]+'" value="'+x+'"></label>').join('')+'<output></output></section>').join('');calc()}
+function calc(){
+let totals=[...meals.children].map(s=>{let [n,p,c]=[...s.querySelectorAll('input')].map(i=>i.validity.valid?i.valueAsNumber:NaN),x=n*(p-c);s.querySelector('output').textContent=isFinite(x)?money(x)+' before fixed costs':'Enter whole numbers of 0 or more';return x});
+const [a,b]=totals;el.querySelector('.verdict').textContent=!isFinite(a+b)?'':a===b?'Both combinations contribute equally.':names[a>b?0:1]+' contributes '+money(Math.abs(a-b))+' more.'}
+el.querySelector('button').onclick=reset;meals.oninput=calc;reset()})();

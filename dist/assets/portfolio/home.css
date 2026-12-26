@@ -595,3 +595,5 @@ body:has(dialog[open]){overflow:hidden}
 .labnames a:hover{text-decoration:underline}
 @media(max-width:1150px){.labicons{display:grid;grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){.labshow{grid-template-columns:1fr;gap:24px}.labdash{max-width:480px}.labicons{width:100%;justify-items:center}}
+
+.decision{background:#f7eee5;padding:18px;border-radius:16px;margin:20px 0;color:#392219}.decision label{display:grid;grid-template-columns:1fr 32%;align-items:center;font-size:15px;margin:6px 0}.decision input{width:100%;box-sizing:border-box;min-width:0;font:inherit;font-size:16px;padding:7px;border:1px solid #cbb8ac;border-radius:6px;background:white;color:#29160e}.decision output{display:block;font-weight:600;margin:10px 0 20px}.decision button{cursor:pointer;background:#392219;color:white;padding:10px 16px;border-radius:24px;font:inherit;font-size:14px}.decision p.verdict{color:#392219;font-weight:600}
