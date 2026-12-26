@@ -325,3 +325,22 @@ addEventListener('pagehide',()=>{
   finishSequence();
   recordings.forEach(audio=>audio.pause());
 });
+
+const oscreens={
+home:['Hey 👋 I’m Ola’s automated assistant. How can I help?', ['👤  Chat with Ola','direct'],['📁  View Portfolio','folio'],['💼  Work with Ola','work'],['Frequently asked questions','faq']],
+folio:['Explore Ola’s work',['Aladdin Research','#wallets'],['Data Science & Machine Learning','#model'],['Web3 Growth & Community','#other'],['FoundersLab','#lab'],['Software & Business Systems','#dj'],['Book a Call ↗','book']],
+direct:['I’ll pass the conversation to Ola. Share your name, the help you need and your preferred way to hear back.',['Contact Ola','#contact']],
+work:['What would you like help with?',['Research and data analysis','data'],['Growth and partnerships','growth'],['Business automation','auto'],['Book a Call ↗','book']],
+data:['Tell me which users or wallets you want to understand, what data you have and what decision you need to make.',['Contact Ola','#contact']],
+growth:['Which audience do you want to reach? Share the product, campaign goal and timing with Ola.',['Contact Ola','#contact']],
+auto:['Which questions do customers ask most often? We can start with those and decide which conversations your team should take over.',['Contact Ola','#contact']],
+book:['Choose an available time for a 30-minute call.',['Open Calendly ↗','https://calendly.com/ola_crrypt/ola']],
+faq:['What would you like to know?',['What services do you offer?','work'],['How long is a call?','book'],['Can I see examples?','folio'],['Can I get a custom quote?','direct']]};
+function menuO(k,stack=[]){
+const [msg,...actions]=oscreens[k], box=document.getElementById('oactions');
+document.getElementById('omsg').textContent=msg;box.replaceChildren();
+if(stack.length)actions.push(['← Back','back']);
+for(const [label,dest] of actions){const item=document.createElement(dest.startsWith('#')||dest.startsWith('https:')?'a':'button');item.textContent=label;
+if(item.tagName==='A'){item.href=dest;if(dest.startsWith('https:')){item.target='_blank';item.rel='noopener'}}
+else item.onclick=()=>{dest==='back'?menuO(stack.at(-1),stack.slice(0,-1)):menuO(dest,[...stack,k]);box.firstChild.focus({preventScroll:true})};box.append(item)}}
+menuO('home');
