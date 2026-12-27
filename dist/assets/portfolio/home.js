@@ -9,26 +9,31 @@ const notes = {
 };
 const projects = {
   all:allCards.map(keyOf),
-  blockchain:allCards.filter(card=>card.dataset.on.split(' ').includes('blockchain')).map(keyOf),
-  uk:allCards.filter(card=>card.dataset.on.split(' ').includes('uk')).map(keyOf)
+  blockchain:['wallets','bridges','superteam','lab','founders','edenfi','model','alerts','migration','other'],
+  uk:['dj','restaurant','flow','whatsapp','ecommerce','dissertation']
 };
 const projectNames = new Map(allCards.map(card=>[keyOf(card),card.getAttribute('aria-label')||$('#'+keyOf(card)).dataset.title]));
-let current='home', path='all';
+const initialMarket=/^\/uk\/?$/.test(location.pathname)?'uk':'blockchain';
+let current='home', path=initialMarket, market=initialMarket;
 history.scrollRestoration='manual';
 function filter(value){
   path=value;
   const items=projects[value];
   filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===value));
-  $('.path-note').hidden=value==='all';
+  $('.path-note').hidden=true;
   $('.path-note').textContent=notes[value]||'';
   const grid=$('#work .gallery'), voices=$('.voice-pair',grid);
   grid.dataset.collection=value;
+  const ordered=[...new Set(items.map(id=>{const c=allCards.find(x=>keyOf(x)===id);return c?.closest('.voice-pair')||c}).filter(Boolean))];
+  ordered.forEach((c,i)=>c.style.order=i);
+  const firstVoice=items.indexOf('founders');
+  if(firstVoice>=0)voices.style.order=ordered.indexOf(voices);
   for(const card of allCards)card.hidden=!items.includes(keyOf(card));
   voices.hidden=!$('.story:not([hidden])',voices);
   $('#count').textContent=names[value]+', '+items.length+' projects shown.';
 }
 function save(){
-  history.replaceState({...history.state,y:window.scrollY},'',location.href);
+  history.replaceState({...history.state,market,y:window.scrollY},'',location.href);
 }
 function show(route,options={}){
   mobile.open=false;
@@ -38,7 +43,19 @@ function show(route,options={}){
   if(!section?.classList.contains('view')) section=$('#home');
   current=section.id;
   const onHome=current==='home';
-  const collection=Object.hasOwn(projects,route)?route:'all';
+  if(route==='uk')market='uk';
+  else if(route==='home'||route==='blockchain')market='blockchain';
+  else if(history.state?.market)market=history.state.market;
+  else if(section.classList.contains('project')&&section.dataset.path==='uk')market='uk';
+  else if(section.classList.contains('project')&&section.dataset.path==='blockchain')market='blockchain';
+  const collection=market;
+  document.body.dataset.market=market;
+  $$('[data-market]:not(body)').forEach(el=>el.hidden=el.dataset.market!==market);
+  $$('.market-switch a').forEach(a=>a.dataset.lane===market?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('.brand').href=market==='uk'?'/uk':'/';
+  $('#work-heading').textContent=market==='uk'?'Selected data & operations work':'Selected Web3 work';
+  $('.offers-heading h2').textContent=market==='uk'?'Professional capabilities':'How I can help';
+  $$('.head nav a[href="#services"]').forEach(a=>a.textContent=market==='uk'?'Capabilities':'Services');
   if(onHome)filter(collection);
   $$('.view').forEach(v=>v.hidden=v!==section);
   const src=history.state?.origin||section.dataset.path;
@@ -57,21 +74,21 @@ function show(route,options={}){
       next.firstChild.textContent=id?projectNames.get(id)+' ':next.dataset.caption;
     }
   }
-  const title=onHome&&collection!=='all'?names[collection]:section.dataset.title;
+  const title=onHome?(market==='uk'?'Data & Operations':'Web3 Research, Distribution & Engineering'):section.dataset.title;
   document.title=title+' · Olamilekan Alaga';
-  $$('.head nav a').forEach(a=>{if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('.head nav:not(.market-switch) a').forEach(a=>{if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(options.stay)return;
   $('#main').focus({preventScroll:true});
   if(typeof options.y==='number'){
     window.scrollTo(0,options.y);
     if(history.state?.focus){const elem=$('a[href="#'+history.state.focus+'"]',section);elem?.focus({preventScroll:true})}
   } else if(route==='services')$('#services').scrollIntoView();
-  else if(['work','uk','blockchain'].includes(route))$('#work').scrollIntoView();
+  else if(route==='work')$('#work').scrollIntoView();
   else window.scrollTo(0,0);
 }
 function go(route,opts={}){
   save();
-  let state={};
+  let state={market:route==='uk'?'uk':(route==='home'||route==='blockchain')?'blockchain':market};
   if(opts.next && history.state?.origin){
     state.origin=history.state.origin;
     state.depth=(history.state.depth||1)+1;
@@ -97,7 +114,7 @@ document.addEventListener('click',e=>{
   go(a.hash.slice(1),{fromCard:!!a.closest('.gallery, .marks'),next:!!a.closest('.more-stories')});
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.open){mobile.open=false;$('summary',mobile).focus()}});
-addEventListener('popstate',e=>show(location.hash.slice(1)||'home',{y:e.state?.y}));
+addEventListener('popstate',e=>show(location.hash.slice(1)||(initialMarket==='uk'?'uk':'home'),{y:e.state?.y}));
 function control(selector,fn){
  const buttons=$$(selector+' button');
  buttons.forEach((button,i)=>button.onclick=()=>{
@@ -293,7 +310,7 @@ for(const audio of recordings){
  });
 }
 
-show(location.hash.slice(1)||'home',{y:history.state?.y,initial:true});
+show(location.hash.slice(1)||(initialMarket==='uk'?'uk':'home'),{y:history.state?.y,initial:true});
 // Like an in-feed video: start only when the current card is at least half
 // visible. Leaving the viewport pauses the queue, without undoing a manual pause.
 function updateSequenceVisibility(){

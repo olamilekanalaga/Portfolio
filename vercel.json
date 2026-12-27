@@ -5,6 +5,7 @@
   "installCommand": "npm ci --include=dev",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/uk", "destination": "/uk/index.html" },
     { "source": "/web2", "destination": "/web2/index.html" },
     { "source": "/business", "destination": "/business/index.html" },
     { "source": "/web3", "destination": "/web3/index.html" },

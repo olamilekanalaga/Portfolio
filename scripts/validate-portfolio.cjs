@@ -4,16 +4,24 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 for (const file of ['components.cjs', 'content.cjs', 'pages.cjs', 'work.cjs', 'testimonials.cjs', 'testimonials.js']) execFileSync(process.execPath, ['--check', `src/portfolio/${file}`]);
 for (const file of ['build.cjs', 'build-portfolio.cjs']) execFileSync(process.execPath, ['--check', `scripts/${file}`]);
-const routes = ['', 'web2', 'web3', 'work', 'about', 'insights', 'contact', 'menu', 'business', 'testimonials/edenfi', 'testimonials/breshna'];
+const routes = ['', 'uk', 'web2', 'web3', 'work', 'about', 'insights', 'contact', 'menu', 'business', 'testimonials/edenfi', 'testimonials/breshna'];
 for (const route of routes) {
   const file = path.join('dist', route, 'index.html');
   const html = fs.readFileSync(file, 'utf8');
-  if (route === '') {
+  if (route === '' || route === 'uk') {
     // Each hash route has its own title. Exactly one view is displayed at a time.
     const views = html.split(/(?=<(?:section|article) class="view(?: project)?")/).slice(1);
     assert.ok(views.length > 1);
     assert.equal(views.filter(view => !view.split('>')[0].includes(' hidden')).length, 1);
-    for (const view of views) assert.equal((view.match(/<h1\b/g) || []).length, 1, 'One heading per view');
+    for (const view of views) {
+      if (view.split('>')[0].includes('id="home"')) {
+        const heroes = Array.from(view.matchAll(/<section class="intro split-hero" data-market="(blockchain|uk)"([^>]*)>/g));
+        assert.equal(heroes.length, 2, 'Both market introductions must be present');
+        assert.equal(heroes.filter(h => !h[2].includes('hidden')).length, 1, 'Only one market introduction may be visible');
+        assert.equal(heroes.find(h => !h[2].includes('hidden'))[1], route === 'uk' ? 'uk' : 'blockchain');
+        assert.equal((view.match(/<h1\b/g) || []).length, 2, 'One heading per market introduction');
+      } else assert.equal((view.match(/<h1\b/g) || []).length, 1, 'One heading per project view');
+    }
     assert.doesNotMatch(html, /noindex|nofollow/);
     execFileSync(process.execPath, ['--check', 'dist/assets/portfolio/home.js']);
   } else {
@@ -33,4 +41,5 @@ for (const route of routes) {
 }
 for (const weight of [400, 500, 600]) assert.ok(fs.statSync(`dist/assets/fonts/inter-latin-${weight}-normal.woff2`).size > 1000);
 assert.equal(fs.readFileSync('dist/web2/index.html', 'utf8'), fs.readFileSync('dist/business/index.html', 'utf8'));
+assert.match(fs.readFileSync('dist/uk/index.html', 'utf8'), /rel="canonical" href="https:\/\/olamilekanalaga\.co\.uk\/uk"/);
 console.log('Validated portfolio markup, canonical routes, local fonts, metadata, fragments and static links.');
