@@ -687,7 +687,6 @@ body:has(dialog[open]){overflow:hidden}
 
 .folio .market-switch a{white-space:nowrap}
 .folio .market-switch{white-space:nowrap;flex-shrink:0}
-.folio .ops-proof{margin:0 0 34px}
 .folio .ops-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .folio .ops-capability{display:flex;flex-direction:column;min-width:0;padding:clamp(20px,2.5vw,31px);background:var(--cap-bg);border:1px solid var(--cap-border);border-radius:16px}
 .folio .ops-data{--cap-bg:#e7f0fd;--cap-border:#d5e4f8;--cap-ink:#32629c}
@@ -703,18 +702,12 @@ body:has(dialog[open]){overflow:hidden}
 .folio .ops-evidence a{color:var(--cap-ink);text-decoration:underline;text-underline-offset:3px}
 .folio .ops-business-offer{margin:40px 0 32px}
 .folio .ops-business-offer h2{font-size:clamp(25px,2.4vw,34px);letter-spacing:-.055em;margin:0 0 15px}
+.folio[data-market="uk"] #work-heading{white-space:normal}
 .folio[data-market="uk"] #home .split-hero h1{font-size:clamp(35px,4.4vw,65px);max-width:1060px;line-height:1.1}
 @media(max-width:700px){.folio .ops-metrics{grid-template-columns:1fr;gap:9px}.folio .ops-metric{padding:15px}.folio .ops-metric strong{font-size:28px}.folio .ops-capabilities{grid-template-columns:1fr;gap:12px}.folio .ops-capability{padding:21px}.folio .ops-capability h3{font-size:26px}.folio[data-market="uk"] #home .split-hero h1{font-size:clamp(35px,7.4vw,48px)}}
 @media(max-width:480px){.folio .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:12px 0}.folio .head>.brand{grid-column:1;grid-row:1;min-width:0;white-space:nowrap}.folio .head>.mobile{grid-column:2;grid-row:1;justify-self:end;margin:0}.folio .head>.market-switch{grid-column:1/-1;grid-row:2;margin:0;justify-self:start;max-width:100%}.folio .market-switch a{font-size:12px;white-space:nowrap;padding:8px 11px}.folio .head .brand{font-size:14px}.folio .head .brand img{width:34px;height:34px}}
 
 .folio .market-switch a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
-/* Data & Operations: the same grouped evidence dashboard pattern as Web3. */
-.folio .ops-proof .proof-group{background:rgba(228,241,231,.4);border-color:#d6e7d8}
-.folio .ops-proof .proof-group h2{color:#383e39}
-.folio .ops-proof .proof-numbers strong{color:#286348}
-.folio .ops-proof .proof-numbers a small{font-size:12px;color:#65706a;line-height:1.35}
-.folio .ops-proof .proof-numbers strong.ops-long-metric{font-size:clamp(22px,2.55vw,36px);letter-spacing:-.045em;overflow-wrap:normal}
-@media(max-width:650px){.folio .ops-proof .proof-numbers strong.ops-long-metric{font-size:clamp(21px,6.1vw,29px)}}
 
 .folio .ops-business-offer .offer-summary{margin-bottom:18px}
