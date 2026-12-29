@@ -451,11 +451,15 @@ body.story-open{overflow:hidden}
 @media(max-width:360px){html{overflow-x:clip}.nav-in{padding:7px 6px;gap:3px}.brand{font-size:11px;gap:4px}.brand img{width:25px;height:25px}.nav-links a{font-size:11px;padding:9px 4px}.nav-cta{font-size:11px;padding:9px 8px}.wrap{padding-left:14px;padding-right:14px}h1{font-size:46px}.hero-ctas .btn{font-size:12px;white-space:normal}.tile{min-width:0;padding:24px 14px}.tile .num{font-size:34px}.hero .socials a:first-child{font-size:12px}}
 
 .team-proof-note{font-size:14px;font-weight:700;color:rgba(255,253,247,.8);line-height:1.45;margin-top:14px;max-width:46ch}
-.team-proof-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.team-proof-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
 .team-proof-logos a{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;text-align:center}
 .team-proof-logos img{width:78px;max-width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:18px;border:1px solid rgba(255,255,255,.2)}
 .team-proof-logos span{font-size:12px;font-weight:800;overflow-wrap:anywhere}
-@media(max-width:360px){.team-proof-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{gap:8px}.logos a{padding:10px 4px}.logos span{font-size:11px}}
+@media(max-width:360px){.team-proof-logos{grid-template-columns:repeat(3,minmax(0,1fr))}.logos{gap:8px}.logos a{padding:10px 4px}.logos span{font-size:11px}}
+
+/* 19 names: seven columns, at most three rows at every screen width. */
+.logos{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:699px){.logowall{padding:18px 14px}.logos{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:16px}.logos a{padding:6px 3px 5px;border-radius:9px;gap:4px;min-width:0}.logos img{width:36px;max-width:100%;height:auto;border-radius:8px;box-shadow:none}.logos span{font-size:8px;line-height:1.15;overflow-wrap:anywhere;min-height:18px}.team-proof-logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <link rel="canonical" href="https://olamilekanalaga.co.uk/"><meta name="theme-color" content="#ECE8DF"><meta property="og:title" content="⭕️La_Crrypt💰₿ · Web3 Research, Distribution &amp; Engineering"><meta property="og:description" content="I bring Web3 users, with data."><meta property="og:image" content="https://olamilekanalaga.co.uk/assets/muse-web3/profile.jpg"><meta property="og:url" content="https://olamilekanalaga.co.uk/"></head>
 <body>
@@ -512,17 +516,16 @@ body.story-open{overflow:hidden}
       <div class="tile t-mint rv"><div class="num"><span data-count="19">19</span></div><div class="lab">KOL partnerships. Campaigns via DM, agency or Kaito</div></div>
     </div>
 
-    <!-- Four-team campaign proof, distinct from KOL partnerships -->
-    <div class="kol rv" aria-label="Four-team campaign proof">
+    <!-- Three-team campaign proof, distinct from KOL partnerships -->
+    <div class="kol rv" aria-label="Three-team campaign proof">
       <div>
         <span class="kol-eyebrow">Team experience · Data always</span>
-        <h3><span>4 teams.</span> ~$300K moved. Measured.</h3>
-        <p class="team-proof-note">Reported combined campaign value across these four teams.</p>
+        <h3><span>3 teams.</span> ~$300K moved. Measured.</h3>
+        <p class="team-proof-note">Reported combined campaign value across these three teams.</p>
       </div>
-      <div class="team-proof-logos" aria-label="The four teams">
-        <a href="https://x.com/Send" target="_blank" rel="noopener"><img src="/assets/logos/send-app.jpeg" alt="SEND logo"><span>SEND</span></a>
+      <div class="team-proof-logos" aria-label="The three teams">
         <a href="https://x.com/breshnagame" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoBreshna.jpg" alt="Breshna logo"><span>Breshna</span></a>
-        <a href="https://x.com/edenfi_onchain" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoEdenFi.jpg" alt="EdenFi logo"><span>EdenFi</span></a>
+        <a href="https://x.com/Send" target="_blank" rel="noopener"><img src="/assets/logos/send-app.jpeg" alt="SEND logo"><span>SEND</span></a>
         <a href="https://x.com/PRINT3Rxyz" target="_blank" rel="noopener"><img src="/assets/logos/print3r-logo.jpeg" alt="PRINT3R logo"><span>PRINT3R</span></a>
       </div>
     </div>
