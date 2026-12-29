@@ -103,3 +103,11 @@ for (const route of ['web2','uk','business']) {
   const canonical=origin+'/'+(route==='business'?'web2':route);
   write(path.join(dist,route,'index.html'),museWeb2.replaceAll('{{CANONICAL}}',canonical));
 }
+
+// Use the user's actual supplied Web3 HTML, not a Figma approximation.
+// Existing Web2, case study, contact, and original testimonial video routes are preserved.
+const museWeb3 = fs.readFileSync(path.join(root,'src/portfolio/muse-web3/index.html'),'utf8');
+for (const route of ['','web3']) {
+  const canonical=origin+(route?'/'+route:'/');
+  write(path.join(dist,route,'index.html'),museWeb3.replaceAll('{{CANONICAL}}',canonical));
+}

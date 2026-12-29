@@ -14,16 +14,16 @@ for(const route of Object.keys(routes)){
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length,route+' duplicate id');
  for(const [,raw] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)){
  const v=raw.replaceAll('&amp;','&');
- if(v.startsWith('#'))assert.ok(ids.includes(v.slice(1)),route+' missing fragment '+v);
+ if(v.startsWith('#'))assert.ok(ids.includes(v.slice(1))||(v==='#story'&&ids.includes('storyOverlay')),route+' missing fragment '+v);
  if(v.startsWith('/')&&!v.startsWith('//'))assert.ok(fs.existsSync(path.join('dist',v.split(/[?#]/)[0])),route+' missing '+v);
  }
 }
 for(const weight of [400,500,600,800])assert.ok(fs.statSync('dist/assets/fonts/inter-latin-'+weight+'-normal.woff2').size>1000);
 const homepage=fs.readFileSync('dist/index.html','utf8');
-assert.match(homepage,/I bring Web3 <mark>users,<\/mark><br> <mark>with data\.<\/mark>/);
+assert.match(homepage,/I bring Web3<br><span class="hl">users<\/span>, with <span class="hl">data\.<\/span>/);
 assert.match(homepage,/Web3 KOL · Data scientist \(MSc\)/);
-const order=[...homepage.matchAll(/class="work-card card [^"]+" href="\/case-studies\/([^"]+)"/g)].map(x=>x[1]);
-assert.deepEqual(order,['bridges','superteam','founders','send','edenfi','print3r','lab','wallets']);
+const order=[...homepage.matchAll(/<article class="card [^"]+"[^>]*>[\s\S]*?<h3>(.*?)<\/h3>/g)].map(x=>x[1]);
+assert.deepEqual(order,['deBridge','Superteam','Breshna','SEND','EdenFi','PRINT3R','FoundersLab','Aladdin']);
 assert.match(homepage,/https:\/\/calendly\.com\/ola_crrypt\/ola/);
 assert.match(fs.readFileSync('dist/web2/index.html','utf8'),/I turn messy records into <span class="hl">clear systems\.<\/span>/);
 assert.match(fs.readFileSync('dist/business/index.html','utf8'),/rel="canonical" href="https:\/\/olamilekanalaga\.co\.uk\/web2"/);

@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="⭕️La_Crrypt💰₿ · Web3 Research, Distribution & Engineering. I bring Web3 users, with data.">
+<link rel="icon" href="data:,">
+<title>⭕️La_Crrypt💰₿ · Web3 Research, Distribution &amp; Engineering</title>
+
+
+<link rel="stylesheet" href="/assets/muse-web2/archivo-local.css">
+<style>
+:root{
+  --greige:#ECE8DF; --ivory:#FFFDF7; --ink:#141310; --primary:#141310; --primary-d:#2B2924;
+  --powder:#A9C6FF; --lav:#CDBBFF; --mint:#9FE8C1; --peach:#FFC49B; --yellow:#FFD02F; --coral:#FF8A66;
+  --mut:#5C594F; --line:rgba(20,19,16,.12);
+  --r:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Archivo",system-ui,-apple-system,sans-serif;
+  background:var(--greige); color:var(--ink);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--primary);color:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:1180px;
+  padding:0 12px;
+}
+.nav-in{
+  display:flex;align-items:center;gap:6px;background:rgba(255,253,247,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 18px;
+  box-shadow:0 10px 30px rgba(20,19,16,.08);
+}
+.brand{font-weight:900;letter-spacing:-.03em;font-size:17px;white-space:nowrap;margin-right:auto;display:inline-flex;align-items:center;gap:10px}
+.brand span{color:var(--primary)}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);flex:none}
+.nav-links{display:flex;gap:2px}
+.nav-links a{
+  font-weight:700;font-size:14px;padding:10px 13px;border-radius:999px;min-height:40px;
+  display:inline-flex;align-items:center;transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:var(--greige)}
+.nav-links a.active{background:var(--ink);color:var(--ivory)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:800;font-size:15px;border-radius:999px;padding:14px 24px;min-height:48px;
+  border:2px solid var(--ink);cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 10px 24px rgba(20,19,16,.28)}
+.btn-primary:hover{background:var(--primary-d)}
+.btn-ink{background:var(--ink);color:var(--ivory)}
+.btn-ghost{background:transparent}
+.btn-ghost:hover{background:var(--ivory)}
+.btn-white{background:var(--ivory);border-color:var(--ivory);color:var(--primary)}
+.nav-cta{padding:11px 18px;min-height:44px;font-size:14px}
+@media(max-width:640px){
+  .brand{font-size:13px;letter-spacing:-.02em;gap:7px}
+  .brand img{width:30px;height:30px}
+  .nav-in{padding-left:10px}
+  .nav-links a{padding:10px 6px;font-size:12.5px}
+  .nav-links a.hide-m{display:none}
+  .brand .surname{display:none}
+  .nav-links a{white-space:nowrap}
+  .nav-cta{padding:10px 14px;font-size:13px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 28px}
+.profile{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.profile img{
+  width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;
+  border:3px solid var(--ink);box-shadow:0 12px 28px rgba(20,19,16,.18);background:var(--ivory);
+}
+.profile .p-name{font-weight:900;letter-spacing:-.035em;font-size:clamp(26px,4.5vw,38px);line-height:1.05}
+.profile .p-sub{font-weight:800;color:var(--mut);font-size:14px;margin-top:5px}
+.profile .p-sub b{color:var(--primary)}
+@media(min-width:760px){.hero{padding:84px 0 36px}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:12.5px;
+  letter-spacing:.04em;text-transform:uppercase;background:var(--ivory);
+  border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;
+}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#22B573;box-shadow:0 0 0 3px rgba(34,181,115,.22)}
+.pill.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+h1{
+  font-weight:900;letter-spacing:-.045em;
+  font-size:clamp(52px,11.5vw,124px);text-wrap:balance;line-height:1.0;
+}
+h1 .hl{color:var(--primary);position:relative;white-space:nowrap}
+h1 .hl::after{
+  content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;
+  background:var(--yellow);border-radius:99px;z-index:-1;
+}
+.hero-sub{
+  margin-top:26px;font-size:clamp(17px,2.4vw,21px);font-weight:600;color:var(--mut);
+  max-width:640px;line-height:1.45;
+}
+.hero-sub b{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:nowrap;gap:10px;margin-top:32px}
+.hero-ctas .btn{flex:1 1 0;max-width:340px;min-width:0;padding-left:14px;padding-right:14px;text-align:center}
+@media(max-width:640px){.hero-ctas .btn{font-size:13.5px;padding:13px 8px}}
+.socials{display:flex;flex-wrap:nowrap;gap:8px;margin-top:22px}
+.socials a{
+  display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;
+  background:var(--ivory);border:1.5px solid var(--line);border-radius:999px;
+  padding:10px 16px;min-height:40px;transition:border-color .2s,transform .18s;
+}
+.socials a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.socials svg{width:15px;height:15px;fill:currentColor;flex:none}
+.socials a.x-only{padding:12px 26px;min-height:48px;border-radius:999px}
+.socials a.x-only svg{width:20px;height:20px}
+.socials a.s-x,.cta .socials a.s-x{background:#000;border-color:#000;color:#fff}
+.socials a.s-linkedin,.cta .socials a.s-linkedin{background:#0A66C2;border-color:#0A66C2;color:#fff}
+.socials a.s-telegram,.cta .socials a.s-telegram{background:#229ED9;border-color:#229ED9;color:#fff}
+.socials a.s-dune,.cta .socials a.s-dune{background:#fff;border-color:rgba(20,19,16,.16);padding:12px 20px}
+.socials a.s-dune img{height:20px;width:auto;display:block}
+/* hero socials: one line, smaller pills */
+.hero .socials{max-width:540px;gap:6px}
+.hero .socials a{flex:.8 1 0;min-width:0;justify-content:center;padding:10px 6px;min-height:44px}
+.hero .socials a:first-child{flex:1.7 1 0;font-size:13.5px;white-space:nowrap}
+.hero .socials a.s-dune{flex:1.3 1 0;padding:10px 6px}
+.hero .socials a.x-only{padding:10px 6px;min-height:44px}
+.hero .socials a.x-only svg{width:17px;height:17px}
+.hero .socials a.s-dune img{height:15px;max-width:100%;object-fit:contain}
+@media(max-width:640px){
+  .cta .socials{gap:6px}
+  .cta .socials a.x-only{padding:10px 14px;min-height:44px}
+  .cta .socials a.x-only svg{width:17px;height:17px}
+  .cta .socials a.s-dune{padding:10px 10px}
+  .cta .socials a.s-dune img{height:14px}
+}
+
+/* ---------- proof tiles ---------- */
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+@media(min-width:900px){
+  .proof{grid-template-columns:repeat(4,1fr);gap:12px}
+}
+.tile{
+  border-radius:var(--r);padding:26px 20px 24px;min-height:168px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  transition:transform .2s;
+}
+.tile:hover{transform:translateY(-4px) rotate(-.4deg)}
+.tile .num{font-weight:900;letter-spacing:-.04em;line-height:.95;font-size:clamp(40px,4.6vw,58px);white-space:nowrap}
+.tile .lab{font-weight:800;font-size:14.5px;line-height:1.3;max-width:20ch}
+.t-primary{background:var(--primary);color:#fff}
+.t-lav{background:var(--lav)}
+.t-yellow{background:var(--yellow)}
+.t-mint{background:var(--mint)}
+.t-peach{background:var(--peach)}
+
+/* ---------- marquee ---------- */
+.marquee-wrap{overflow:hidden;padding:14px 0 4px;margin-top:38px}
+.marquee{
+  background:var(--ink);color:var(--ivory);overflow:hidden;
+  transform:rotate(-1.1deg);padding:14px 0;width:104%;margin-left:-2%;
+}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+.marquee span{font-weight:900;letter-spacing:-.02em;font-size:19px;text-transform:uppercase;padding-right:14px;white-space:nowrap}
+.marquee i{font-style:normal;color:var(--yellow);padding-right:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:76px 0 8px;scroll-margin-top:96px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+h2{font-weight:900;letter-spacing:-.04em;line-height:.98;font-size:clamp(38px,6.5vw,64px)}
+h2 .hl{color:var(--primary);background:linear-gradient(transparent 80%,var(--yellow) 80%)}
+.sec-note{font-weight:700;color:var(--mut);font-size:15px;max-width:300px;line-height:1.45}
+
+/* ---------- paid paths ---------- */
+.paths{display:grid;gap:14px}
+@media(min-width:900px){.paths{grid-template-columns:repeat(3,1fr);gap:16px}}
+.path{
+  background:var(--ivory);border:1.5px solid var(--line);border-radius:36px;
+  padding:30px 28px;display:flex;flex-direction:column;gap:0;
+  transition:transform .2s,box-shadow .2s;
+}
+.path:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(20,19,16,.12)}
+.path.featured{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 22px 44px rgba(20,19,16,.26)}
+.path .tag{
+  align-self:flex-start;font-weight:900;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  border-radius:999px;padding:7px 13px;margin-bottom:22px;
+}
+.tag-powder{background:var(--powder)}
+.tag-yellow{background:var(--yellow);color:var(--ink)}
+.tag-mint{background:var(--mint)}
+.path h3{font-weight:900;letter-spacing:-.035em;line-height:1;font-size:clamp(30px,3.6vw,38px)}
+.path p{margin-top:14px;font-weight:600;font-size:15.5px;line-height:1.5;color:var(--mut)}
+.path.featured p{color:rgba(255,255,255,.82)}
+.path ul{list-style:none;margin:20px 0 28px;display:grid;gap:9px}
+.path li{font-weight:800;font-size:14px;display:flex;gap:10px;align-items:center}
+.path li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--primary);flex:none}
+.path.featured li::before{background:var(--yellow)}
+.path .btn{margin-top:auto;width:100%}
+
+/* ---------- work ---------- */
+.work{display:grid;gap:14px}
+@media(min-width:900px){
+  .work{grid-template-columns:1fr 1fr;gap:16px}
+  .work .card:first-child,.work .card:last-child{grid-column:span 2}
+}
+.card{
+  border-radius:36px;padding:30px 28px;min-height:280px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .2s;
+}
+.card:hover{transform:translateY(-4px)}
+.card .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card .idx{font-weight:900;font-size:14px;opacity:.55}
+.card .role{
+  font-weight:900;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  border:1.5px solid currentColor;border-radius:999px;padding:7px 13px;white-space:nowrap;
+}
+.card h3{font-weight:900;letter-spacing:-.04em;line-height:.95;font-size:clamp(42px,6vw,68px);margin-top:auto}
+.card .desc{font-weight:700;font-size:15.5px;margin-top:12px;max-width:44ch;line-height:1.45;opacity:.85}
+.card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.card .tags span{font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.55)}
+.c-aladdin{background:#07070D;color:#fff}
+.c-aladdin .tags span{background:rgba(255,255,255,.13)}
+.c-aladdin .logo{
+  position:absolute;right:-30px;top:-24px;width:min(320px,58vw);aspect-ratio:1;
+  object-fit:cover;border-radius:50%;opacity:.96;
+  -webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);
+          mask-image:radial-gradient(circle,#000 58%,transparent 72%);
+}
+.c-aladdin h3,.c-aladdin .desc,.c-aladdin .tags{position:relative;z-index:1}
+.c-debridge{background:var(--yellow)}
+.c-superteam{background:var(--mint)}
+.c-founders{background:linear-gradient(165deg,#2A1450,#1D0D31 60%);color:#fff}
+.c-founders .speaker{
+  width:min(100%,330px);aspect-ratio:1;object-fit:contain;align-self:flex-start;
+  background:#C7B5F2;border-radius:24px;margin-top:24px;
+  box-shadow:0 16px 36px rgba(0,0,0,.35);
+}
+.c-breshna{background:#0B0614;color:#fff}
+.c-send{background:#3DFF73}
+.c-print3r{background:linear-gradient(165deg,#F2621F,#D64C1B 55%,#C73F0F)}
+.c-edenfi{background:#0A0A0A;color:#fff}
+.c-breshna .tags span,.c-edenfi .tags span,.c-founders .tags span{background:rgba(255,255,255,.14)}
+.card .plogo{
+  width:76px;height:76px;border-radius:22px;object-fit:cover;flex:none;
+  box-shadow:0 12px 28px rgba(20,19,16,.22);
+}
+.card .top-r{display:flex;align-items:flex-start;gap:12px}
+.kol{
+  margin-top:16px;background:var(--ink);color:var(--ivory);border-radius:32px;
+  padding:24px 22px;display:grid;gap:18px;
+}
+@media(min-width:900px){.kol{grid-template-columns:1.25fr 1fr;align-items:center;padding:30px 34px;gap:36px}}
+.kol-eyebrow{font-weight:900;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,253,247,.62)}
+.kol h3{font-weight:900;letter-spacing:-.04em;line-height:1.02;font-size:clamp(32px,5.2vw,48px);margin-top:8px;text-wrap:balance}
+.kol h3 span{color:var(--yellow)}
+.kol-channels{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.kol-channels span{font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid rgba(255,253,247,.4);border-radius:999px;padding:7px 13px}
+.kol-channels span b{color:var(--yellow)}
+.kol-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,253,247,.18)}
+.kol .kstat{padding-top:16px}
+.kol .kstat + .kstat{border-left:1px solid rgba(255,253,247,.18);padding-left:18px}
+.kol .kstat b{display:block;font-weight:900;letter-spacing:-.04em;font-size:clamp(34px,5vw,50px);line-height:.95}
+.kol .kstat span{font-weight:800;font-size:12.5px;color:rgba(255,253,247,.72);line-height:1.35;display:block;margin-top:7px}
+@media(min-width:900px){
+  .kol-stats{border-top:0}
+  .kol .kstat{padding-top:4px}
+}
+.card .go{
+  position:absolute;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;
+  background:var(--ink);color:var(--ivory);display:grid;place-items:center;
+  font-size:20px;font-weight:900;transition:transform .2s;
+}
+.card:hover .go{transform:rotate(45deg)}
+.c-aladdin .go{background:var(--ivory);color:var(--ink)}
+
+/* ---------- testimonials ---------- */
+.testis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:900px){.testis{gap:16px}}
+.testi{border-radius:26px;padding:18px 16px;display:flex;flex-direction:column;min-width:0;transition:transform .2s}
+.testi:hover{transform:translateY(-4px)}
+.testi-breshna{background:#FFD3E6}
+.testi-edenfi{background:var(--peach)}
+.testi .t-top{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px}
+.testi .t-top img{width:42px;height:42px;border-radius:13px;object-fit:cover;box-shadow:0 8px 18px rgba(20,19,16,.20);flex:none;order:1}
+.testi .t-who{flex:1 1 100%;min-width:0;order:3}
+.testi .t-who b{display:block;font-weight:900;letter-spacing:-.03em;font-size:16px;line-height:1.12}
+.testi .t-who span{font-weight:800;font-size:11px;line-height:1.3;opacity:.72;display:block;margin-top:3px}
+.testi .t-len{font-weight:900;font-size:10.5px;background:rgba(255,255,255,.6);border-radius:999px;padding:5px 8px;white-space:nowrap;flex:none;order:2;margin-left:auto}
+.testi blockquote{
+  font-weight:900;letter-spacing:-.035em;line-height:1.06;
+  font-size:clamp(21px,5.4vw,38px);margin:16px 0 8px;text-wrap:balance;
+}
+.testi .t-ctx{font-weight:700;font-size:12.5px;line-height:1.45;opacity:.82;margin-bottom:16px}
+.testi audio{width:100%;margin-top:auto;height:38px;border-radius:999px}
+.testi .t-link{margin-top:11px;font-weight:900;font-size:12px;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+@media(min-width:760px){
+  .testi{border-radius:32px;padding:26px 24px}
+  .testi .t-top{gap:14px;flex-wrap:nowrap}
+  .testi .t-top img{width:56px;height:56px;border-radius:17px}
+  .testi .t-who{flex:1 1 auto;order:2}
+  .testi .t-len{order:3}
+  .testi .t-who b{font-size:20px}
+  .testi .t-who span{font-size:12.5px}
+  .testi .t-len{font-size:12px;padding:6px 11px}
+  .testi .t-ctx{font-size:14px}
+  .testi audio{height:44px}
+  .testi .t-link{font-size:13px}
+}
+
+/* ---------- logo wall ---------- */
+.logowall{margin-top:16px;background:var(--ivory);border:1.5px solid var(--line);border-radius:36px;padding:28px}
+.logowall h3{font-weight:900;letter-spacing:-.035em;font-size:clamp(26px,3.6vw,36px);line-height:1.05}
+.logowall h3 span{color:var(--primary);background:linear-gradient(transparent 80%,var(--yellow) 80%)}
+.logowall p{font-weight:700;color:var(--mut);font-size:14.5px;margin-top:8px}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+@media(min-width:700px){.logos{grid-template-columns:repeat(7,1fr)}}
+@media(min-width:1000px){.logos{grid-template-columns:repeat(10,1fr)}}
+.logos a{
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+  background:var(--greige);border-radius:20px;padding:14px 6px 11px;transition:transform .18s,background .2s;
+}
+.logos a:hover{transform:translateY(-3px);background:#fff}
+.logos img{width:52px;height:52px;border-radius:16px;object-fit:cover;box-shadow:0 8px 18px rgba(20,19,16,.16)}
+.logos span{font-weight:800;font-size:11px;line-height:1.2;color:var(--mut)}
+
+/* ---------- services ---------- */
+.svc{background:var(--ivory);border:1.5px solid var(--line);border-radius:40px;padding:14px}
+.svc-row{
+  display:grid;gap:6px;padding:26px 22px;border-radius:28px;transition:background .2s;
+}
+.svc-row:hover{background:var(--greige)}
+.svc-row + .svc-row{border-top:1px solid var(--line)}
+@media(min-width:820px){
+  .svc-row{grid-template-columns:64px 1fr 1fr auto;align-items:center;gap:24px;padding:30px 26px}
+}
+.svc-num{
+  width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+  font-weight:900;font-size:16px;
+}
+.svc-row h3{font-weight:900;letter-spacing:-.03em;font-size:clamp(24px,3.4vw,34px);line-height:1.05}
+.svc-row p{font-weight:600;color:var(--mut);font-size:15px;line-height:1.5}
+.svc-row .arrow{font-weight:900;font-size:24px;color:var(--primary);display:none}
+@media(min-width:820px){.svc-row .arrow{display:block}}
+
+/* ---------- philosophy strip ---------- */
+.philo-head{display:flex;align-items:center;gap:12px;margin:34px 4px 14px;font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.philo-head::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.philo{display:grid;gap:8px}
+@media(min-width:900px){.philo{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px}}
+.philo .step{border-radius:28px;padding:26px 26px 28px;position:relative;display:flex;flex-direction:column;min-height:196px}
+.philo .step .n{font-weight:900;font-size:12px;letter-spacing:.1em;opacity:.55;margin-bottom:12px}
+.philo .step b{display:block;font-weight:900;letter-spacing:-.035em;font-size:clamp(30px,3.4vw,38px);line-height:1}
+.philo .step .q{font-weight:900;font-size:17px;line-height:1.3;margin-top:14px}
+.philo .step span{font-weight:700;font-size:15px;line-height:1.5;opacity:.82;margin-top:7px}
+.philo .step.business{background:var(--yellow);box-shadow:0 18px 38px rgba(255,208,47,.35)}
+.philo .arr{align-self:center;justify-self:center;font-weight:900;font-size:24px;color:var(--ink);transform:rotate(90deg);line-height:1}
+@media(min-width:900px){.philo .arr{transform:none}}
+
+/* ---------- CTA ---------- */
+.cta{
+  margin:76px 0 0;background:var(--primary);color:#fff;border-radius:44px;
+  padding:56px 28px;text-align:center;position:relative;overflow:hidden;
+}
+@media(min-width:760px){.cta{padding:84px 48px}}
+.cta::before,.cta::after{
+  content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12);
+}
+.cta::before{width:340px;height:340px;left:-120px;top:-160px}
+.cta::after{width:260px;height:260px;right:-90px;bottom:-130px;background:var(--yellow);opacity:.9}
+.cta .pill{position:relative;z-index:1;color:var(--ink)}
+.cta h2{position:relative;z-index:1;margin-top:24px;font-size:clamp(42px,8vw,84px)}
+.cta p{position:relative;z-index:1;margin:20px auto 0;font-weight:600;font-size:17px;color:rgba(255,255,255,.85);max-width:520px;line-height:1.5}
+.cta .btn{position:relative;z-index:1;margin-top:34px;font-size:17px;padding:18px 34px;min-height:58px}
+.cta .socials{justify-content:center;position:relative;z-index:1}
+.cta .socials a{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.cta .socials a:hover{border-color:#fff}
+
+footer{padding:44px 0 40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+footer .f-brand{font-weight:900;letter-spacing:-.03em;font-size:18px}
+footer .f-brand span{color:var(--primary)}
+footer p{font-weight:700;color:var(--mut);font-size:13.5px}
+
+
+
+/* ---------- my story ---------- */
+.story-teaser{margin-top:76px;background:var(--ink);color:var(--ivory);border-radius:44px;padding:44px 28px;position:relative;overflow:hidden}
+@media(min-width:760px){.story-teaser{padding:64px 56px}}
+.story-teaser .pill{color:var(--ink)}
+.story-teaser h2{margin-top:22px;font-size:clamp(40px,7vw,72px)}
+.story-teaser h2 span{color:var(--yellow)}
+.story-teaser p{margin-top:18px;font-weight:600;font-size:17px;line-height:1.55;color:rgba(255,253,247,.82);max-width:620px}
+.story-teaser .btn{margin-top:30px;background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-size:16px;padding:16px 30px}
+.story-overlay{position:fixed;inset:0;z-index:200;background:var(--greige);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.story-overlay[hidden]{display:none}
+.story-bar{position:sticky;top:0;z-index:5;background:rgba(236,232,223,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.story-bar-in{max-width:920px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.story-back{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:15px;background:var(--ink);color:var(--ivory);border:2px solid var(--ink);border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;font-family:inherit}
+.story-bar .sb-title{font-weight:900;letter-spacing:-.03em;font-size:17px}
+.story-bar .sb-call{margin-left:auto;font-weight:900;font-size:14px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.story-wrap{max-width:920px;margin:0 auto;padding:44px 20px 90px}
+.story-hero h2{font-size:clamp(46px,9vw,88px)}
+.story-hero h2 span{color:var(--primary);background:linear-gradient(transparent 80%,var(--yellow) 80%)}
+.story-hero .lede{margin-top:24px;font-size:clamp(18px,2.6vw,22px);font-weight:600;line-height:1.55;color:var(--mut);max-width:680px}
+.story-hero .lede b{color:var(--ink)}
+.chapter{border-radius:36px;padding:32px 26px;margin-top:16px}
+@media(min-width:760px){.chapter{padding:44px 44px}}
+.chapter .when{font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.chapter h3{font-weight:900;letter-spacing:-.035em;line-height:1.04;font-size:clamp(30px,5vw,46px);margin-top:12px;text-wrap:balance}
+.chapter p{margin-top:16px;font-weight:600;font-size:16.5px;line-height:1.65;max-width:66ch}
+.chapter p b{font-weight:900}
+.ch-ivory{background:var(--ivory)} .ch-powder{background:var(--powder)} .ch-lav{background:var(--lav)}
+.ch-pink{background:#FFD3E6} .ch-mint{background:var(--mint)} .ch-peach{background:var(--peach)}
+.ch-yellow{background:var(--yellow)} .ch-dark{background:#07070D;color:#fff}
+.ch-dark p{color:rgba(255,255,255,.86)}
+.chapter .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chapter .facts span{font-weight:900;font-size:13px;background:rgba(255,255,255,.55);border-radius:999px;padding:9px 15px}
+.ch-dark .facts span{background:rgba(255,255,255,.14)}
+.timeline{margin-top:44px}
+.timeline h3{font-weight:900;letter-spacing:-.035em;font-size:clamp(32px,5.5vw,50px)}
+.tl{margin-top:24px;border-top:2px solid var(--ink)}
+.tl-row{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:18px 2px;border-bottom:1px solid var(--line)}
+@media(min-width:700px){.tl-row{grid-template-columns:170px 1fr;gap:28px}}
+.tl-row .yr{font-weight:900;font-size:14px}
+.tl-row b{font-weight:900;font-size:16.5px;display:block;letter-spacing:-.02em}
+.tl-row span{font-weight:600;color:var(--mut);font-size:14.5px;line-height:1.5;display:block;margin-top:4px}
+.story-end{margin-top:44px;text-align:center;background:var(--ink);color:var(--ivory);border-radius:40px;padding:48px 26px}
+.story-end h3{font-weight:900;letter-spacing:-.035em;font-size:clamp(32px,6vw,54px);line-height:1.02}
+.story-end p{margin:16px auto 0;font-weight:600;color:rgba(255,253,247,.82);max-width:480px;line-height:1.55}
+.story-end .btn{margin-top:28px;background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.story-end .story-back{margin-top:14px;background:transparent;color:var(--ivory);border-color:rgba(255,253,247,.5)}
+body.story-open{overflow:hidden}
+
+/* reveal */
+.rv{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+@media(max-width:360px){html{overflow-x:clip}.nav-in{padding:7px 6px;gap:3px}.brand{font-size:11px;gap:4px}.brand img{width:25px;height:25px}.nav-links a{font-size:11px;padding:9px 4px}.nav-cta{font-size:11px;padding:9px 8px}.wrap{padding-left:14px;padding-right:14px}h1{font-size:46px}.hero-ctas .btn{font-size:12px;white-space:normal}.tile{min-width:0;padding:24px 14px}.tile .num{font-size:34px}.hero .socials a:first-child{font-size:12px}}
+</style>
+<link rel="canonical" href="{{CANONICAL}}"><meta name="theme-color" content="#ECE8DF"><meta property="og:title" content="⭕️La_Crrypt💰₿ · Web3 Research, Distribution &amp; Engineering"><meta property="og:description" content="I bring Web3 users, with data."><meta property="og:image" content="https://olamilekanalaga.co.uk/assets/muse-web3/profile.jpg"><meta property="og:url" content="{{CANONICAL}}"></head>
+<body>
+
+<nav aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="/assets/muse-web3/profile.jpg" alt="⭕️La_Crrypt💰₿ profile picture, red hair anime avatar">⭕️La_Crrypt💰₿</a>
+    <div class="nav-links">
+      <a href="#paths" data-nav="paths" class="hide-m">Work with me</a>
+      <a href="#story" data-story-open>My story</a>
+      <a href="#work" data-nav="work" class="hide-m">Work</a>
+      <a href="#testimonials" data-nav="testimonials" class="hide-m">Testimonials</a>
+      <a href="#services" data-nav="services" class="hide-m">Services</a>
+    </div>
+    <a class="btn btn-primary nav-cta" href="https://calendly.com/ola_crrypt/ola" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="profile">
+      <img src="/assets/muse-web3/profile.jpg" alt="⭕️La_Crrypt💰₿ profile picture, red hair anime avatar">
+      <div>
+        <div class="p-name">⭕️La_Crrypt💰₿</div>
+        <div class="p-sub">Web3 KOL · Data scientist (MSc)</div>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill"><span class="dot"></span>Open to paid work</span>
+      <span class="pill primary">Web3 Research · Distribution · Engineering</span>
+      <span class="pill">Web3 KOL</span>
+    </div>
+    <h1>I bring Web3<br><span class="hl">users</span>, with <span class="hl">data.</span></h1>
+    <p class="hero-sub">I turn on-chain behaviour into growth: <b>research</b> that finds the users, <b>distribution</b> that reaches them.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://calendly.com/ola_crrypt/ola" target="_blank" rel="noopener">Book free 30-min call →</a>
+      <a class="btn btn-ghost" href="#paths">3 ways to work with me</a>
+    </div>
+    <div class="socials">
+      <a href="#story" data-story-open style="background:var(--yellow);border-color:var(--ink);color:var(--ink)">My story →</a>
+      <a class="x-only s-x" href="https://x.com/Ola_Crrypt" target="_blank" rel="noopener" aria-label="X: @Ola_Crrypt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.1 3.9H6.3L17.8 20z"/></svg></a>
+      <a class="x-only s-linkedin" href="https://www.linkedin.com/in/olamilekanalaga" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+      <a class="x-only s-telegram" href="https://t.me/ola_Crrypt" target="_blank" rel="noopener" aria-label="Telegram: @ola_Crrypt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6c.2-1-.7-1.8-1.6-1.4L2.7 9.9c-.9.4-.9 1.7.1 2l4.5 1.4 1.7 5.4c.3.8 1.3 1 2 .4l2.4-2.3 4.6 3.4c.8.6 1.9.1 2.1-.8l1.8-14.8zM8.4 12.6l9.7-6.1c.2-.1.4.2.2.3l-8.2 7.4-.3 3.2-1.4-4.8z"/></svg></a>
+      <a class="x-only s-dune" href="https://dune.com/big_ola01" target="_blank" rel="noopener" aria-label="Dune: big_ola01"><img src="/assets/muse-web3/dune.png" alt="Dune logo"></a>
+    </div>
+
+    <!-- PROOF -->
+    <div class="proof" id="proof" aria-label="Proof in numbers">
+      <div class="tile t-primary rv"><div class="num"><span data-count="73">73</span>+</div><div class="lab">UK Solana startups mapped</div></div>
+      <div class="tile t-lav rv"><div class="num"><span data-count="4">4</span></div><div class="lab">Teams I worked in: SEND, Breshna, EdenFi, PRINT3R</div></div>
+      <div class="tile t-yellow rv"><div class="num"><span data-count="40">40</span>+</div><div class="lab">Projects partnered with</div></div>
+      <div class="tile t-mint rv"><div class="num"><span data-count="19">19</span></div><div class="lab">KOL partnerships. Campaigns via DM, agency or Kaito</div></div>
+    </div>
+
+    <!-- KOL -->
+    <div class="kol rv" aria-label="KOL proof">
+      <div>
+        <span class="kol-eyebrow">KOL first · Data always</span>
+        <h3><span>19 KOL partnerships.</span> ~$300K moved. Measured.</h3>
+        <div class="kol-channels" aria-label="Campaign channels">
+          <span>Campaigns via</span><span><b>DM</b></span><span><b>Agency</b></span><span><b>Kaito</b></span>
+        </div>
+      </div>
+      <div class="kol-stats">
+        <div class="kstat"><b>19</b><span>KOL partnerships / campaigns</span></div>
+        <div class="kstat"><b>3</b><span>Channels: DM · Agency · Kaito</span></div>
+      </div>
+    </div>
+  </header>
+</main>
+
+<div class="marquee-wrap"><div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div></div>
+
+<main class="wrap">
+
+  <!-- 3 PAID PATHS -->
+  <section id="paths">
+    <div class="sec-head">
+      <h2>Three ways<br>to <span class="hl">pay me.</span></h2>
+      <p class="sec-note">A job, a service, or a business we build together. Pick the path. Results first.</p>
+    </div>
+    <div class="paths">
+      <article class="path rv">
+        <span class="tag tag-powder">01 · Job</span>
+        <h3>Hire me</h3>
+        <p>Data scientist for Web3 teams. MSc Data Science, on-chain research and distribution in one hire.</p>
+        <ul>
+          <li>On-chain &amp; behavioural analytics</li>
+          <li>Research → decisions, fast</li>
+          <li>Available now</li>
+        </ul>
+        <a class="btn btn-ink" href="https://www.linkedin.com/in/olamilekanalaga" target="_blank" rel="noopener">Hire me on LinkedIn ↗</a>
+      </article>
+
+      <article class="path featured rv">
+        <span class="tag tag-yellow">02 · Service</span>
+        <h3>Book a service</h3>
+        <p>Research and distribution for your protocol, campaign or launch, scoped, priced and delivered.</p>
+        <ul>
+          <li>KOL &amp; ambassador campaigns</li>
+          <li>On-chain market research</li>
+          <li>Behavioural analytics</li>
+        </ul>
+        <a class="btn btn-white" href="https://calendly.com/ola_crrypt/ola" target="_blank" rel="noopener">Book free 30-min call →</a>
+      </article>
+
+      <article class="path rv">
+        <span class="tag tag-mint">03 · Business</span>
+        <h3>Partner / build</h3>
+        <p>Building something in Web3? Bring the product, I bring research, distribution and engineering.</p>
+        <ul>
+          <li>FoundersLab network</li>
+          <li>Go-to-market &amp; BD</li>
+          <li>Build → launch → users</li>
+        </ul>
+        <a class="btn btn-ink" href="https://x.com/Ola_Crrypt" target="_blank" rel="noopener">Partner with me ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="sec-head">
+      <h2>Selected <span class="hl">work</span></h2>
+      <p class="sec-note">Built, researched and shipped, not just talked about.</p>
+    </div>
+    <div class="work">
+      <article class="card c-debridge rv">
+        <div class="top"><span class="idx">01</span><span class="top-r"><span class="role">Researched it</span><img class="plogo" src="/assets/portfolio-b/imgLogoDeBridge.jpg" alt="deBridge logo, yellow fan on black"></span></div>
+        <h3>deBridge</h3>
+        <p class="desc">Blockchain Data Analyst Intern. Competitor, provider and on-chain behaviour research.</p>
+        <div class="tags"><span>On-chain research</span><span>Competitor intel</span></div>
+      </article>
+
+      <article class="card c-superteam rv">
+        <div class="top"><span class="idx">02</span><span class="top-r"><span class="role">Mapped it</span><img class="plogo" src="/assets/portfolio-b/imgLogoSuperteamUk.png" alt="Superteam logo, yellow symbol on purple"></span></div>
+        <h3>Superteam</h3>
+        <p class="desc">73+ UK Solana startups mapped: who is building, where, and what they need next.</p>
+        <div class="tags"><span>Ecosystem research</span><span>Distribution</span></div>
+      </article>
+
+      <article class="card c-breshna rv">
+        <div class="top"><span class="idx">03</span><span class="top-r"><span class="role">Grew it</span><img class="plogo" src="/assets/portfolio-b/imgLogoBreshna.jpg" alt="Breshna logo"></span></div>
+        <h3>Breshna</h3>
+        <p class="desc">Head of Community, 2022 to 2023. The platform crossed 10,000 registered users during my tenure.</p>
+        <div class="tags"><span>Community</span><span>KOL &amp; creators</span><span>Ambassadors</span></div>
+      </article>
+
+      <article class="card c-send rv">
+        <div class="top"><span class="idx">04</span><span class="top-r"><span class="role">Contributor</span><img class="plogo" src="/assets/logos/send-app.jpeg" alt="SEND logo, /s on green"></span></div>
+        <h3>SEND</h3>
+        <p class="desc">Contributor, creator and community distribution for the SEND app.</p>
+        <div class="tags"><span>Contributor</span><span>Creator</span><span>Community</span></div>
+      </article>
+
+      <article class="card c-edenfi rv">
+        <div class="top"><span class="idx">05</span><span class="top-r"><span class="role">Grew it</span><img class="plogo" src="/assets/portfolio-b/imgLogoEdenFi.jpg" alt="EdenFi logo"></span></div>
+        <h3>EdenFi</h3>
+        <p class="desc">Six months of creator and community growth, and the founder said it “changed the trajectory”.</p>
+        <div class="tags"><span>Creator growth</span><span>Community</span><span>Distribution</span></div>
+      </article>
+
+      <article class="card c-print3r rv">
+        <div class="top"><span class="idx">06</span><span class="top-r"><span class="role">Ambassador</span><img class="plogo" src="/assets/logos/print3r-logo.jpeg" alt="PRINT3R logo, 3R on orange"></span></div>
+        <h3>PRINT3R</h3>
+        <p class="desc">Ambassador, creator distribution and community growth for PRINT3R.</p>
+        <div class="tags"><span>Ambassador</span><span>Creator</span><span>Distribution</span></div>
+      </article>
+
+      <article class="card c-founders rv">
+        <div class="top"><span class="idx">07</span><span class="role">Building it</span></div>
+        <img class="speaker" src="/assets/muse-web3/founderslab-speakers.png" alt="FoundersLab founder conversation: Ola hosting a mystery founder across a microphone">
+        <h3>FoundersLab</h3>
+        <p class="desc">Weekly X Spaces with founders, with 8 founders interviewed, turning research and distribution into shipped Web3 products.</p>
+        <div class="tags"><span>Founder network</span><span>X Spaces host</span><span>BD</span></div>
+      </article>
+
+      <article class="card c-aladdin rv">
+        <img class="logo" src="/assets/portfolio-b/imgLogoAladdin.jpg" alt="Aladdin genie logo">
+        <div class="top"><span class="idx">08</span><span class="role">Built it</span></div>
+        <h3>Aladdin</h3>
+        <p class="desc">Understand the behaviour behind the transaction. Wallet labelling, behavioural profiles and holder monitoring.</p>
+        <div class="tags"><span>Behavioural intelligence</span><span>Wallet labels</span><span>ML research</span></div>
+        <a class="go" href="https://aladdinterminal.xyz" target="_blank" rel="noopener" aria-label="Visit Aladdin Terminal">↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="sec-head">
+      <h2>Founders<br><span class="hl">say it best.</span></h2>
+      <p class="sec-note">Real founder recordings from my main portfolio. Press play, 51 seconds each.</p>
+    </div>
+    <div class="testis">
+      <article class="testi testi-breshna rv">
+        <div class="t-top">
+          <img src="/assets/portfolio-b/imgLogoBreshna.jpg" alt="Breshna logo">
+          <div class="t-who"><b>Founder, Breshna</b><span>Head of Community · 2022 to 2023</span></div>
+          <span class="t-len">▶ 0:51</span>
+        </div>
+        <blockquote>“Ola brought us.”</blockquote>
+        <p class="t-ctx">10,000+ registered users during my tenure, with Nigeria towards a top 3 market.</p>
+        <audio controls preload="none" src="/assets/testimonials/breshna.mp3" aria-label="Play the Breshna founder testimonial"></audio>
+        <a class="t-link" href="https://olamilekanalaga.co.uk/testimonials/breshna" target="_blank" rel="noopener">Watch captioned video ↗</a>
+      </article>
+
+      <article class="testi testi-edenfi rv">
+        <div class="t-top">
+          <img src="/assets/portfolio-b/imgLogoEdenFi.jpg" alt="EdenFi logo">
+          <div class="t-who"><b>Founder, EdenFi</b><span>Creator &amp; community growth · 6 months</span></div>
+          <span class="t-len">▶ 0:51</span>
+        </div>
+        <blockquote>“He changed the trajectory.”</blockquote>
+        <p class="t-ctx">Six months of creator + community work, with serious influence in Nigeria.</p>
+        <audio controls preload="none" src="/assets/testimonials/edenfi.mp3" aria-label="Play the EdenFi founder testimonial"></audio>
+        <a class="t-link" href="https://olamilekanalaga.co.uk/testimonials/edenfi" target="_blank" rel="noopener">Watch captioned video ↗</a>
+      </article>
+    </div>
+
+    <!-- LOGO WALL -->
+    <div class="logowall rv">
+      <h3>19 KOL <span>partnerships</span></h3>
+      <p>Campaigns via DM, agency or Kaito. Tap a logo for their X.</p>
+      <div class="logos">
+        <a href="https://x.com/breshnagame" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoBreshna.jpg" alt="Breshna logo" loading="lazy"><span>Breshna</span></a>
+        <a href="https://x.com/edenfi_onchain" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoEdenFi.jpg" alt="EdenFi logo" loading="lazy"><span>EdenFi</span></a>
+        <a href="https://x.com/modenetwork" target="_blank" rel="noopener"><img src="/assets/logos/mode-network.jpeg" alt="Mode Network logo" loading="lazy"><span>Mode</span></a>
+        <a href="https://x.com/humafinance" target="_blank" rel="noopener"><img src="/assets/logos/huma-finance.jpeg" alt="Huma Finance logo" loading="lazy"><span>Huma</span></a>
+        <a href="https://x.com/Calderaxyz" target="_blank" rel="noopener"><img src="/assets/logos/caldera.jpeg" alt="Caldera logo" loading="lazy"><span>Caldera</span></a>
+        <a href="https://x.com/KaitoAI" target="_blank" rel="noopener"><img src="/assets/logos/kaito-ai.jpeg" alt="Kaito logo" loading="lazy"><span>Kaito</span></a>
+        <a href="https://x.com/Send" target="_blank" rel="noopener"><img src="/assets/logos/send-app.jpeg" alt="SEND logo" loading="lazy"><span>SEND</span></a>
+        <a href="https://x.com/PRINT3Rxyz" target="_blank" rel="noopener"><img src="/assets/logos/print3r-logo.jpeg" alt="PRINT3R logo" loading="lazy"><span>PRINT3R</span></a>
+        <a href="https://x.com/soon_svm" target="_blank" rel="noopener"><img src="/assets/logos/soon.png" alt="SOON logo" loading="lazy"><span>SOON</span></a>
+        <a href="https://x.com/stayloudio" target="_blank" rel="noopener"><img src="/assets/logos/loudio.jpeg" alt="Loudio logo" loading="lazy"><span>Loudio</span></a>
+        <a href="https://x.com/wallchain" target="_blank" rel="noopener"><img src="/assets/logos/wallchain.jpeg" alt="Wallchain logo" loading="lazy"><span>Wallchain</span></a>
+        <a href="https://x.com/notcoin" target="_blank" rel="noopener"><img src="/assets/logos/notcoin.jpeg" alt="Notcoin logo" loading="lazy"><span>Notcoin</span></a>
+        <a href="https://x.com/HeyElsaAI" target="_blank" rel="noopener"><img src="/assets/logos/hey-elsa.jpeg" alt="Hey Elsa logo" loading="lazy"><span>Hey Elsa</span></a>
+        <a href="https://x.com/SonicSVM" target="_blank" rel="noopener"><img src="/assets/logos/sonic-svm.jpeg" alt="Sonic logo" loading="lazy"><span>Sonic</span></a>
+        <a href="https://x.com/kloutgg" target="_blank" rel="noopener"><img src="/assets/logos/klout.jpeg" alt="Klout logo" loading="lazy"><span>Klout</span></a>
+        <a href="https://x.com/multibank_io" target="_blank" rel="noopener"><img src="/assets/logos/mbg.jpeg" alt="MultiBank Group logo" loading="lazy"><span>MultiBank</span></a>
+        <a href="https://x.com/idOS_network" target="_blank" rel="noopener"><img src="/assets/logos/idos.jpg" alt="idOS logo" loading="lazy"><span>idOS</span></a>
+        <a href="https://x.com/axisrobotics" target="_blank" rel="noopener"><img src="/assets/logos/axis-robotics.jpg" alt="Axis Robotics logo" loading="lazy"><span>Axis</span></a>
+        <a href="https://x.com/anoma" target="_blank" rel="noopener"><img src="/assets/logos/anoma.jpg" alt="Anoma logo" loading="lazy"><span>Anoma</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head">
+      <h2>What you can<br><span class="hl">book</span></h2>
+      <p class="sec-note">Four services. One goal: the right people, using your product.</p>
+    </div>
+    <div class="svc rv">
+      <div class="svc-row">
+        <div class="svc-num" style="background:var(--powder)">01</div>
+        <h3>KOL campaigns</h3>
+        <p>KOL sourcing, campaign briefs, content coordination and performance reporting, attention that converts, from my own KOL account.</p>
+        <span class="arrow">→</span>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num" style="background:var(--lav)">02</div>
+        <h3>Ambassador programmes</h3>
+        <p>Recruitment, activation and management of ambassadors who actually ship.</p>
+        <span class="arrow">→</span>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num" style="background:var(--mint)">03</div>
+        <h3>On-chain research</h3>
+        <p>Wallets, protocols and ecosystems, mapped, measured, explained in plain numbers.</p>
+        <span class="arrow">→</span>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num" style="background:var(--peach)">04</div>
+        <h3>Behavioural analytics</h3>
+        <p>Labels, segments and patterns: what users do, why, and what to do about it.</p>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+
+    <div class="philo-head">Desire → Behaviour → Business</div>
+    <div class="philo" aria-label="Desire, behaviour, business">
+      <div class="step" style="background:var(--powder)">
+        <div class="n">01</div><b>Desire</b>
+        <p class="q">What do people want?</p>
+        <span>What founders want. What users want. That is where I start.</span>
+      </div>
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="step" style="background:var(--lav)">
+        <div class="n">02</div><b>Behaviour</b>
+        <p class="q">What they do to get it.</p>
+        <span>The actions they repeat every day to achieve that desire.</span>
+      </div>
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="step business">
+        <div class="n">03</div><b>Business</b>
+        <p class="q">Solve the friction in it.</p>
+        <span>The problem inside that repeated behaviour is the business. I build what removes it.</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MY STORY TEASER -->
+  <section id="story-teaser" style="padding-top:8px">
+    <div class="story-teaser rv">
+      <span class="pill">My story</span>
+      <h2>From Ola Tech<br>to <span>data science.</span></h2>
+      <p>I grew up between Offa and Ibadan. Before I studied data science at Greenwich, I fixed phones at the University of Ilorin. I never had a shop. I had to find another way for people to find me. That lesson became everything I do now.</p>
+      <button class="btn" type="button" data-story-open>Read my full story →</button>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="book" style="padding-top:8px">
+    <div class="cta rv">
+      <span class="pill"><span class="dot"></span>Free 30 minutes · No pitch deck</span>
+      <h2>Your market is<br>already moving.</h2>
+      <p>Bring your product, your users or your job spec. Leave with a clear next move.</p>
+      <a class="btn btn-white" href="https://calendly.com/ola_crrypt/ola" target="_blank" rel="noopener">Book free 30-min call →</a>
+      <div class="socials">
+        <a class="x-only s-x" href="https://x.com/Ola_Crrypt" target="_blank" rel="noopener" aria-label="X: @Ola_Crrypt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.1 3.9H6.3L17.8 20z"/></svg></a>
+        <a class="x-only s-linkedin" href="https://www.linkedin.com/in/olamilekanalaga" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+        <a class="x-only s-telegram" href="https://t.me/ola_Crrypt" target="_blank" rel="noopener" aria-label="Telegram: @ola_Crrypt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6c.2-1-.7-1.8-1.6-1.4L2.7 9.9c-.9.4-.9 1.7.1 2l4.5 1.4 1.7 5.4c.3.8 1.3 1 2 .4l2.4-2.3 4.6 3.4c.8.6 1.9.1 2.1-.8l1.8-14.8zM8.4 12.6l9.7-6.1c.2-.1.4.2.2.3l-8.2 7.4-.3 3.2-1.4-4.8z"/></svg></a>
+        <a class="x-only s-dune" href="https://dune.com/big_ola01" target="_blank" rel="noopener" aria-label="Dune: big_ola01"><img src="/assets/muse-web3/dune.png" alt="Dune logo"></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-brand">⭕️La_Crrypt💰₿</div>
+    <p>Web3 Research · Distribution · Engineering</p>
+  </footer>
+</main>
+
+
+<!-- FULL STORY -->
+<div class="story-overlay" id="storyOverlay" hidden role="dialog" aria-modal="true" aria-label="My story">
+  <div class="story-bar"><div class="story-bar-in">
+    <button class="story-back" type="button" data-story-close>← Back</button>
+    <span class="sb-title">My story</span>
+    <a class="sb-call" href="https://calendly.com/ola_crrypt/ola" target="_blank" rel="noopener">Book a call →</a>
+  </div></div>
+  <div class="story-wrap">
+    <div class="story-hero">
+      <span class="pill primary">My story</span>
+      <h2 style="margin-top:22px">From Ola Tech<br>to <span>data science.</span></h2>
+      <p class="lede">I grew up between Offa and Ibadan. Before I studied data science at Greenwich, I fixed phones at the University of Ilorin. <b>I never had a shop. I had to find another way for people to find me.</b> Everything since then, community, KOL campaigns, research and Aladdin, comes from that one problem: how do people find a product, and what do they do when they get there?</p>
+    </div>
+
+    <article class="chapter ch-ivory">
+      <div class="when">2016 to 2019 · Ola Tech</div>
+      <h3>A man renting chairs gave me my first marketing lesson.</h3>
+      <p>I learnt phone repairs at Computer Village in Lagos. During a university holiday, I was working at a POS business in Dutse Alhaji Market in Abuja. A man who rented chairs to traders told me to print business cards. Back in Ilorin, my pastor introduced me in church. Friends helped me paste A4 adverts around campus and Tanke.</p>
+      <p>When I could not afford a phone of my own, I wanted to understand how one worked. I spent about a year learning repairs. At university, selling accessories kept the business going between repair jobs. People trusted me with their phones because somebody they knew could vouch for me.</p>
+      <p>Alongside the business I completed a <b>BSc in Chemistry Education</b>, graduating with a 2:1. The degree taught me how people learn. The repair business taught me how people decide who to trust.</p>
+    </article>
+
+    <article class="chapter ch-powder">
+      <div class="when">2020 to 2022 · Ola_Crrypt</div>
+      <h3>I paid someone to host me. Later, founders paid me to host them.</h3>
+      <p>My first blockchain interaction was on Ethereum in 2020. In 2021, I watched my Baby Doge holdings cross ₦1 million on paper. I did not sell. I wanted to understand how people spotted opportunities early. I listened to Twitter Spaces for months, started hosting and built Crypto Banter DAO, a free learning community.</p>
+      <p>I had already learnt from referral programmes that knowing about an opportunity and knowing people who can take it up are different things. In 2022 a compromised wallet cost me much of what I earned. Paying an influencer to host me brought no referrals. So I started teaching what I was learning for free, sharing opportunities and hosting conversations myself.</p>
+      <p>That is where the KOL work started: not buying attention, but earning it by being useful in public, every day.</p>
+    </article>
+
+    <article class="chapter ch-pink">
+      <div class="when">2022 to 2023 · Breshna</div>
+      <h3>How do people find a product?</h3>
+      <p>Breshna's founder found the word "moderator" in my Twitter bio. What she needed first was gamers. She offered a one week trial. My roommate came up with the idea for reaching people and we put it into practice with my brother.</p>
+      <p>My first volunteer moderation role taught me to do more than reply to messages. I set up Discord, added bots and reported activity to the founder. The project never launched, but I kept using those skills when I started bringing people into Breshna.</p>
+      <p>As <b>Head of Community</b>, I helped the platform cross <b>10,000 registered users</b> during my tenure, with Nigeria rising towards a top 3 market. Users DM'd the founder to say it plainly: <b>"Ola brought us."</b></p>
+      <div class="facts"><span>Head of Community</span><span>10,000+ registered users</span><span>Nigeria towards top 3 market</span></div>
+    </article>
+
+    <article class="chapter ch-peach">
+      <div class="when">Teams and campaigns</div>
+      <h3>Four teams. 19 KOL partnerships. 40+ projects partnered with.</h3>
+      <p>After Breshna came <b>EdenFi</b>: six months of creator and community growth, with serious influence in Nigeria. The founder's verdict was that I <b>"changed the trajectory."</b> Then <b>SEND</b>, where I contributed creator and community distribution, and <b>PRINT3R</b>, where I worked as an ambassador on creator distribution and community growth.</p>
+      <p>Alongside the teams, I have run <b>19 KOL partnerships</b>, campaigns that came through DMs, agencies or Kaito, and partnered with <b>40+ projects</b> in total. Every campaign taught me the same thing from a different angle: attention is easy to rent and hard to keep. What keeps people is removing the friction in what they already do every day.</p>
+      <div class="facts"><span>SEND</span><span>Breshna</span><span>EdenFi</span><span>PRINT3R</span><span>19 KOL partnerships</span><span>DM · Agency · Kaito</span><span>40+ projects partnered</span></div>
+    </article>
+
+    <article class="chapter ch-lav">
+      <div class="when">2024 to 2026 · University of Greenwich</div>
+      <h3>What do the reviews tell us?</h3>
+      <p>I came to the UK for an <b>MSc in Data Science at the University of Greenwich</b>, graduating with <b>Merit</b>. During the MSc, I wanted to learn what a customer could tell me about a crypto app that a product description might leave out. I built a tool that matched people's preferences with customer reviews.</p>
+      <p>I remembered how I had studied calculus alongside an engineering student at Ilorin. Repeated practice helped me pass. At Greenwich I could write queries and pass exams long before research felt personal. That came when I started testing my own questions with Aladdin.</p>
+      <div class="facts"><span>MSc Data Science, Merit</span><span>University of Greenwich</span><span>BSc Chemistry Education, 2:1</span></div>
+    </article>
+
+    <article class="chapter ch-mint">
+      <div class="when">Superteam UK · deBridge</div>
+      <h3>Who is building what, and where could I apply statistics to blockchain data?</h3>
+      <p>With <b>Superteam UK</b> I mapped <b>73+ UK Solana startups</b>: who is building, where, and what they need next. A directory like that is a starting point for one decision: which founders should we speak to first?</p>
+      <p>I contacted <b>deBridge</b> in November 2025. They wanted someone with skills in quantitative and statistical modelling and time series analysis. I joined as a <b>Blockchain Data Analyst Intern</b> to research competing bridges and the wider market: competitor fees, solver behaviour, volume and where users come from and go to next.</p>
+      <div class="facts"><span>73+ UK Solana startups mapped</span><span>deBridge data analyst intern</span><span>Competitor and market research</span></div>
+    </article>
+
+    <article class="chapter ch-dark">
+      <div class="when">2026 · Aladdin</div>
+      <h3>Why did I call it Aladdin?</h3>
+      <p>I began in January with a simple question. Could I spot the next memecoin runner? I tested buying speed, acceleration and order patterns. When those signals proved unreliable, I looked at the wallets. By June I wanted to ask a genie who had bought before a move and get an answer from the data. That became Ask Aladdin.</p>
+      <p><b>Aladdin</b> is behavioural intelligence for on-chain data: wallet labelling, behavioural profiles and holder monitoring. Its World Model is built on <b>1.48M chronological on-chain observations</b>. The idea is simple to say and hard to do: understand the behaviour behind the transaction.</p>
+      <div class="facts"><span>1.48M observations modelled</span><span>Wallet labels</span><span>Behavioural profiles</span><span>Holder monitoring</span></div>
+    </article>
+
+    <article class="chapter ch-yellow">
+      <div class="when">2026 · FoundersLab</div>
+      <h3>What kind of campaign would attract founders?</h3>
+      <p>I had helped founders run campaigns to attract users. This time, the people I wanted to reach were founders themselves. I decided to test whether offering them visibility could help me build a private network.</p>
+      <p><b>FoundersLab</b> is weekly X Spaces with founders, with <b>8 founders interviewed</b> so far, turning research and distribution into shipped Web3 products. Every conversation is the same lesson from the other side of the table: founders want users, and the work is finding where their users already are.</p>
+      <div class="facts"><span>Weekly X Spaces</span><span>8 founders interviewed</span><span>Founder network</span></div>
+    </article>
+
+    <article class="chapter ch-ivory">
+      <div class="when">How I think</div>
+      <h3>Desire. Behaviour. Business.</h3>
+      <p><b>Desire:</b> what do people want? What founders want, what users want, what creators want. That is where I start.</p>
+      <p><b>Behaviour:</b> what they do to get it. The actions they repeat every day to achieve that desire.</p>
+      <p><b>Business:</b> solve the friction in it. The problem inside that repeated behaviour is the business. I build and sell what removes it. That is the thread from Ola Tech business cards to Aladdin: find what people want, watch what they repeatedly do, and remove the friction in between.</p>
+    </article>
+
+    <div class="timeline">
+      <h3>The timeline</h3>
+      <div class="tl">
+        <div class="tl-row"><div class="yr">2016 to 2019</div><div><b>Ola Tech, Ilorin</b><span>Phone repairs with no shop. Business cards, church introductions and campus adverts. First lesson in distribution.</span></div></div>
+        <div class="tl-row"><div class="yr">BSc</div><div><b>BSc Chemistry Education, 2:1</b><span>How people learn, studied formally while running a business.</span></div></div>
+        <div class="tl-row"><div class="yr">2020 to 2022</div><div><b>Ola_Crrypt</b><span>First Ethereum transaction in 2020, Twitter Spaces, Crypto Banter DAO, teaching in public.</span></div></div>
+        <div class="tl-row"><div class="yr">2022 to 2023</div><div><b>Breshna, Head of Community</b><span>10,000+ registered users during my tenure, Nigeria towards a top 3 market.</span></div></div>
+        <div class="tl-row"><div class="yr">Teams</div><div><b>EdenFi, SEND, PRINT3R</b><span>Six months at EdenFi, contributor at SEND, ambassador at PRINT3R. Four teams in total with Breshna.</span></div></div>
+        <div class="tl-row"><div class="yr">Campaigns</div><div><b>19 KOL partnerships, 40+ projects partnered</b><span>Campaigns via DM, agency or Kaito.</span></div></div>
+        <div class="tl-row"><div class="yr">2024 to 2026</div><div><b>MSc Data Science, Merit, University of Greenwich</b><span>Dissertation on recommending crypto apps using customer reviews.</span></div></div>
+        <div class="tl-row"><div class="yr">Superteam UK</div><div><b>73+ UK Solana startups mapped</b><span>Who is building what, and what they need next.</span></div></div>
+        <div class="tl-row"><div class="yr">2025 to 2026</div><div><b>deBridge, Blockchain Data Analyst Intern</b><span>Competitor, provider and on-chain behaviour research.</span></div></div>
+        <div class="tl-row"><div class="yr">2026</div><div><b>Aladdin and the World Model</b><span>1.48M chronological on-chain observations. Wallet labels, behavioural profiles, holder monitoring.</span></div></div>
+        <div class="tl-row"><div class="yr">2026</div><div><b>FoundersLab</b><span>Weekly X Spaces, 8 founders interviewed.</span></div></div>
+        <div class="tl-row"><div class="yr">Always</div><div><b>Desire, Behaviour, Business</b><span>What people want, what they repeatedly do to get it, and the friction worth solving.</span></div></div>
+      </div>
+    </div>
+
+    <div class="story-end">
+      <h3>That is the story.<br>Now yours.</h3>
+      <p>Bring your product, your users or your job spec. Leave with a clear next move.</p>
+      <a class="btn" href="https://calendly.com/ola_crrypt/ola" target="_blank" rel="noopener">Book free 30-min call →</a><br>
+      <button class="story-back" type="button" data-story-close>← Back to the page</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* marquee content (duplicated for a seamless loop) */
+  var words = ["Research","Distribution","Engineering","KOL Campaigns","On-chain Data","Behavioural Analytics"];
+  var half = words.map(function(w){ return "<span>"+w+"</span><i>✦</i>"; }).join("");
+  document.getElementById("marqueeTrack").innerHTML = half + half;
+
+
+  /* reveal on scroll */
+  var rv = document.querySelectorAll(".rv");
+  if (reduced || !("IntersectionObserver" in window)) {
+    rv.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    rv.forEach(function(el){ io.observe(el); });
+  }
+
+  /* animated counters */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+    if (reduced){ el.textContent = target.toFixed(dec); return; }
+    var start = null, dur = 1300;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(dec);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); }
+      });
+    }, {threshold:.4});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* one testimonial at a time */
+  var audios = document.querySelectorAll(".testi audio");
+  audios.forEach(function(a){
+    a.addEventListener("play", function(){
+      audios.forEach(function(other){ if (other !== a) other.pause(); });
+    });
+  });
+
+
+  /* my story overlay */
+  var overlay = document.getElementById("storyOverlay");
+  var lastFocus = null;
+  function openStory(){
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    overlay.scrollTop = 0;
+    document.body.classList.add("story-open");
+    if (location.hash !== "#story") history.pushState(null, "", "#story");
+    var back = overlay.querySelector("[data-story-close]");
+    if (back) back.focus();
+  }
+  function closeStory(){
+    overlay.hidden = true;
+    document.body.classList.remove("story-open");
+    if (location.hash === "#story") history.pushState(null, "", location.pathname + location.search);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-story-open]").forEach(function(el){
+    el.addEventListener("click", function(e){ e.preventDefault(); openStory(); });
+  });
+  overlay.querySelectorAll("[data-story-close]").forEach(function(el){
+    el.addEventListener("click", closeStory);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !overlay.hidden) closeStory();
+  });
+  window.addEventListener("hashchange", function(){
+    if (location.hash === "#story" && overlay.hidden) openStory();
+    if (location.hash !== "#story" && !overlay.hidden) closeStory();
+  });
+  if (location.hash === "#story") openStory();
+
+  /* active nav state */
+  var navLinks = document.querySelectorAll("[data-nav]");
+  if ("IntersectionObserver" in window){
+    var nio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("data-nav") === en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px"});
+    ["paths","work","testimonials","services"].forEach(function(id){
+      var s = document.getElementById(id);
+      if (s) nio.observe(s);
+    });
+  }
+})();
+</script>
+</body>
+</html>

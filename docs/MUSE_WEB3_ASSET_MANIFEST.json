@@ -1,0 +1,216 @@
+{
+  "source_file": "Olamilekan Portfolio B.html",
+  "source_sha256": "849e5a76668af050d64379ce3982729b4d47c092c43ec1d910934ca61c193b68",
+  "assets": [
+    {
+      "sha256": "e9e9da6eeaa3c99431ef9808add342f80e9d416e605b9743f39f3787248e6b0e",
+      "path": "dist/assets/muse-web3/profile.jpg",
+      "bytes": 41467,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "e9e9da6eeaa3c99431ef9808add342f80e9d416e605b9743f39f3787248e6b0e",
+      "path": "dist/assets/muse-web3/profile.jpg",
+      "bytes": 41467,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "5c38b7cb9fb18ef44f975af0cc42c01bb633fabf00f4ab5a5d6ad9ebe9ff8e0b",
+      "path": "dist/assets/muse-web3/dune.png",
+      "bytes": 19227,
+      "type": "image/png"
+    },
+    {
+      "sha256": "cf7130cea28bf5e280f064c4f861c0184f49f2e8349e0f257fdcd0c2916a68ae",
+      "path": "dist/assets/portfolio-b/imgLogoDeBridge.jpg",
+      "bytes": 26793,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "1d19b04c6cb632add43d64d432fe391c1921b56536a5e27501e1c471c8fedb93",
+      "path": "dist/assets/portfolio-b/imgLogoSuperteamUk.png",
+      "bytes": 15494,
+      "type": "image/png"
+    },
+    {
+      "sha256": "fd616e7ee564037ef796b043d99191a172aeb15822e463b2031460cea02c914d",
+      "path": "dist/assets/portfolio-b/imgLogoBreshna.jpg",
+      "bytes": 15644,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "689b42e367b18eec5383c4fd0aa78be8297f5a8b94be9b447891c7c1cac66a60",
+      "path": "dist/assets/logos/send-app.jpeg",
+      "bytes": 9203,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "686c01e30fd489aa1a3689259d8799b45edfc0a6282082eb56fae15ca2a6a0f7",
+      "path": "dist/assets/portfolio-b/imgLogoEdenFi.jpg",
+      "bytes": 15301,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "ac4009b21a270540ad7c6ddfc83e528f8a74b8099b01e733319f739ec007c35e",
+      "path": "dist/assets/logos/print3r-logo.jpeg",
+      "bytes": 8050,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "d75474933df4a35f951e9220d103f1e1b224105b433f5495cc42203caeda1974",
+      "path": "dist/assets/muse-web3/founderslab-speakers.png",
+      "bytes": 647326,
+      "type": "image/png"
+    },
+    {
+      "sha256": "103b5d29d9fea65b0bbf67674ad80384868cc959fc8999fe05e0263a6af9c357",
+      "path": "dist/assets/portfolio-b/imgLogoAladdin.jpg",
+      "bytes": 92446,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "fd616e7ee564037ef796b043d99191a172aeb15822e463b2031460cea02c914d",
+      "path": "dist/assets/portfolio-b/imgLogoBreshna.jpg",
+      "bytes": 15644,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "ec6bbb034bb1744fd2098ab3d52da55f2aa3fe5dae45b75fecf19776723d53bf",
+      "path": "dist/assets/testimonials/breshna.mp3",
+      "bytes": 821750,
+      "type": "application/octet-stream"
+    },
+    {
+      "sha256": "686c01e30fd489aa1a3689259d8799b45edfc0a6282082eb56fae15ca2a6a0f7",
+      "path": "dist/assets/portfolio-b/imgLogoEdenFi.jpg",
+      "bytes": 15301,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "6f65a29df99dd609def0fd476a5a8ec95ff1930635bb09f43ba175ccd401fcfa",
+      "path": "dist/assets/testimonials/edenfi.mp3",
+      "bytes": 819243,
+      "type": "application/octet-stream"
+    },
+    {
+      "sha256": "fd616e7ee564037ef796b043d99191a172aeb15822e463b2031460cea02c914d",
+      "path": "dist/assets/portfolio-b/imgLogoBreshna.jpg",
+      "bytes": 15644,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "686c01e30fd489aa1a3689259d8799b45edfc0a6282082eb56fae15ca2a6a0f7",
+      "path": "dist/assets/portfolio-b/imgLogoEdenFi.jpg",
+      "bytes": 15301,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "b067133e1c1cdeac0a1ddff934ff28cf6f849e84b9cdf16f02ec7f29b8c14bbb",
+      "path": "dist/assets/logos/mode-network.jpeg",
+      "bytes": 7530,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "d6452f80cbc175eb2516ee7f07e518ee397efb7c39dc1a7b3bb5045ef0f81e8c",
+      "path": "dist/assets/logos/huma-finance.jpeg",
+      "bytes": 7573,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "0e20ac9ddf9e0a9f929ed9770ddcf42b000eb905c01941af0230fd94c42f2ba4",
+      "path": "dist/assets/logos/caldera.jpeg",
+      "bytes": 4949,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "e559b4eb396c16a4f0eec2f33139b75d615cb48aaadd4359e4a0fc0b3a9fb2f9",
+      "path": "dist/assets/logos/kaito-ai.jpeg",
+      "bytes": 9027,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "689b42e367b18eec5383c4fd0aa78be8297f5a8b94be9b447891c7c1cac66a60",
+      "path": "dist/assets/logos/send-app.jpeg",
+      "bytes": 9203,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "ac4009b21a270540ad7c6ddfc83e528f8a74b8099b01e733319f739ec007c35e",
+      "path": "dist/assets/logos/print3r-logo.jpeg",
+      "bytes": 8050,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "4000e40b8e162dfb4fb50fdfd21fb2847673739fc55617872ccaddb651bb026b",
+      "path": "dist/assets/logos/soon.png",
+      "bytes": 32195,
+      "type": "image/png"
+    },
+    {
+      "sha256": "2f314838b4c2a8170c049a08b397dab50a48e98eee251e766b054b5c9c926fea",
+      "path": "dist/assets/logos/loudio.jpeg",
+      "bytes": 6245,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "99f0e5578f08fb9f238efffc8375be329b42d3ae73127a36f0f5b6148aac480e",
+      "path": "dist/assets/logos/wallchain.jpeg",
+      "bytes": 22104,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "476ad74a946c7806da667ae4f54952f5f3b6a757eec2479fe75a184f35a5c761",
+      "path": "dist/assets/logos/notcoin.jpeg",
+      "bytes": 6561,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "731265a1169b02bb7ff4fca5e29b48015039d4d95b6797f66b518e45e5a0e088",
+      "path": "dist/assets/logos/hey-elsa.jpeg",
+      "bytes": 12732,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "b33e4062b214820128ed38e0aa7e57ecce0f3258144a4537bb9e26aed127d29b",
+      "path": "dist/assets/logos/sonic-svm.jpeg",
+      "bytes": 29808,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "f93f6c877c82cbf361a9f37d19c86fe20a8326af7df67696ebd6253584a0fc92",
+      "path": "dist/assets/logos/klout.jpeg",
+      "bytes": 13268,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "0cf29b76b61a7ab6b76dd765b736bb5c9762aa7fa6ad1e65b0af0fd05c46ac39",
+      "path": "dist/assets/logos/mbg.jpeg",
+      "bytes": 10987,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "a5ea57dd6bc4f8cc3714eea9b43413df8dc49fd678ab42aa6a2c1a5d82fe2746",
+      "path": "dist/assets/logos/idos.jpg",
+      "bytes": 11464,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "6c60d77ae6ba7275c10a8b270753a936cf59e00d5fbadf4d94369bb85c400b41",
+      "path": "dist/assets/logos/axis-robotics.jpg",
+      "bytes": 15050,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "1e300f016c0c4b39f099ef195ed524ec412bb93105176290bb940d358bdcc7de",
+      "path": "dist/assets/logos/anoma.jpg",
+      "bytes": 14305,
+      "type": "image/jpeg"
+    },
+    {
+      "sha256": "5c38b7cb9fb18ef44f975af0cc42c01bb633fabf00f4ab5a5d6ad9ebe9ff8e0b",
+      "path": "dist/assets/muse-web3/dune.png",
+      "bytes": 19227,
+      "type": "image/png"
+    }
+  ]
+}
