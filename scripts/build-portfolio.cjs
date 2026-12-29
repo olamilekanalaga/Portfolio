@@ -11,7 +11,7 @@ const write = (file, data) => { fs.mkdirSync(path.dirname(file), { recursive: tr
 const css = ['tokens.css', 'styles.css'].map(f => fs.readFileSync(path.join(root, 'src/portfolio', f), 'utf8')).join('\n');
 write(path.join(dist, 'portfolio.css'), css);
 write(path.join(dist, 'testimonials.js'), fs.readFileSync(path.join(root, 'src/portfolio/testimonials.js')));
-for (const weight of [400, 500, 600]) {
+for (const weight of [400, 500, 600, 800]) {
   const name = `inter-latin-${weight}-normal.woff2`;
   write(path.join(dist, 'assets/fonts', name), fs.readFileSync(path.join(root, 'node_modules/@fontsource/inter/files', name)));
 }
@@ -92,3 +92,5 @@ for (const [name, render] of Object.entries(pages)) {
 write(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /connect/admin\nSitemap: ${origin}/sitemap.xml\n`);
 write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', '/uk', '/web2', '/web3', '/work', '/about', '/insights', '/contact', '/connect', ...testimonials.map(t => '/testimonials/' + t.id)].map(route => `<url><loc>${origin}${route || '/'}</loc></url>`).join('')}</urlset>\n`);
 console.log('Built portfolio pages, founder testimonials, navigation menu, /business alias, local fonts and SEO files.');
+
+require('../src/portfolio/b-complete.cjs').build(dist);

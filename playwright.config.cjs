@@ -7,7 +7,7 @@ module.exports = defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4177",
     launchOptions: {
-      executablePath: "/usr/bin/chromium",
+      executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || "/usr/bin/chromium",
       args: ["--no-sandbox", "--disable-dev-shm-usage"],
     },
   },
