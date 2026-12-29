@@ -322,16 +322,16 @@ h2 .hl{color:var(--primary);background:linear-gradient(transparent 80%,var(--yel
 .logowall h3{font-weight:900;letter-spacing:-.035em;font-size:clamp(26px,3.6vw,36px);line-height:1.05}
 .logowall h3 span{color:var(--primary);background:linear-gradient(transparent 80%,var(--yellow) 80%)}
 .logowall p{font-weight:700;color:var(--mut);font-size:14.5px;margin-top:8px}
-.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
-@media(min-width:700px){.logos{grid-template-columns:repeat(7,1fr)}}
-@media(min-width:1000px){.logos{grid-template-columns:repeat(10,1fr)}}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(min-width:700px){.logos{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:1000px){.logos{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .logos a{
   display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
   background:var(--greige);border-radius:20px;padding:14px 6px 11px;transition:transform .18s,background .2s;
 }
 .logos a:hover{transform:translateY(-3px);background:#fff}
-.logos img{width:52px;height:52px;border-radius:16px;object-fit:cover;box-shadow:0 8px 18px rgba(20,19,16,.16)}
-.logos span{font-weight:800;font-size:11px;line-height:1.2;color:var(--mut)}
+.logos img{width:76px;max-width:100%;height:auto;aspect-ratio:1;border-radius:16px;object-fit:contain;box-shadow:0 5px 12px rgba(20,19,16,.12)}
+.logos span{font-weight:900;font-size:12px;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
 
 /* ---------- services ---------- */
 .svc{background:var(--ivory);border:1.5px solid var(--line);border-radius:40px;padding:14px}
@@ -449,6 +449,13 @@ body.story-open{overflow:hidden}
   *{transition:none!important}
 }
 @media(max-width:360px){html{overflow-x:clip}.nav-in{padding:7px 6px;gap:3px}.brand{font-size:11px;gap:4px}.brand img{width:25px;height:25px}.nav-links a{font-size:11px;padding:9px 4px}.nav-cta{font-size:11px;padding:9px 8px}.wrap{padding-left:14px;padding-right:14px}h1{font-size:46px}.hero-ctas .btn{font-size:12px;white-space:normal}.tile{min-width:0;padding:24px 14px}.tile .num{font-size:34px}.hero .socials a:first-child{font-size:12px}}
+
+.team-proof-note{font-size:14px;font-weight:700;color:rgba(255,253,247,.8);line-height:1.45;margin-top:14px;max-width:46ch}
+.team-proof-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.team-proof-logos a{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;text-align:center}
+.team-proof-logos img{width:78px;max-width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:18px;border:1px solid rgba(255,255,255,.2)}
+.team-proof-logos span{font-size:12px;font-weight:800;overflow-wrap:anywhere}
+@media(max-width:360px){.team-proof-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{gap:8px}.logos a{padding:10px 4px}.logos span{font-size:11px}}
 </style>
 <link rel="canonical" href="https://olamilekanalaga.co.uk/web3"><meta name="theme-color" content="#ECE8DF"><meta property="og:title" content="⭕️La_Crrypt💰₿ · Web3 Research, Distribution &amp; Engineering"><meta property="og:description" content="I bring Web3 users, with data."><meta property="og:image" content="https://olamilekanalaga.co.uk/assets/muse-web3/profile.jpg"><meta property="og:url" content="https://olamilekanalaga.co.uk/web3"></head>
 <body>
@@ -505,18 +512,18 @@ body.story-open{overflow:hidden}
       <div class="tile t-mint rv"><div class="num"><span data-count="19">19</span></div><div class="lab">KOL partnerships. Campaigns via DM, agency or Kaito</div></div>
     </div>
 
-    <!-- KOL -->
-    <div class="kol rv" aria-label="KOL proof">
+    <!-- Four-team campaign proof, distinct from KOL partnerships -->
+    <div class="kol rv" aria-label="Four-team campaign proof">
       <div>
-        <span class="kol-eyebrow">KOL first · Data always</span>
-        <h3><span>19 KOL partnerships.</span> ~$300K moved. Measured.</h3>
-        <div class="kol-channels" aria-label="Campaign channels">
-          <span>Campaigns via</span><span><b>DM</b></span><span><b>Agency</b></span><span><b>Kaito</b></span>
-        </div>
+        <span class="kol-eyebrow">Team experience · Data always</span>
+        <h3><span>4 teams.</span> ~$300K moved. Measured.</h3>
+        <p class="team-proof-note">Reported combined campaign value across these four teams.</p>
       </div>
-      <div class="kol-stats">
-        <div class="kstat"><b>19</b><span>KOL partnerships / campaigns</span></div>
-        <div class="kstat"><b>3</b><span>Channels: DM · Agency · Kaito</span></div>
+      <div class="team-proof-logos" aria-label="The four teams">
+        <a href="https://x.com/Send" target="_blank" rel="noopener"><img src="/assets/logos/send-app.jpeg" alt="SEND logo"><span>SEND</span></a>
+        <a href="https://x.com/breshnagame" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoBreshna.jpg" alt="Breshna logo"><span>Breshna</span></a>
+        <a href="https://x.com/edenfi_onchain" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoEdenFi.jpg" alt="EdenFi logo"><span>EdenFi</span></a>
+        <a href="https://x.com/PRINT3Rxyz" target="_blank" rel="noopener"><img src="/assets/logos/print3r-logo.jpeg" alt="PRINT3R logo"><span>PRINT3R</span></a>
       </div>
     </div>
   </header>
@@ -676,27 +683,27 @@ body.story-open{overflow:hidden}
     <!-- LOGO WALL -->
     <div class="logowall rv">
       <h3>19 KOL <span>partnerships</span></h3>
-      <p>Campaigns via DM, agency or Kaito. Tap a logo for their X.</p>
+      <p>Separate KOL campaigns via DM, agency or Kaito. Tap a logo for their X.</p>
       <div class="logos">
-        <a href="https://x.com/breshnagame" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoBreshna.jpg" alt="Breshna logo" loading="lazy"><span>Breshna</span></a>
-        <a href="https://x.com/edenfi_onchain" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoEdenFi.jpg" alt="EdenFi logo" loading="lazy"><span>EdenFi</span></a>
-        <a href="https://x.com/modenetwork" target="_blank" rel="noopener"><img src="/assets/logos/mode-network.jpeg" alt="Mode Network logo" loading="lazy"><span>Mode</span></a>
-        <a href="https://x.com/humafinance" target="_blank" rel="noopener"><img src="/assets/logos/huma-finance.jpeg" alt="Huma Finance logo" loading="lazy"><span>Huma</span></a>
-        <a href="https://x.com/Calderaxyz" target="_blank" rel="noopener"><img src="/assets/logos/caldera.jpeg" alt="Caldera logo" loading="lazy"><span>Caldera</span></a>
-        <a href="https://x.com/KaitoAI" target="_blank" rel="noopener"><img src="/assets/logos/kaito-ai.jpeg" alt="Kaito logo" loading="lazy"><span>Kaito</span></a>
-        <a href="https://x.com/Send" target="_blank" rel="noopener"><img src="/assets/logos/send-app.jpeg" alt="SEND logo" loading="lazy"><span>SEND</span></a>
-        <a href="https://x.com/PRINT3Rxyz" target="_blank" rel="noopener"><img src="/assets/logos/print3r-logo.jpeg" alt="PRINT3R logo" loading="lazy"><span>PRINT3R</span></a>
-        <a href="https://x.com/soon_svm" target="_blank" rel="noopener"><img src="/assets/logos/soon.png" alt="SOON logo" loading="lazy"><span>SOON</span></a>
-        <a href="https://x.com/stayloudio" target="_blank" rel="noopener"><img src="/assets/logos/loudio.jpeg" alt="Loudio logo" loading="lazy"><span>Loudio</span></a>
-        <a href="https://x.com/wallchain" target="_blank" rel="noopener"><img src="/assets/logos/wallchain.jpeg" alt="Wallchain logo" loading="lazy"><span>Wallchain</span></a>
-        <a href="https://x.com/notcoin" target="_blank" rel="noopener"><img src="/assets/logos/notcoin.jpeg" alt="Notcoin logo" loading="lazy"><span>Notcoin</span></a>
-        <a href="https://x.com/HeyElsaAI" target="_blank" rel="noopener"><img src="/assets/logos/hey-elsa.jpeg" alt="Hey Elsa logo" loading="lazy"><span>Hey Elsa</span></a>
-        <a href="https://x.com/SonicSVM" target="_blank" rel="noopener"><img src="/assets/logos/sonic-svm.jpeg" alt="Sonic logo" loading="lazy"><span>Sonic</span></a>
-        <a href="https://x.com/kloutgg" target="_blank" rel="noopener"><img src="/assets/logos/klout.jpeg" alt="Klout logo" loading="lazy"><span>Klout</span></a>
-        <a href="https://x.com/multibank_io" target="_blank" rel="noopener"><img src="/assets/logos/mbg.jpeg" alt="MultiBank Group logo" loading="lazy"><span>MultiBank</span></a>
-        <a href="https://x.com/idOS_network" target="_blank" rel="noopener"><img src="/assets/logos/idos.jpg" alt="idOS logo" loading="lazy"><span>idOS</span></a>
-        <a href="https://x.com/axisrobotics" target="_blank" rel="noopener"><img src="/assets/logos/axis-robotics.jpg" alt="Axis Robotics logo" loading="lazy"><span>Axis</span></a>
-        <a href="https://x.com/anoma" target="_blank" rel="noopener"><img src="/assets/logos/anoma.jpg" alt="Anoma logo" loading="lazy"><span>Anoma</span></a>
+        <a href="https://x.com/breshnagame" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoBreshna.jpg" alt="Breshna logo"><span>Breshna</span></a>
+        <a href="https://x.com/edenfi_onchain" target="_blank" rel="noopener"><img src="/assets/portfolio-b/imgLogoEdenFi.jpg" alt="EdenFi logo"><span>EdenFi</span></a>
+        <a href="https://x.com/modenetwork" target="_blank" rel="noopener"><img src="/assets/logos/mode-network.jpeg" alt="Mode Network logo"><span>Mode</span></a>
+        <a href="https://x.com/humafinance" target="_blank" rel="noopener"><img src="/assets/logos/huma-finance.jpeg" alt="Huma Finance logo"><span>Huma</span></a>
+        <a href="https://x.com/Calderaxyz" target="_blank" rel="noopener"><img src="/assets/logos/caldera.jpeg" alt="Caldera logo"><span>Caldera</span></a>
+        <a href="https://x.com/KaitoAI" target="_blank" rel="noopener"><img src="/assets/logos/kaito-ai.jpeg" alt="Kaito logo"><span>Kaito</span></a>
+        <a href="https://x.com/Send" target="_blank" rel="noopener"><img src="/assets/logos/send-app.jpeg" alt="SEND logo"><span>SEND</span></a>
+        <a href="https://x.com/PRINT3Rxyz" target="_blank" rel="noopener"><img src="/assets/logos/print3r-logo.jpeg" alt="PRINT3R logo"><span>PRINT3R</span></a>
+        <a href="https://x.com/soon_svm" target="_blank" rel="noopener"><img src="/assets/logos/soon.png" alt="SOON logo"><span>SOON</span></a>
+        <a href="https://x.com/stayloudio" target="_blank" rel="noopener"><img src="/assets/logos/loudio.jpeg" alt="Loudio logo"><span>Loudio</span></a>
+        <a href="https://x.com/wallchain" target="_blank" rel="noopener"><img src="/assets/logos/wallchain.jpeg" alt="Wallchain logo"><span>Wallchain</span></a>
+        <a href="https://x.com/notcoin" target="_blank" rel="noopener"><img src="/assets/logos/notcoin.jpeg" alt="Notcoin logo"><span>Notcoin</span></a>
+        <a href="https://x.com/HeyElsaAI" target="_blank" rel="noopener"><img src="/assets/logos/hey-elsa.jpeg" alt="Hey Elsa logo"><span>Hey Elsa</span></a>
+        <a href="https://x.com/SonicSVM" target="_blank" rel="noopener"><img src="/assets/logos/sonic-svm.jpeg" alt="Sonic logo"><span>Sonic</span></a>
+        <a href="https://x.com/kloutgg" target="_blank" rel="noopener"><img src="/assets/logos/klout.jpeg" alt="Klout logo"><span>Klout</span></a>
+        <a href="https://x.com/multibank_io" target="_blank" rel="noopener"><img src="/assets/logos/mbg.jpeg" alt="MultiBank Group logo"><span>MultiBank</span></a>
+        <a href="https://x.com/idOS_network" target="_blank" rel="noopener"><img src="/assets/logos/idos.jpg" alt="idOS logo"><span>idOS</span></a>
+        <a href="https://x.com/axisrobotics" target="_blank" rel="noopener"><img src="/assets/logos/axis-robotics.jpg" alt="Axis Robotics logo"><span>Axis</span></a>
+        <a href="https://x.com/anoma" target="_blank" rel="noopener"><img src="/assets/logos/anoma.jpg" alt="Anoma logo"><span>Anoma</span></a>
       </div>
     </div>
   </section>
