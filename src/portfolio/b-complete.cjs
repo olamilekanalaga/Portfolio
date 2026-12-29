@@ -15,9 +15,9 @@ const button = (url,label,cls='')=>link(url,e(label),'button '+cls);
 const label = s=>'<h2 class="section-label">'+e(s)+'</h2>';
 const badge = s=>'<span class="badge">'+e(s)+'</span>';
 const pfp = (web2=false, hero=false)=>image(web2?'/assets/identity/olamilekan-portrait.jpeg': A+(hero?'imgPfpLaCrryptHero.png':'imgPfpLaCrrypt.png'),'',hero?'pfp hero-pfp':'pfp');
-const navs=[['/','Home'],['/work','Work'],['/services','Services'],['/about','About'],['/web2','Web2']];
+const navs=[['/','Home'],['/work','Work'],['/services','Services'],['/about','About']];
 function header(route,web2) {
- return '<header class="site-header"><a class="brand" href="'+(web2?'/web2':'/')+'">'+pfp(web2)+'<strong>'+e(web2?realName:name)+'</strong></a><nav aria-label="Main navigation">'+navs.map(([url,title])=>'<a href="'+url+'"'+(route===url?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav>'+button(booking,'Book a call','book-nav')+'</header>';
+ return '<header class="site-header"><a class="brand" href="'+(web2?'/uk':'/')+'">'+pfp(web2)+'<strong>'+e(web2?realName:name)+'</strong></a><nav aria-label="Main navigation">'+navs.map(([url,title])=>'<a href="'+url+'"'+(route===url?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav>'+button(booking,'Book a call','book-nav')+'</header>';
 }
 function footer(){return '<footer><span>'+link('https://x.com/Ola_Crrypt','@Ola_Crrypt')+' · '+link('https://www.linkedin.com/in/olamilekanalaga','LinkedIn')+' · '+link('https://github.com/olamilekanalaga','GitHub')+' · '+link('mailto:connect@olamilekanalaga.co.uk','connect@olamilekanalaga.co.uk')+' · '+link('/connect','Contact card')+'</span></footer>'}
 function cta(){return '<section class="cta"><h2>What are you working on?</h2>'+button(booking,'Book free 30-min call','light')+'</section>'}
@@ -57,9 +57,9 @@ function insightLinks(){return label('Insights')+'<div class="grid two-grid">'+[
 function about(){return '<section class="hero">'+badge('ABOUT')+'<div class="about-profile">'+pfp(false,true)+'<h1>'+e(name)+'</h1></div><p>Web3 Research · Distribution · Engineering</p><p>Web3 KOL · Data scientist (MSc) · University of Greenwich</p>'+button('/story','My story')+socials()+'</section>'+proof()+teams()+dbb()+insightLinks()+cta()}
 function contact(){return '<section class="hero">'+badge('BOOK A CALL')+'<h1>What are you<br><mark>working on?</mark></h1><p>Hire me · Book a service · Partner / build</p>'+button(booking,'Book free 30-min call')+'</section>'+options()+label('Direct contact')+'<div class="grid two-grid">'+[['https://x.com/Ola_Crrypt','X · @Ola_Crrypt'],['https://www.linkedin.com/in/olamilekanalaga','LinkedIn'],['https://t.me/ola_Crrypt','Telegram · @ola_Crrypt'],['mailto:connect@olamilekanalaga.co.uk','connect@olamilekanalaga.co.uk']].map(([u,t])=>link(u,t,'card white insight-card')).join('')+'</div>'+cta()}
 const webWork=[['dj','DJ Civils','169 records','Delivery / records system','blue','/assets/portfolio/dj-delivery.webp'],['restaurant','RestroNG','Figma','Restaurant prototype','lavender','/assets/portfolio/restro-ng.webp'],['whatsapp','WhatsApp automation','Demo','Customer replies and bookings','mint',''],['flow','Flowgrithm','Concept','Workflow concept','peach','/assets/portfolio/flowgrithm.webp']];
-function web2(){return '<section class="hero">'+badge('WEB2 · DATA & OPERATIONS')+'<h1>I turn messy records<br> into <mark>clear systems.</mark></h1><div class="hero-identity">'+pfp(true,true)+'<p>'+realName+' · Data scientist (MSc)</p></div>'+button(booking,'Book free 30-min call')+'</section>'+proof([['169','DJ Civils records'],['5 to 7 days','fixed-price build'],['30 min','free call'],['Fixed price','no retainer lock']])+label('Web2 work')+'<div class="grid two-grid">'+webWork.map(([id,n,b,d,c,img])=>'<a class="card work-card '+c+'" href="/case-studies/'+id+'">'+badge(b)+'<h3>'+n+'</h3><p>'+d+'</p></a>').join('')+'</div>'+label('Services')+'<div class="grid two-grid">'+[['Records → system','Orders · bookings · stock'],['Automation','WhatsApp · reminders · reports'],['Dashboards','Numbers you can see'],['Fixed price','5 to 7 days · no retainer lock']].map(([a,b])=>'<article class="card white"><h3>'+a+'</h3><p>'+b+'</p></article>').join('')+'</div>'+cta()}
+function web2(){return '<section class="hero">'+badge('UK · DATA & OPERATIONS')+'<h1>I turn messy records<br> into <mark>clear systems.</mark></h1><div class="hero-identity">'+pfp(true,true)+'<p>'+realName+' · Data scientist (MSc)</p></div>'+button(booking,'Book free 30-min call')+'</section>'+proof([['169','DJ Civils records'],['5 to 7 days','fixed-price build'],['30 min','free call'],['Fixed price','no retainer lock']])+label('UK work')+'<div class="grid two-grid">'+webWork.map(([id,n,b,d,c,img])=>'<a class="card work-card '+c+'" href="/case-studies/'+id+'">'+badge(b)+'<h3>'+n+'</h3><p>'+d+'</p></a>').join('')+'</div>'+label('Services')+'<div class="grid two-grid">'+[['Records → system','Orders · bookings · stock'],['Automation','WhatsApp · reminders · reports'],['Dashboards','Numbers you can see'],['Fixed price','5 to 7 days · no retainer lock']].map(([a,b])=>'<article class="card white"><h3>'+a+'</h3><p>'+b+'</p></article>').join('')+'</div>'+cta()}
 const ids=[...source.matchAll(/<article class="view project" id="([^"]+)"[^>]*data-title="([^"]+)"[^>]*>/g)].map(m=>[m[1],m[2]]);
-const routeMap={home:'/',blockchain:'/work',work:'/work',story:'/story',insights:'/insights',contact:'/contact',services:'/services',uk:'/web2',about:'/about',...Object.fromEntries(ids.map(([id])=>[id,'/case-studies/'+id]))};
+const routeMap={home:'/',blockchain:'/work',work:'/work',story:'/story',insights:'/insights',contact:'/contact',services:'/services',uk:'/uk',about:'/about',...Object.fromEntries(ids.map(([id])=>[id,'/case-studies/'+id]))};
 function remap(markup){return markup.replace(/href="#([^"]+)"/g,(m,id)=>routeMap[id]?'href="'+routeMap[id]+'"':m).replace(/\s+hidden(?=>)/g,'').replaceAll('—',' · ')}
 function extract(id){const marker=new RegExp('<(?:article|section) class="view(?: project)?"[^>]*id="'+id+'"[^>]*>');const m=source.match(marker);if(!m)return '';let rest=source.slice(m.index+m[0].length);let next=rest.search(/<(?:section|article) class="view(?: project)?"/);if(next<0)next=rest.indexOf('</main>');const close=m[0].startsWith('<article')?'</article>':'</section>';rest=rest.slice(0,next);return remap(rest.slice(0,rest.lastIndexOf(close)))}
 function story(){return '<section class="story-content">'+extract('story')+'</section>'+cta()}
@@ -69,7 +69,7 @@ const routes={
  '/': ['Web3 research, distribution & engineering',home],
  '/work':['Selected work',workPage], '/services':['Services',servicePage], '/web3':['Web3 services',servicePage],
  '/about':['About',about], '/story':['My story',story], '/contact':['Contact',contact], '/menu':['Menu',contact],
- '/web2':['Data & operations',web2], '/uk':['Data & operations',web2], '/business':['Data & operations',web2],
+ '/uk':['Data & operations',web2], '/business':['Data & operations',web2],
  '/insights':['Insights',()=>'<section class="hero">'+badge('INSIGHTS')+'<h1>Research and <mark>ideas.</mark></h1></section>'+dbb()+insightLinks()+cta()],
  '/testimonials':['Testimonials',()=>'<section class="hero">'+badge('TESTIMONIALS')+'<h1>Founders, on <mark>record.</mark></h1></section>'+testimonialsSmall()+cta()],
  ...Object.fromEntries([...ids,['send','SEND'],['print3r','PRINT3R']].map(([id,t])=>['/case-studies/'+id,[t,()=>caseStudy(id)]])),
@@ -81,7 +81,7 @@ function build(dist){
  write(path.join(dist,'portfolio-b.js'),fs.readFileSync(path.join(__dirname,'b-complete.js')));
  for(const [route,[title,render]] of Object.entries(routes)){
  const isWeb2=['/web2','/uk','/business','/case-studies/dj','/case-studies/restaurant','/case-studies/flow','/case-studies/whatsapp','/case-studies/dissertation','/case-studies/ecommerce'].includes(route);
- const canonical=route==='/business'?'/web2':route;
+ const canonical=route==='/business'?'/uk':route;
  const routeTitle=e(title+' · '+(isWeb2?realName:name));
  const testimonial=testimonials.find(t=>route==='/testimonials/'+t.id);
  const description=e(testimonial?testimonial.description:isWeb2?'I turn messy records into clear systems. Data, business operations and automation.':'I bring Web3 users, with data. Web3 KOL and data scientist (MSc).');

@@ -90,7 +90,7 @@ for (const [name, render] of Object.entries(pages)) {
   if (name === 'web2') write(path.join(dist, 'business/index.html'), html);
 }
 write(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /connect/admin\nSitemap: ${origin}/sitemap.xml\n`);
-write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', '/uk', '/web2', '/web3', '/work', '/about', '/insights', '/contact', '/connect', ...testimonials.map(t => '/testimonials/' + t.id)].map(route => `<url><loc>${origin}${route || '/'}</loc></url>`).join('')}</urlset>\n`);
+write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', '/uk', '/web3', '/work', '/about', '/insights', '/contact', '/connect', ...testimonials.map(t => '/testimonials/' + t.id)].map(route => `<url><loc>${origin}${route || '/'}</loc></url>`).join('')}</urlset>\n`);
 console.log('Built portfolio pages, founder testimonials, navigation menu, /business alias, local fonts and SEO files.');
 
 require('../src/portfolio/b-complete.cjs').build(dist);
