@@ -99,10 +99,12 @@ require('../src/portfolio/b-complete.cjs').build(dist);
 // All Web3 output remains byte-identical to the preceding production release.
 const museWeb2 = fs.readFileSync(path.join(root,'src/portfolio/muse-web2/index.html'),'utf8');
 write(path.join(dist,'assets/muse-web2/style.css'),fs.readFileSync(path.join(root,'src/portfolio/muse-web2/style.css')));
-for (const route of ['web2','uk','business']) {
-  const canonical=origin+'/'+(route==='business'?'web2':route);
+for (const route of ['uk','business']) {
+  const canonical=origin+'/uk';
   write(path.join(dist,route,'index.html'),museWeb2.replaceAll('{{CANONICAL}}',canonical));
 }
+// /web2 is inactive: redirect to /uk (also declared in vercel.json).
+write(path.join(dist,'web2','index.html'),'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Redirecting to /uk</title><meta http-equiv="refresh" content="0; url=/uk"><link rel="canonical" href="'+origin+'/uk"></head><body><p><a href="/uk">Continue to /uk</a></p><script>location.replace("/uk")</script></body></html>');
 
 // Use the user's actual supplied Web3 HTML, not a Figma approximation.
 // Existing Web2, case study, contact, and original testimonial video routes are preserved.

@@ -26,10 +26,6 @@
       "destination": "/uk/index.html"
     },
     {
-      "source": "/web2",
-      "destination": "/web2/index.html"
-    },
-    {
       "source": "/business",
       "destination": "/business/index.html"
     },
@@ -110,6 +106,18 @@
           "value": "attachment; filename=Olamilekan_Alaga_CV.pdf"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/web2",
+      "destination": "/uk",
+      "permanent": false
+    },
+    {
+      "source": "/web2/",
+      "destination": "/uk",
+      "permanent": false
     }
   ]
 }
