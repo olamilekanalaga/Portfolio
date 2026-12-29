@@ -15,7 +15,7 @@ const button = (url,label,cls='')=>link(url,e(label),'button '+cls);
 const label = s=>'<h2 class="section-label">'+e(s)+'</h2>';
 const badge = s=>'<span class="badge">'+e(s)+'</span>';
 const pfp = (web2=false, hero=false)=>image(web2?'/assets/identity/olamilekan-portrait.jpeg': A+(hero?'imgPfpLaCrryptHero.png':'imgPfpLaCrrypt.png'),'',hero?'pfp hero-pfp':'pfp');
-const navs=[['/','Home'],['/work','Work'],['/services','Services'],['/about','About']];
+const navs=[['/','Home'],['/work','Work'],['/services','Services'],['/about','About'],['/uk','UK']];
 function header(route,web2) {
  return '<header class="site-header"><a class="brand" href="'+(web2?'/uk':'/')+'">'+pfp(web2)+'<strong>'+e(web2?realName:name)+'</strong></a><nav aria-label="Main navigation">'+navs.map(([url,title])=>'<a href="'+url+'"'+(route===url?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav>'+button(booking,'Book a call','book-nav')+'</header>';
 }
