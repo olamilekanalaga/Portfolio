@@ -244,6 +244,21 @@ footer a:hover{color:var(--ink)}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
 }
+
+.testi-eyebrow{font-weight:900;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.testi-id{font-weight:800;font-size:16px;margin-top:14px}
+.testi-sub{font-weight:700;color:var(--mut);font-size:15px;line-height:1.5;margin-top:6px;max-width:56ch}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.testi-card{border-radius:32px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:transform .2s}
+.testi-card:hover{transform:translateY(-4px)}
+.testi-breshna{background:var(--lav)}
+.testi-edenfi{background:var(--mint)}
+.testi-card h3{font-weight:900;letter-spacing:-.04em;line-height:.95;font-size:clamp(28px,3.5vw,42px)}
+.testi-quote{font-weight:800;font-size:clamp(18px,2.2vw,26px);line-height:1.25;letter-spacing:-.02em}
+.testi-role{font-weight:700;font-size:14px;line-height:1.45;opacity:.8}
+.testi-listen{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;font-weight:800;font-size:14.5px;border-radius:999px;padding:13px 20px;min-height:46px;white-space:nowrap}
+.testi-bridge{margin-top:14px;background:var(--ivory);border:1.5px solid var(--line);border-radius:24px;padding:18px 22px;font-weight:700;font-size:14.5px;line-height:1.5}
+@media(max-width:640px){.testi-grid{gap:10px}.testi-card{padding:18px 16px;border-radius:26px}.testi-card h3{font-size:24px}.testi-quote{font-size:17px}.testi-role{font-size:12.5px}.testi-listen{font-size:13px;padding:11px 12px}}
 </style>
 </head>
 <body id="top">
@@ -368,6 +383,29 @@ footer a:hover{color:var(--ink)}
         <div class="tags"><span>Process mapping</span><span>Workflows</span><span>Operations</span></div>
       </article>
     </div>
+  </section>
+
+
+  <section id="testimonials">
+    <p class="testi-eyebrow">Founders say it best</p>
+    <h2>Same person. <span class="hl">Real name.</span></h2>
+    <p class="testi-id">Olamilekan Alaga · Data Scientist (MSc) · Growth &amp; Data</p>
+    <p class="testi-sub">Founder recordings from my earlier growth work. Press play, 51 seconds each.</p>
+    <div class="testi-grid">
+      <article class="testi-card testi-breshna reveal">
+        <h3>Breshna</h3>
+        <p class="testi-quote">“Ola brought us.”</p>
+        <p class="testi-role">Founder testimonial · Growth &amp; Data</p>
+        <a class="testi-listen" href="/testimonials/breshna" target="_blank" rel="noopener">▶ Listen · 0:51</a>
+      </article>
+      <article class="testi-card testi-edenfi reveal">
+        <h3>EdenFi</h3>
+        <p class="testi-quote">“He changed the trajectory.”</p>
+        <p class="testi-role">Founder testimonial · Growth &amp; Data · May to Dec 2025</p>
+        <a class="testi-listen" href="/testimonials/edenfi" target="_blank" rel="noopener">▶ Listen · 0:51</a>
+      </article>
+    </div>
+    <p class="testi-bridge">Identity bridge: Olamilekan Alaga on /uk, CV and LinkedIn. No separate brand name on this page.</p>
   </section>
 
   <section id="services">
