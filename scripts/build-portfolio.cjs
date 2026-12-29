@@ -94,3 +94,12 @@ write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><ur
 console.log('Built portfolio pages, founder testimonials, navigation menu, /business alias, local fonts and SEO files.');
 
 require('../src/portfolio/b-complete.cjs').build(dist);
+
+// Publish only the accepted Muse Web2 reference and its existing aliases.
+// All Web3 output remains byte-identical to the preceding production release.
+const museWeb2 = fs.readFileSync(path.join(root,'src/portfolio/muse-web2/index.html'),'utf8');
+write(path.join(dist,'assets/muse-web2/style.css'),fs.readFileSync(path.join(root,'src/portfolio/muse-web2/style.css')));
+for (const route of ['web2','uk','business']) {
+  const canonical=origin+'/'+(route==='business'?'web2':route);
+  write(path.join(dist,route,'index.html'),museWeb2.replaceAll('{{CANONICAL}}',canonical));
+}

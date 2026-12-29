@@ -25,6 +25,6 @@ assert.match(homepage,/Web3 KOL · Data scientist \(MSc\)/);
 const order=[...homepage.matchAll(/class="work-card card [^"]+" href="\/case-studies\/([^"]+)"/g)].map(x=>x[1]);
 assert.deepEqual(order,['bridges','superteam','founders','send','edenfi','print3r','lab','wallets']);
 assert.match(homepage,/https:\/\/calendly\.com\/ola_crrypt\/ola/);
-assert.match(fs.readFileSync('dist/web2/index.html','utf8'),/I turn messy records<br> into <mark>clear systems\.<\/mark>/);
+assert.match(fs.readFileSync('dist/web2/index.html','utf8'),/I turn messy records into <span class="hl">clear systems\.<\/span>/);
 assert.match(fs.readFileSync('dist/business/index.html','utf8'),/rel="canonical" href="https:\/\/olamilekanalaga\.co\.uk\/web2"/);
 console.log('Validated B routes, links, assets, exact work order and metadata.');

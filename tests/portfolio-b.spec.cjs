@@ -29,7 +29,7 @@ test('work order, profile, bookings, socials, responsive buttons and story navig
  await expect(page.locator('.chapters').locator('.essay,.chapter')).toHaveCount(9);
  await page.getByRole('link',{name:'Web2',exact:true}).click();
  await expect(page.locator('h1')).toContainText('clear systems.');
- await expect(page.getByText('169',{exact:true})).toBeVisible();
+ await expect(page.getByText('169',{exact:true}).first()).toBeVisible();
 });
 test('both 51-second recordings play independently; originals retain captioned media and byte ranges',async({page,request})=>{
  await page.goto('/');
